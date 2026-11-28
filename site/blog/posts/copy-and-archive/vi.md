@@ -17,7 +17,7 @@ draft: false
 
 ## Bắt đầu mô-đun
 
-Bạn cần bản Podbag Desktop và CLI có danh mục Training. Danh mục này được thêm sau v0.3.2. Bạn cũng cần Docker CLI. podbag không có lệnh `cp` riêng, nên các bước sao chép dùng `docker cp`. Phiên thực hành trỏ `docker` tới engine của chính phiên, không phải tới Docker bạn đã cài. Các bước dùng Docker CLI chạy được trên Linux và macOS. Trên Windows, Podbag Desktop không hiển thị mô-đun này.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên. Bạn cũng cần Docker CLI. podbag không có lệnh `cp` riêng, nên các bước sao chép dùng `docker cp`. Phiên thực hành trỏ `docker` tới engine của chính phiên, không phải tới Docker bạn đã cài. Các bước dùng Docker CLI chạy được trên Linux và macOS. Trên Windows, Podbag Desktop không hiển thị mô-đun này.
 
 Mở **Training** trong Podbag Desktop và chọn **Sao chép tệp và chuyển image bằng tệp lưu trữ**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Hoặc chạy lệnh này trong terminal:
 

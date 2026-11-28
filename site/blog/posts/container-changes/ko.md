@@ -17,7 +17,7 @@ draft: false
 
 ## 실습 시작
 
-Training 카탈로그가 들어 있는 Podbag Desktop과 CLI가 필요합니다. 이 기능은 v0.3.2 이후에 추가됐습니다.
+Podbag Desktop과 CLI 0.4.0 이상이 필요합니다.
 
 Podbag Desktop에서 **Training**을 열고 **컨테이너 변경 내용을 이미지로 저장하기**를 선택합니다. 새 모듈은 **새로 고침**을 누르면 나타납니다. 터미널에서 다음 명령을 실행해도 됩니다.
 

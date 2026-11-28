@@ -19,7 +19,7 @@ A web server can exit as soon as its startup script checks a required setting. I
 
 ## Install and start the module
 
-This module requires a build of Podbag Desktop and the CLI that supports `web-service-recovery`. It was added after v0.3.2.
+You need Podbag Desktop and the CLI, version 0.4.0 or later.
 
 [Download web-service-recovery.podbag](web-service-recovery.podbag). In Desktop, open **Training → Install module**, choose the file, and confirm. You can also install it from the download folder.
 

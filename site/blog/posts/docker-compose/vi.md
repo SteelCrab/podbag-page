@@ -17,7 +17,7 @@ Docker Compose chạy nhiều container từ một tệp, `compose.yaml`. Tệp 
 
 ## Bắt đầu mô-đun
 
-Bạn cần bản Podbag Desktop và CLI có danh mục Training. Danh mục này được thêm sau v0.3.2. Bạn cũng cần Docker CLI và plugin Docker Compose (`docker compose`). Bạn không cần Docker Engine. Các bước dùng Docker CLI chạy được trên Linux và macOS. Trên Windows, Podbag Desktop không hiển thị mô-đun này.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên. Bạn cũng cần Docker CLI và plugin Docker Compose (`docker compose`). Bạn không cần Docker Engine. Các bước dùng Docker CLI chạy được trên Linux và macOS. Trên Windows, Podbag Desktop không hiển thị mô-đun này.
 
 Mở **Training** trong Podbag Desktop và chọn **Chạy hai dịch vụ bằng Docker Compose**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Hoặc chạy lệnh này trong terminal:
 

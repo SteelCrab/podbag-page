@@ -19,7 +19,7 @@ draft: false
 
 ## モジュールをインストールして開始する
 
-このモジュールには、`container-network` に対応した Podbag Desktop と CLI のビルドが必要です。このモジュールは v0.3.2 より後に追加されました。
+Podbag Desktop と CLI の 0.4.0 以降が必要です。
 
 [container-network.podbag をダウンロード](container-network.podbag)します。Desktop で **Training → モジュールをインストール**を開き、ファイルを指定して確認します。ダウンロード先のフォルダーからインストールすることもできます。
 

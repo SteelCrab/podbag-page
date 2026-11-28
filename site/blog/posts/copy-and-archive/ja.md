@@ -17,7 +17,7 @@ draft: false
 
 ## モジュールを開始する
 
-Training カタログがある Podbag Desktop と CLI のビルドが必要です。カタログは v0.3.2 より後に追加されました。Docker CLI も必要です。podbag には専用の `cp` コマンドがないので、コピーの手順では `docker cp` を使います。実習環境は、`docker` をお使いの Docker の環境ではなく、実習環境のエンジンに向けます。Docker CLI の手順は Linux と macOS で動きます。Windows の Podbag Desktop には、このモジュールは表示されません。
+Podbag Desktop と CLI の 0.4.0 以降が必要です。Docker CLI も必要です。podbag には専用の `cp` コマンドがないので、コピーの手順では `docker cp` を使います。実習環境は、`docker` をお使いの Docker の環境ではなく、実習環境のエンジンに向けます。Docker CLI の手順は Linux と macOS で動きます。Windows の Podbag Desktop には、このモジュールは表示されません。
 
 Podbag Desktop で **Training** を開き、**ファイルをコピーし、イメージをアーカイブで移す**を選びます。新しいモジュールは**更新**の後に表示されます。ターミナルで次のコマンドを実行しても開始できます。
 

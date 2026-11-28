@@ -17,7 +17,7 @@ Docker Compose starts several containers from one file, `compose.yaml`. The file
 
 ## Start the module
 
-You need a build of Podbag Desktop and the CLI with the Training catalog. It was added after v0.3.2. You also need the Docker CLI and the Docker Compose plugin (`docker compose`). You do not need Docker Engine. The Docker CLI steps work on Linux and macOS. On Windows, Podbag Desktop leaves this module out.
+You need Podbag Desktop and the CLI, version 0.4.0 or later. You also need the Docker CLI and the Docker Compose plugin (`docker compose`). You do not need Docker Engine. The Docker CLI steps work on Linux and macOS. On Windows, Podbag Desktop leaves this module out.
 
 Open **Training** in Podbag Desktop and select **Run two services with Docker Compose**. New modules appear after **Refresh**. Or run this command in a terminal:
 

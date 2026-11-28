@@ -19,7 +19,7 @@ Los contenedores de la misma red pueden comunicarse por su nombre. En este módu
 
 ## Instala e inicia el módulo
 
-Este módulo necesita una versión de Podbag Desktop y de la CLI compatible con `container-network`. Se añadió después de v0.3.2.
+Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior.
 
 [Descargar container-network.podbag](container-network.podbag). En Desktop, abre **Training → Instalar módulo**, elige el archivo y confirma. También puedes instalarlo desde la carpeta de descargas.
 

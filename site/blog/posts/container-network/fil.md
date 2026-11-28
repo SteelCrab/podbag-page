@@ -19,7 +19,7 @@ Naaabot ng mga container sa parehong network ang isa't isa gamit ang pangalan. S
 
 ## I-install at simulan ang module
 
-Kailangan ng module na ito ng build ng Podbag Desktop at ng CLI na sumusuporta sa `container-network`. Idinagdag ito pagkatapos ng v0.3.2.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
 
 [I-download ang container-network.podbag](container-network.podbag). Sa Desktop, buksan ang **Training → I-install ang module**, piliin ang file, at kumpirmahin. Maaari mo rin itong i-install mula sa folder ng download.
 

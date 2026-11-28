@@ -17,7 +17,7 @@ An image is the read-only template that a container starts from. A tag is a name
 
 ## Start the module
 
-You need a build of Podbag Desktop and the CLI with the Training catalog. It was added after v0.3.2.
+You need Podbag Desktop and the CLI, version 0.4.0 or later.
 
 Open **Training** in Podbag Desktop and select **Pull, tag and remove an image**. New modules appear after **Refresh**. Or run this command in a terminal:
 

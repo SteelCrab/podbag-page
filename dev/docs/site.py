@@ -217,6 +217,8 @@ def main():
         shutil.copy(SITE / name, out / name)
     # The logos of the tools the benchmarks compare with.
     shutil.copytree(SITE / "logos", out / "logos")
+    # Pictures of Podbag Desktop for the home page, one per language and theme.
+    shutil.copytree(SITE / "home", out / "home")
     # `curl -fsSL https://podbag.dev/install.sh | sh` gets the same script as the repository.
     shutil.copy(REPO / "install.sh", out / "install.sh")
     for picture in sorted((REPO / "docs/images").iterdir()):
@@ -244,7 +246,7 @@ def main():
         group, decimal = SEPARATORS.get(code, (",", "."))
         values = dict(words)
         values.update({
-            "lang": code, "lang_name": name, "root": root, "site": URL,
+            "lang": code, "lang_name": name, "root": root, "site": URL, "version": ver,
             "group": group, "decimal": decimal,
             "canonical": URL + path_of(code),
             "alternates": "\n".join(

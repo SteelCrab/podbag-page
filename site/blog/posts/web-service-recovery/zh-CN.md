@@ -19,7 +19,7 @@ Web 服务器的启动脚本会检查必需的设置，缺少设置时会立即�
 
 ## 安装并开始模块
 
-本模块需要支持 `web-service-recovery` 的 Podbag Desktop 和 CLI 版本。该模块在 v0.3.2 之后加入。
+需要 Podbag Desktop 和 CLI 0.4.0 或更高版本。
 
 [下载 web-service-recovery.podbag](web-service-recovery.podbag)。在 Desktop 中打开 **Training → 安装模块**，选择文件并确认。也可以在下载目录中运行以下命令安装。
 

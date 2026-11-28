@@ -17,7 +17,7 @@ Un Dockerfile es un archivo de texto con los pasos que crean una imagen. `podbag
 
 ## Inicia el módulo
 
-Necesitas una versión de Podbag Desktop y de la CLI con el catálogo de Training. Se añadió después de v0.3.2.
+Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior.
 
 Abre **Training** en Podbag Desktop y selecciona **Crea una imagen a partir de un Dockerfile**. Los módulos nuevos aparecen después de **Actualizar**. O ejecuta este comando en una terminal:
 

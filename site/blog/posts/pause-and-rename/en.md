@@ -23,7 +23,7 @@ Open **Training** in Podbag Desktop and select **Pause and rename a container**.
 podbag lab start pause-and-rename
 ```
 
-You need a Podbag build with the Training catalog (after v0.3.2). Continue at the `training $` prompt.
+You need Podbag 0.4.0 or later. Continue at the `training $` prompt.
 
 To do the steps in the TUI instead of Podbag Desktop, add `--tui`.
 

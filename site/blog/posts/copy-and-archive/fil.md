@@ -17,7 +17,7 @@ Minsan kailangan mo ng file sa loob ng container, o ng file mula rito. Minsan ka
 
 ## Simulan ang module
 
-Kailangan mo ng build ng Podbag Desktop at ng CLI na may Training catalog. Idinagdag ito pagkatapos ng v0.3.2. Kailangan mo rin ang Docker CLI. Walang sariling `cp` command ang podbag, kaya `docker cp` ang gamit sa mga hakbang sa pagkopya. Itinuturo ng session ang `docker` sa sarili nitong engine, hindi sa Docker setup mo. Gumagana ang mga hakbang ng Docker CLI sa Linux at macOS. Sa Windows, hindi isinasama ng Podbag Desktop ang module na ito.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago. Kailangan mo rin ang Docker CLI. Walang sariling `cp` command ang podbag, kaya `docker cp` ang gamit sa mga hakbang sa pagkopya. Itinuturo ng session ang `docker` sa sarili nitong engine, hindi sa Docker setup mo. Gumagana ang mga hakbang ng Docker CLI sa Linux at macOS. Sa Windows, hindi isinasama ng Podbag Desktop ang module na ito.
 
 Buksan ang **Training** sa Podbag Desktop at piliin ang **Kumopya ng mga file at ilipat ang image bilang archive**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. O patakbuhin ang command na ito sa terminal:
 

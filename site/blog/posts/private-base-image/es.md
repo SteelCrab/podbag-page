@@ -23,7 +23,7 @@ Abre **Training** en Podbag Desktop y selecciona **Construye a partir de una ima
 podbag lab start private-base-image
 ```
 
-Necesitas una versión de Podbag que descargue las imágenes base con tu inicio de sesión (después de v0.3.2). Continúa en el prompt `training $`.
+Necesitas Podbag 0.4.0 o posterior. Continúa en el prompt `training $`.
 
 Para hacer los pasos en la TUI en lugar de Podbag Desktop, añade `--tui`.
 

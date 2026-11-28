@@ -17,7 +17,7 @@ Kayang ihain ng podbag ang Docker Engine API. Nakikipag-usap ang `docker` comman
 
 ## Simulan ang module
 
-Kailangan mo ng build ng Podbag Desktop at ng CLI na may Training catalog. Idinagdag ito pagkatapos ng v0.3.2. Kailangan mo rin ang Docker CLI (ang `docker` command). Hindi mo kailangan ang Docker Engine. Gumagana ang mga hakbang ng Docker CLI sa Linux at macOS. Sa Windows, hindi isinasama ng Podbag Desktop ang module na ito.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago. Kailangan mo rin ang Docker CLI (ang `docker` command). Hindi mo kailangan ang Docker Engine. Gumagana ang mga hakbang ng Docker CLI sa Linux at macOS. Sa Windows, hindi isinasama ng Podbag Desktop ang module na ito.
 
 Buksan ang **Training** sa Podbag Desktop at piliin ang **Gamitin ang Docker CLI kasama ang Podbag**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. O patakbuhin ang command na ito sa terminal:
 

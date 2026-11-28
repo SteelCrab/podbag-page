@@ -23,7 +23,7 @@ Mở **Training** trong Podbag Desktop và chọn **Công bố cổng UDP**. Mô
 podbag lab start udp-ports
 ```
 
-Bạn cần bản Podbag có danh mục Training (sau v0.3.2). Tiếp tục tại dấu nhắc `training $`.
+Bạn cần Podbag 0.4.0 trở lên. Tiếp tục tại dấu nhắc `training $`.
 
 Để làm các bước trong TUI thay cho Podbag Desktop, hãy thêm `--tui`.
 

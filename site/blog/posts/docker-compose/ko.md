@@ -17,7 +17,7 @@ Docker Compose는 파일 하나(`compose.yaml`)로 컨테이너 여러 개를 �
 
 ## 실습 시작
 
-Training 카탈로그가 들어 있는 Podbag Desktop과 CLI가 필요합니다. 이 기능은 v0.3.2 이후에 추가됐습니다. Docker CLI와 Docker Compose 플러그인(`docker compose`)도 필요합니다. Docker Engine은 필요 없습니다. Docker CLI 단계는 Linux와 macOS에서 할 수 있습니다. Windows의 Podbag Desktop은 이 모듈을 목록에 보여 주지 않습니다.
+Podbag Desktop과 CLI 0.4.0 이상이 필요합니다. Docker CLI와 Docker Compose 플러그인(`docker compose`)도 필요합니다. Docker Engine은 필요 없습니다. Docker CLI 단계는 Linux와 macOS에서 할 수 있습니다. Windows의 Podbag Desktop은 이 모듈을 목록에 보여 주지 않습니다.
 
 Podbag Desktop에서 **Training**을 열고 **Docker Compose로 서비스 두 개 실행하기**를 선택합니다. 새 모듈은 **새로 고침**을 누르면 나타납니다. 터미널에서 다음 명령을 실행해도 됩니다.
 

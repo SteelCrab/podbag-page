@@ -19,7 +19,7 @@ Máy chủ web có thể thoát ngay khi script khởi động kiểm tra một 
 
 ## Cài và bắt đầu mô-đun
 
-Mô-đun này cần bản Podbag Desktop và CLI có hỗ trợ `web-service-recovery`. Mô-đun được thêm sau v0.3.2.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
 
 [Tải web-service-recovery.podbag](web-service-recovery.podbag). Trong Desktop, mở **Training → Cài mô-đun**, chọn tệp và xác nhận. Bạn cũng có thể cài từ thư mục tải xuống.
 

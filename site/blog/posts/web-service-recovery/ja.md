@@ -19,7 +19,7 @@ Web サーバーは、起動スクリプトが必須の設定を確認した時�
 
 ## モジュールをインストールして開始する
 
-このモジュールには、`web-service-recovery` に対応した Podbag Desktop と CLI のビルドが必要です。このモジュールは v0.3.2 より後に追加されました。
+Podbag Desktop と CLI の 0.4.0 以降が必要です。
 
 [web-service-recovery.podbag をダウンロード](web-service-recovery.podbag)します。Desktop で **Training → モジュールをインストール**を開き、ファイルを指定して確認します。ダウンロード先のフォルダーからインストールすることもできます。
 

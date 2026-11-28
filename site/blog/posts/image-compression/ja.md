@@ -23,7 +23,7 @@ Podbag Desktop で **Training** を開き、**使っていないイメージを�
 podbag lab start image-compression
 ```
 
-イメージ圧縮に対応した Podbag のビルドが必要です(v0.3.2 より後)。`training $` プロンプトが表示されたら続けます。
+Podbag 0.4.0 以降が必要です。`training $` プロンプトが表示されたら続けます。
 
 Podbag Desktop の代わりに TUI で手順を進めるには、`--tui` を付けます。
 

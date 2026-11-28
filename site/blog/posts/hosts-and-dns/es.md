@@ -23,7 +23,7 @@ Abre **Training** en Podbag Desktop y selecciona **Configura los hosts y el DNS 
 podbag lab start hosts-and-dns
 ```
 
-Necesitas una versión de Podbag con `--add-host` y `--dns` (después de v0.3.2). Continúa en el prompt `training $`.
+Necesitas Podbag 0.4.0 o posterior. Continúa en el prompt `training $`.
 
 Para hacer los pasos en la TUI en lugar de Podbag Desktop, añade `--tui`.
 

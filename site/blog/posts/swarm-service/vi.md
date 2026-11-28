@@ -17,7 +17,7 @@ draft: false
 
 ## Bắt đầu mô-đun
 
-Bạn cần bản Podbag Desktop và CLI có danh mục Training. Danh mục này được thêm sau v0.3.2. Bạn cũng cần Docker CLI (lệnh `docker`). Bạn không cần Docker Engine. Các bước dùng Docker CLI chạy được trên Linux và macOS. Trên Windows, Podbag Desktop không hiển thị mô-đun này.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên. Bạn cũng cần Docker CLI (lệnh `docker`). Bạn không cần Docker Engine. Các bước dùng Docker CLI chạy được trên Linux và macOS. Trên Windows, Podbag Desktop không hiển thị mô-đun này.
 
 Mở **Training** trong Podbag Desktop và chọn **Chạy dịch vụ ở chế độ Swarm**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Hoặc chạy lệnh này trong terminal:
 

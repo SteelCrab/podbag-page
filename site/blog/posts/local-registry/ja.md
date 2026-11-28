@@ -17,7 +17,7 @@ draft: false
 
 ## モジュールを開始する
 
-Training カタログがある Podbag Desktop と CLI のビルドが必要です。カタログは v0.3.2 より後に追加されました。
+Podbag Desktop と CLI の 0.4.0 以降が必要です。
 
 Podbag Desktop で **Training** を開き、**ローカルレジストリで push と pull を行う**を選びます。新しいモジュールは**更新**の後に表示されます。ターミナルで次のコマンドを実行しても開始できます。
 
