@@ -93,7 +93,7 @@ Pumunta sa **Mga practice container → web → Tingnan ang mga port**. Piliin a
 
 Ihinto at alisin ang container gamit ang `docker`. Sinusuri ng Podbag na humihinto ang `web`, at saka na wala na ito.
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Ihinto**.
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `web`.
 - **Sa TUI:** Piliin ang `web` sa **Mga container** at pindutin ang `x`.
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Alisin** at kumpirmahin.
 - **Sa TUI:** Piliin ang `web` sa **Mga container**, pindutin ang `d`, saka ang `y`.

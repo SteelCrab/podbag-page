@@ -33,6 +33,19 @@ podbag lab start container-lifecycle --tui
 
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
 
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
 ## 起動せずにコンテナを作成する
 
 `podbag create` はコンテナを作成しますが、プログラムは起動しません。このプログラムは小さなシェルのループです。停止シグナル（`TERM`）を受け取るまで動き、受け取ると終了コード `0` で終わります。
@@ -74,7 +87,7 @@ Podbag は `app` が実行中であることを確認します。
 podbag stop app
 ```
 
-- **Podbag Desktop で:** **実習コンテナ → app → 停止**を選びます。
+- **Podbag Desktop で:** **実習コンテナ → app → 停止**を選びます。停止ボタンは `app` の行の右端にある □ アイコンです。
 - **TUI で:** **コンテナ**で `app` を選び、`x` を押します。
 
 Podbag は `app` が `exited` の状態であることを確認します。

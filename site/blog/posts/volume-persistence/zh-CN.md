@@ -23,23 +23,17 @@ draft: false
 
 [![替换容器后卷仍然保留](volume-life.webp)](volume-life.mp4)
 
-## 安装模块
-
-[下载 volume-persistence.podbag](volume-persistence.podbag)。在 Desktop 中，点击 **Training** 顶部的**安装模块**。选择下载的文件并确认。
-
-```sh
-podbag lab install volume-persistence.podbag
-```
-
-![安装确认窗口显示模块和文件名](install-en.png)
-
 ## 开始实验
 
-在侧栏中展开 **Training**，选择该模块。将启动命令复制到终端中运行。终端显示 `training $` 提示符后继续。
+需要 Podbag Desktop 和 CLI 0.4.0 或更高版本。
+
+在 Podbag Desktop 中打开 **Training**，选择**在不同容器之间保留文件**。点击**刷新**后会出现新模块。在终端中运行显示的启动命令。
 
 ```sh
 podbag lab start volume-persistence
 ```
+
+终端显示 `training $` 提示符后继续。实验环境有自己的镜像存储，开始时是空的。
 
 ![开始实验](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start volume-persistence --tui
 ```
 
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
+
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
+![实验容器页面上的“拉取 docker.io/library/busybox:1.37.0”按钮](gui-pull-en.png)
 
 ## 创建卷
 
@@ -114,25 +123,37 @@ podbag rm app-b
 
 ## 打开卷详情
 
-选择**实验卷 → training-data**。详情中显示卷名和挂载点。
+`volume inspect` 会显示卷的详细信息，例如名称和挂载点。可以运行命令，也可以在 Desktop 或 TUI 中打开这个卷。
+
+```sh
+podbag volume inspect training-data
+```
 
 - **在 Podbag Desktop 中：** 选择**实验卷 → training-data**。
 - **在 TUI 中：** 在**卷**中选择 `training-data`，然后按 `Enter`。
+
+Podbag 会检查详细信息中是否有 `training-data`。
 
 ![打开卷详情](inspect-en.png)
 
 ![打开卷详情](gui-inspect-en.png)
 
-## 在 Desktop 中删除卷
+## 删除卷
 
-点击**删除**，确认对话框中显示的是 `training-data`。卷及其中的文件会被删除。
+`volume rm` 会删除卷及其中的文件。可以运行命令，也可以在 Desktop 或 TUI 中删除。在 Desktop 中，请确认对话框中显示的是 `training-data`。
+
+```sh
+podbag volume rm training-data
+```
 
 - **在 Podbag Desktop 中：** 选择**实验卷 → training-data → 删除**并确认。
 - **在 TUI 中：** 在**卷**中选择 `training-data`，按 `d`，再按 `y`。
 
-![在 Desktop 中删除卷](delete-en.png)
+Podbag 会检查 `training-data` 是否已删除。
 
-![在 Desktop 中删除卷](gui-delete-en.png)
+![删除卷](delete-en.png)
+
+![删除卷](gui-delete-en.png)
 
 ## 检查卷列表
 

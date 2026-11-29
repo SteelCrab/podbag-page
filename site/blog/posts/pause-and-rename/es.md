@@ -33,6 +33,19 @@ podbag lab start pause-and-rename --tui
 
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
 
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
 ## Ejecuta un servidor web
 
 Ejecuta un pequeño servidor web llamado `web`. Sirve el texto `Hello from web` y publica el puerto `18090` en tu computadora. Si `18090` ya está en uso, usa el puerto que indica Training.

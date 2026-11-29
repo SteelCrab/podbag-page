@@ -33,6 +33,19 @@ podbag lab start restart-policies --tui
 
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
 
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
 ## 失敗するジョブを実行する
 
 `job` という名前のコンテナを実行します。このコンテナは `try` と表示し、エラーコード `1` で終了します。`--restart on-failure:3` オプションは、エラーの後にコンテナを再起動します。再起動は最大 3 回です。
@@ -93,7 +106,7 @@ Podbag は、`app` が少なくとも 1 回再起動するまで待ちます。P
 podbag stop app
 ```
 
-- **Podbag Desktop で:** **実習コンテナ → app → 停止**を選びます。
+- **Podbag Desktop で:** **実習コンテナ → app → 停止**を選びます。停止ボタンは `app` の行の右端にある □ アイコンです。
 - **TUI で:** **コンテナ**で `app` を選び、`x` を押します。
 
 Podbag は `app` が停止したことを確認します。すべてのコンテナを一覧表示し、停止したままであることを確認します。

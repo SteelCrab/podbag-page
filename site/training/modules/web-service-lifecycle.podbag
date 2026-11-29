@@ -1,5 +1,5 @@
 {
-  "format": "podbag-course-v1",
+  "format": "podbag-course-v2",
   "id": "web-service-lifecycle",
   "port": 18081,
   "translations": {
@@ -41,15 +41,36 @@
   },
   "steps": [
     {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
+    {
       "key": "create",
       "names": {
-        "en": "Create the volume in the CLI",
-        "ko": "CLI에서 볼륨 만들기",
-        "ja": "CLI でボリュームを作成する",
-        "zh-CN": "在 CLI 中创建卷",
-        "fil": "Gumawa ng volume sa CLI",
-        "es": "Crea el volumen en la CLI",
-        "vi": "Tạo volume trong CLI"
+        "en": "Create the volume",
+        "ko": "볼륨 만들기",
+        "ja": "ボリュームを作成する",
+        "zh-CN": "创建卷",
+        "fil": "Gumawa ng volume",
+        "es": "Crea el volumen",
+        "vi": "Tạo volume"
       },
       "command": "podbag volume create site-data",
       "check": {
@@ -114,29 +135,34 @@
     {
       "key": "stop",
       "names": {
-        "en": "Stop the container in Desktop",
-        "ko": "Desktop에서 컨테이너 중지하기",
-        "ja": "Desktop でコンテナを停止する",
-        "zh-CN": "在 Desktop 中停止容器",
-        "fil": "Ihinto ang container sa Desktop",
-        "es": "Detén el contenedor en Desktop",
-        "vi": "Dừng container trong Desktop"
+        "en": "Stop the container",
+        "ko": "컨테이너 중지하기",
+        "ja": "コンテナを停止する",
+        "zh-CN": "停止容器",
+        "fil": "Ihinto ang container",
+        "es": "Detén el contenedor",
+        "vi": "Dừng container"
       },
       "check": {
-        "kind": "desktop-stop",
+        "kind": "container-stopped",
+        "name": "site-v1"
+      },
+      "command": "podbag stop site-v1",
+      "ui": {
+        "action": "stop",
         "name": "site-v1"
       }
     },
     {
       "key": "remove",
       "names": {
-        "en": "Remove the container in the CLI",
-        "ko": "CLI에서 컨테이너 삭제하기",
-        "ja": "CLI でコンテナを削除する",
-        "zh-CN": "在 CLI 中删除容器",
-        "fil": "Burahin ang container sa CLI",
-        "es": "Elimina el contenedor en la CLI",
-        "vi": "Xóa container trong CLI"
+        "en": "Remove the container",
+        "ko": "컨테이너 삭제하기",
+        "ja": "コンテナを削除する",
+        "zh-CN": "删除容器",
+        "fil": "Burahin ang container",
+        "es": "Elimina el contenedor",
+        "vi": "Xóa container"
       },
       "command": "podbag rm site-v1",
       "check": {
@@ -201,29 +227,34 @@
     {
       "key": "stopReplacement",
       "names": {
-        "en": "Stop the replacement server in Desktop",
-        "ko": "Desktop에서 교체 서버 중지하기",
-        "ja": "Desktop で交換後のサーバーを停止する",
-        "zh-CN": "在 Desktop 中停止替换服务器",
-        "fil": "Ihinto ang kapalit na server sa Desktop",
-        "es": "Detén el servidor de reemplazo en Desktop",
-        "vi": "Dừng máy chủ thay thế trong Desktop"
+        "en": "Stop the replacement server",
+        "ko": "교체 서버 중지하기",
+        "ja": "交換後のサーバーを停止する",
+        "zh-CN": "停止替换服务器",
+        "fil": "Ihinto ang kapalit na server",
+        "es": "Detén el servidor de reemplazo",
+        "vi": "Dừng máy chủ thay thế"
       },
       "check": {
-        "kind": "desktop-stop",
+        "kind": "container-stopped",
+        "name": "site-v2"
+      },
+      "command": "podbag stop site-v2",
+      "ui": {
+        "action": "stop",
         "name": "site-v2"
       }
     },
     {
       "key": "removeReplacement",
       "names": {
-        "en": "Remove the replacement server in the CLI",
-        "ko": "CLI에서 교체 서버 삭제하기",
-        "ja": "CLI で交換後のサーバーを削除する",
-        "zh-CN": "在 CLI 中删除替换服务器",
-        "fil": "Burahin ang kapalit na server sa CLI",
-        "es": "Elimina el servidor de reemplazo en la CLI",
-        "vi": "Xóa máy chủ thay thế trong CLI"
+        "en": "Remove the replacement server",
+        "ko": "교체 서버 삭제하기",
+        "ja": "交換後のサーバーを削除する",
+        "zh-CN": "删除替换服务器",
+        "fil": "Burahin ang kapalit na server",
+        "es": "Elimina el servidor de reemplazo",
+        "vi": "Xóa máy chủ thay thế"
       },
       "command": "podbag rm site-v2",
       "check": {
@@ -238,32 +269,42 @@
     {
       "key": "inspect",
       "names": {
-        "en": "Inspect the volume in Practice volumes",
-        "ko": "실습 볼륨에서 상세 정보 열기",
-        "ja": "実習ボリュームで詳細を開く",
-        "zh-CN": "在实验卷中查看详情",
-        "fil": "Buksan ang detalye sa Mga practice volume",
-        "es": "Abre los detalles en Volúmenes de práctica",
-        "vi": "Mở chi tiết trong Volume thực hành"
+        "en": "Inspect the volume",
+        "ko": "볼륨 상세 정보 보기",
+        "ja": "ボリュームの詳細を見る",
+        "zh-CN": "查看卷的详细信息",
+        "fil": "Tingnan ang mga detalye ng volume",
+        "es": "Consulta los detalles del volumen",
+        "vi": "Xem chi tiết volume"
       },
       "check": {
-        "kind": "desktop-inspect-volume",
+        "kind": "output-contains",
+        "text": "site-data"
+      },
+      "command": "podbag volume inspect site-data",
+      "ui": {
+        "action": "inspect",
         "name": "site-data"
       }
     },
     {
       "key": "delete",
       "names": {
-        "en": "Delete the volume in Desktop",
-        "ko": "Desktop에서 볼륨 삭제하기",
-        "ja": "Desktop でボリュームを削除する",
-        "zh-CN": "在 Desktop 中删除卷",
-        "fil": "Burahin ang volume sa Desktop",
-        "es": "Elimina el volumen en Desktop",
-        "vi": "Xóa volume trong Desktop"
+        "en": "Delete the volume",
+        "ko": "볼륨 삭제하기",
+        "ja": "ボリュームを削除する",
+        "zh-CN": "删除卷",
+        "fil": "Burahin ang volume",
+        "es": "Elimina el volumen",
+        "vi": "Xóa volume"
       },
       "check": {
-        "kind": "desktop-delete-volume",
+        "kind": "volume-absent",
+        "name": "site-data"
+      },
+      "command": "podbag volume rm site-data",
+      "ui": {
+        "action": "remove-volume",
         "name": "site-data"
       }
     },

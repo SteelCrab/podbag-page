@@ -33,6 +33,19 @@ podbag lab start restart-policies --tui
 
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
 
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
 ## Ejecuta una tarea que falla
 
 Ejecuta un contenedor llamado `job`. Muestra `try` y termina con el código de error `1`. La opción `--restart on-failure:3` lo vuelve a iniciar después de un error, como máximo 3 veces.
@@ -93,7 +106,7 @@ Podbag espera hasta que `app` se haya reiniciado al menos una vez. `--restart un
 podbag stop app
 ```
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → app → Detener**.
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → app → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `app`.
 - **En la TUI:** Selecciona `app` en **Contenedores** y pulsa `x`.
 
 Podbag comprueba que `app` se ha detenido. Lista todos los contenedores para ver que sigue detenido.

@@ -21,23 +21,17 @@ Palitan ang tumatakbong web service nang hindi nawawala ang laman nito. Gamitin 
 
 [Patakbuhin ang iyong unang container](../container-basics/) → [Buksan ang web server sa browser](../web-basics/) → [Panatilihin ang mga file sa pagitan ng mga container](../volume-persistence/) → **Palitan at linisin ang web service**
 
-## I-install ang module
-
-[I-download ang web-service-lifecycle.podbag](web-service-lifecycle.podbag). Sa Desktop, piliin ang **I-install ang module** sa itaas ng **Training**. Piliin ang na-download na file at kumpirmahin.
-
-```sh
-podbag lab install web-service-lifecycle.podbag
-```
-
-![Kumpirmasyon ng pag-install na may pangalan ng module at file](install-en.png)
-
 ## Simulan ang practice session
 
-Palawakin ang **Training** sa sidebar at piliin ang module. Kopyahin ang command sa pagsisimula sa terminal mo. Magpatuloy kapag lumabas ang prompt na `training $`.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
+
+Buksan ang **Training** sa Podbag Desktop at piliin ang **Palitan at linisin ang web service**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. Patakbuhin sa terminal mo ang command sa pagsisimula na ipinapakita nito.
 
 ```sh
 podbag lab start web-service-lifecycle
 ```
+
+Magpatuloy kapag lumabas ang prompt na `training $`. May sariling image store ang practice session, at wala itong laman sa simula.
 
 ![Simulan ang practice session](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start web-service-lifecycle --tui
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
 
 Kung gamit na ang default na port, gamitin ang port na nasa Training. Pareho ang port sa command at sa address ng browser.
+
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
+![Ang button na I-pull ang docker.io/library/busybox:1.37.0 sa Mga practice container](gui-pull-en.png)
 
 ## Gumawa ng volume ng site
 
@@ -81,6 +90,8 @@ Piliin ang **Mga practice container → site-v1 → Tingnan ang mga port**. Ting
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → site-v1 → Tingnan ang mga port**.
 - **Sa TUI:** Piliin ang `site-v1` sa **Mga container** at pindutin ang `Enter`.
 
+Sa terminal, ipinapakita ng `podbag ps` ang parehong mapping sa column na PORTS: `127.0.0.1:18081->8080/tcp`. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
+
 ![Tingnan ang mga port ng unang server](ports-en.png)
 
 ![Tingnan ang mga port ng unang server](gui-ports-en.png)
@@ -98,10 +109,16 @@ Piliin ang **Buksan sa browser**. Tiyaking ipinapakita ng page ang **My Podbag s
 
 ## Ihinto ang unang server
 
-Piliin ang **Mga practice container → site-v1 → Ihinto**.
+Pinapahinto ng `stop` ang tumatakbong container. Hindi nabubura ang container. Nananatili ito sa state na `exited`. Patakbuhin ang command, o ihinto ito sa Desktop o sa TUI.
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → site-v1 → Ihinto**.
+```sh
+podbag stop site-v1
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → site-v1 → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `site-v1`.
 - **Sa TUI:** Piliin ang `site-v1` sa **Mga container** at pindutin ang `x`.
+
+Sinusuri ng Podbag na huminto na ang `site-v1`.
 
 ![Ihinto ang unang server](stop-en.png)
 
@@ -137,6 +154,8 @@ Piliin ang **Mga practice container → site-v2 → Tingnan ang mga port**. Tiya
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → site-v2 → Tingnan ang mga port**.
 - **Sa TUI:** Piliin ang `site-v2` sa **Mga container** at pindutin ang `Enter`.
 
+Sa terminal, ipinapakita ng `podbag ps` ang parehong mapping sa column na PORTS: `127.0.0.1:18081->8080/tcp`. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
+
 ![Tingnan ang mga port ng pamalit na server](portsReplacement-en.png)
 
 ![Tingnan ang mga port ng pamalit na server](gui-ports-replacement-en.png)
@@ -154,10 +173,16 @@ Piliin ulit ang **Buksan sa browser**. Ipinapakita pa rin ng page ang **My Podba
 
 ## Ihinto ang pamalit na server
 
-Piliin ang **Mga practice container → site-v2 → Ihinto**.
+Pinapahinto ng `stop` ang tumatakbong container. Hindi nabubura ang container. Nananatili ito sa state na `exited`. Patakbuhin ang command, o ihinto ito sa Desktop o sa TUI.
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → site-v2 → Ihinto**.
+```sh
+podbag stop site-v2
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → site-v2 → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `site-v2`.
 - **Sa TUI:** Piliin ang `site-v2` sa **Mga container** at pindutin ang `x`.
+
+Sinusuri ng Podbag na huminto na ang `site-v2`.
 
 ![Ihinto ang pamalit na server](stopReplacement-en.png)
 
@@ -178,10 +203,16 @@ podbag rm site-v2
 
 ## Buksan ang detalye ng volume ng site
 
-Piliin ang **Mga practice volume → site-data** para makita ang natitirang volume.
+Ipinapakita ng `volume inspect` ang mga detalye ng volume, gaya ng pangalan at mount point nito. Patakbuhin ang command, o buksan ang volume sa Desktop o sa TUI.
+
+```sh
+podbag volume inspect site-data
+```
 
 - **Sa Podbag Desktop:** Piliin ang **Mga practice volume → site-data**.
 - **Sa TUI:** Piliin ang `site-data` sa **Mga volume** at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na nasa mga detalye ang `site-data`.
 
 ![Buksan ang detalye ng volume ng site](inspect-en.png)
 
@@ -189,10 +220,16 @@ Piliin ang **Mga practice volume → site-data** para makita ang natitirang volu
 
 ## Burahin ang volume ng site
 
-Piliin ang **Alisin** at tiyakin ang pangalan ng volume.
+Binubura ng `volume rm` ang volume at ang mga file sa loob nito. Patakbuhin ang command, o burahin ito sa Desktop o sa TUI. Sa Desktop, tiyaking `site-data` ang nakasulat sa dialog.
+
+```sh
+podbag volume rm site-data
+```
 
 - **Sa Podbag Desktop:** Piliin ang **Mga practice volume → site-data → Alisin** at kumpirmahin.
 - **Sa TUI:** Piliin ang `site-data` sa **Mga volume**, pindutin ang `d`, saka ang `y`.
+
+Sinusuri ng Podbag na wala na ang `site-data`.
 
 ![Burahin ang volume ng site](delete-en.png)
 

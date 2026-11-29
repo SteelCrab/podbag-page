@@ -33,6 +33,19 @@ podbag lab start restart-policies --tui
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
 
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
 ## Chạy một tác vụ bị lỗi
 
 Chạy một container tên `job`. Nó in `try` và kết thúc với mã lỗi `1`. Tùy chọn `--restart on-failure:3` chạy lại nó sau mỗi lỗi, tối đa 3 lần.
@@ -93,7 +106,7 @@ Podbag chờ đến khi `app` đã khởi động lại ít nhất một lần. 
 podbag stop app
 ```
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → app → Dừng**.
+- **Trong Podbag Desktop:** Chọn **Container thực hành → app → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `app`.
 - **Trong TUI:** Chọn `app` trong **Container** rồi nhấn `x`.
 
 Podbag kiểm tra rằng `app` đã dừng. Liệt kê tất cả container để thấy nó vẫn ở trạng thái dừng.

@@ -77,6 +77,8 @@ Mở **Container thực hành → lab-web → Xem cổng**. Ánh xạ mặc đ�
 - **Trong Podbag Desktop:** Chọn **Container thực hành → lab-web → Xem cổng**.
 - **Trong TUI:** Chọn `lab-web` trong **Container** rồi nhấn `Enter`.
 
+Trong terminal, `podbag ps` hiển thị cùng ánh xạ ở cột PORTS: `127.0.0.1:18080->8080/tcp`. Bước này được hoàn thành trong Desktop hoặc TUI.
+
 ![Kiểm tra ánh xạ cổng trong Desktop](ports-en.png)
 
 ![Kiểm tra ánh xạ cổng trong Desktop](gui-ports-en.png)

@@ -33,6 +33,19 @@ podbag lab start container-exec --tui
 
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
 
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
 ## Magpatakbo ng container na may environment variable
 
 Ang environment variable ay pangalan na may value na nababasa ng mga program. Nagbibigay ng isa sa container ang option na `-e`. Pinapatakbo ng container ang `sleep 3600`. Kaya tumatakbo ito nang isang oras at wala nang iba pang ginagawa. Pinapatakbo ito ng option na `-d` sa background.

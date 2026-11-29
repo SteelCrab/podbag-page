@@ -33,6 +33,19 @@ podbag lab start pause-and-rename --tui
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
 
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
 ## Chạy máy chủ web
 
 Chạy một máy chủ web nhỏ tên `web`. Nó phục vụ dòng chữ `Hello from web` và công bố cổng `18090` trên máy tính của bạn. Nếu `18090` đang được dùng, hãy dùng cổng hiển thị trong Training.

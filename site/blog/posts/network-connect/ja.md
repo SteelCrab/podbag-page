@@ -33,6 +33,19 @@ podbag lab start network-connect --tui
 
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
 
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
 ## 2 つのネットワークを作成する
 
 ネットワーク `front-net` と `back-net` を作成します。それぞれが独立したブリッジで、専用のアドレスを持ちます。
@@ -72,7 +85,7 @@ Podbag は、停止しているコンテナのネットワークだけを変更�
 podbag stop api
 ```
 
-- **Podbag Desktop で:** **実習コンテナ → api → 停止**を選びます。
+- **Podbag Desktop で:** **実習コンテナ → api → 停止**を選びます。停止ボタンは `api` の行の右端にある □ アイコンです。
 - **TUI で:** **コンテナ**で `api` を選び、`x` を押します。
 
 Podbag は `api` が `exited` の状態であることを確認します。
@@ -112,7 +125,7 @@ podbag run --rm --network back-net docker.io/library/busybox:1.37.0 wget -qO- ht
 
 もう一度 `api` を停止します。次に、`podbag network disconnect` で `api` から `back-net` を外します。
 
-- **Podbag Desktop で:** **実習コンテナ → api → 停止**を選びます。
+- **Podbag Desktop で:** **実習コンテナ → api → 停止**を選びます。停止ボタンは `api` の行の右端にある □ アイコンです。
 - **TUI で:** **コンテナ**で `api` を選び、`x` を押します。
 
 ```sh

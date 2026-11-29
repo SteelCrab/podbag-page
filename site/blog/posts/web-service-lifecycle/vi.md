@@ -21,23 +21,17 @@ Thay thế một dịch vụ web đang chạy mà vẫn giữ nội dung của n
 
 [Chạy container đầu tiên](../container-basics/) → [Mở máy chủ web trong trình duyệt](../web-basics/) → [Giữ tệp khi thay container](../volume-persistence/) → **Thay thế và dọn dẹp dịch vụ web**
 
-## Cài mô-đun
-
-[Tải web-service-lifecycle.podbag](web-service-lifecycle.podbag). Trong Desktop, chọn **Cài mô-đun** ở đầu mục **Training**. Chọn tệp đã tải và xác nhận.
-
-```sh
-podbag lab install web-service-lifecycle.podbag
-```
-
-![Hộp thoại xác nhận cài đặt có tên mô-đun và tên tệp](install-en.png)
-
 ## Bắt đầu phiên thực hành
 
-Mở rộng **Training** ở thanh bên và chọn mô-đun. Sao chép lệnh bắt đầu vào terminal của bạn. Tiếp tục khi thấy dấu nhắc `training $`.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
+
+Mở **Training** trong Podbag Desktop và chọn **Thay thế và dọn dẹp dịch vụ web**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Chạy lệnh bắt đầu hiển thị ở đó trong terminal của bạn.
 
 ```sh
 podbag lab start web-service-lifecycle
 ```
+
+Tiếp tục khi thấy dấu nhắc `training $`. Phiên thực hành có kho image riêng, và lúc đầu kho này trống.
 
 ![Bắt đầu phiên thực hành](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start web-service-lifecycle --tui
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
 
 Nếu cổng mặc định đang được dùng, hãy dùng cổng hiển thị trong Training. Lệnh và địa chỉ trình duyệt hiển thị cùng một cổng.
+
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
+![Nút Tải docker.io/library/busybox:1.37.0 trong Container thực hành](gui-pull-en.png)
 
 ## Tạo volume cho trang web
 
@@ -81,6 +90,8 @@ Chọn **Container thực hành → site-v1 → Xem cổng**. Kiểm tra địa 
 - **Trong Podbag Desktop:** Chọn **Container thực hành → site-v1 → Xem cổng**.
 - **Trong TUI:** Chọn `site-v1` trong **Container** rồi nhấn `Enter`.
 
+Trong terminal, `podbag ps` hiển thị cùng ánh xạ ở cột PORTS: `127.0.0.1:18081->8080/tcp`. Bước này được hoàn thành trong Desktop hoặc TUI.
+
 ![Kiểm tra cổng của máy chủ đầu tiên](ports-en.png)
 
 ![Kiểm tra cổng của máy chủ đầu tiên](gui-ports-en.png)
@@ -98,10 +109,16 @@ Chọn **Mở trong trình duyệt**. Kiểm tra rằng trang hiển thị **My 
 
 ## Dừng máy chủ đầu tiên
 
-Chọn **Container thực hành → site-v1 → Dừng**.
+`stop` dừng một container đang chạy. Container không bị xóa. Nó vẫn còn với trạng thái `exited`. Hãy chạy lệnh, hoặc dừng nó trong Desktop hay TUI.
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → site-v1 → Dừng**.
+```sh
+podbag stop site-v1
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → site-v1 → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `site-v1`.
 - **Trong TUI:** Chọn `site-v1` trong **Container** rồi nhấn `x`.
+
+Podbag kiểm tra rằng `site-v1` đã dừng.
 
 ![Dừng máy chủ đầu tiên](stop-en.png)
 
@@ -137,6 +154,8 @@ Chọn **Container thực hành → site-v2 → Xem cổng**. Kiểm tra rằng 
 - **Trong Podbag Desktop:** Chọn **Container thực hành → site-v2 → Xem cổng**.
 - **Trong TUI:** Chọn `site-v2` trong **Container** rồi nhấn `Enter`.
 
+Trong terminal, `podbag ps` hiển thị cùng ánh xạ ở cột PORTS: `127.0.0.1:18081->8080/tcp`. Bước này được hoàn thành trong Desktop hoặc TUI.
+
 ![Kiểm tra cổng của máy chủ thay thế](portsReplacement-en.png)
 
 ![Kiểm tra cổng của máy chủ thay thế](gui-ports-replacement-en.png)
@@ -154,10 +173,16 @@ Chọn lại **Mở trong trình duyệt**. Trang vẫn hiển thị **My Podbag
 
 ## Dừng máy chủ thay thế
 
-Chọn **Container thực hành → site-v2 → Dừng**.
+`stop` dừng một container đang chạy. Container không bị xóa. Nó vẫn còn với trạng thái `exited`. Hãy chạy lệnh, hoặc dừng nó trong Desktop hay TUI.
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → site-v2 → Dừng**.
+```sh
+podbag stop site-v2
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → site-v2 → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `site-v2`.
 - **Trong TUI:** Chọn `site-v2` trong **Container** rồi nhấn `x`.
+
+Podbag kiểm tra rằng `site-v2` đã dừng.
 
 ![Dừng máy chủ thay thế](stopReplacement-en.png)
 
@@ -178,10 +203,16 @@ podbag rm site-v2
 
 ## Mở chi tiết volume của trang web
 
-Chọn **Volume thực hành → site-data** để xem volume còn lại.
+`volume inspect` hiển thị chi tiết của volume, như tên và điểm gắn kết. Hãy chạy lệnh, hoặc mở volume trong Desktop hay TUI.
+
+```sh
+podbag volume inspect site-data
+```
 
 - **Trong Podbag Desktop:** Chọn **Volume thực hành → site-data**.
 - **Trong TUI:** Chọn `site-data` trong **Volume** rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng chi tiết có `site-data`.
 
 ![Mở chi tiết volume của trang web](inspect-en.png)
 
@@ -189,10 +220,16 @@ Chọn **Volume thực hành → site-data** để xem volume còn lại.
 
 ## Xóa volume của trang web
 
-Chọn **Xóa** và xác nhận tên volume.
+`volume rm` xóa volume và các tệp bên trong. Hãy chạy lệnh, hoặc xóa nó trong Desktop hay TUI. Trong Desktop, hãy kiểm tra hộp thoại hiển thị `site-data`.
+
+```sh
+podbag volume rm site-data
+```
 
 - **Trong Podbag Desktop:** Chọn **Volume thực hành → site-data → Xóa** và xác nhận.
 - **Trong TUI:** Chọn `site-data` trong **Volume**, nhấn `d`, rồi nhấn `y`.
+
+Podbag kiểm tra rằng `site-data` đã bị xóa.
 
 ![Xóa volume của trang web](delete-en.png)
 

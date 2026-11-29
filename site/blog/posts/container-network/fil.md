@@ -17,21 +17,17 @@ Naaabot ng mga container sa parehong network ang isa't isa gamit ang pangalan. S
 
 ![Sa network na lab-net, naaabot ng isang beses na container at ng web server ang api gamit ang pangalan; web lang ang nagpa-publish ng port, 127.0.0.1:18083](architecture-fil-light.svg)
 
-## I-install at simulan ang module
+## Simulan ang module
 
 Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
 
-[I-download ang container-network.podbag](container-network.podbag). Sa Desktop, buksan ang **Training → I-install ang module**, piliin ang file, at kumpirmahin. Maaari mo rin itong i-install mula sa folder ng download.
-
-```sh
-podbag lab install container-network.podbag
-```
-
-Piliin ang **Ikonekta ang dalawang container gamit ang pangalan** sa ilalim ng **Training**. Patakbuhin ang command sa pagsisimula sa terminal na bukas na. Magpatuloy sa prompt na `training $`.
+Buksan ang **Training** sa Podbag Desktop at piliin ang **Ikonekta ang dalawang container gamit ang pangalan**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. Patakbuhin sa terminal mo ang command sa pagsisimula na ipinapakita nito.
 
 ```sh
 podbag lab start container-network
 ```
+
+Magpatuloy kapag lumabas ang prompt na `training $`. May sariling image store ang practice session, at wala itong laman sa simula.
 
 ![Inililista ng Training ang mga hakbang ng network at ipinapakita ang command sa pagsisimula](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start container-network --tui
 ```
 
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
+
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
+![Ang button na I-pull ang docker.io/library/busybox:1.37.0 sa Mga practice container](gui-pull-en.png)
 
 ## Gumawa ng network at patakbuhin ang api server
 
@@ -86,15 +97,17 @@ Pumunta sa **Mga practice container → web → Tingnan ang mga port**. Piliin a
 - **Sa Podbag Desktop:** Piliin ang **Buksan sa browser**.
 - **Sa TUI:** Buksan ang `http://127.0.0.1:18083/` sa browser. Kapag lumabas ang page, pindutin ang `o`.
 
+Sa terminal, ipinapakita ng `podbag ps` ang parehong mapping sa column na PORTS: `127.0.0.1:18083->8080/tcp`. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
+
 ![Ipinapakita ng detalye ng web server ang localhost address at ang button ng browser](ports-en.png)
 
 ![Ipinapakita ng web page ang Hello from api](page-en.png)
 
 ## Maglinis at tapusin
 
-Sa Desktop, piliin ang **Mga practice container → web → Ihinto**. Pagkatapos, alisin ang dalawang container at ang network sa parehong terminal. Tumatakbo pa ang `api`, kaya inihihinto muna ito ng `-f` bago alisin. Maaaring alisin ang network kapag walang container na gumagamit nito.
+Ihinto ang `web` gamit ang `podbag stop web`, o sa Desktop o sa TUI. Pagkatapos, alisin ang dalawang container at ang network sa parehong terminal. Tumatakbo pa ang `api`, kaya inihihinto muna ito ng `-f` bago alisin. Maaaring alisin ang network kapag walang container na gumagamit nito.
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Ihinto**.
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `web`.
 - **Sa TUI:** Piliin ang `web` sa **Mga container** at pindutin ang `x`.
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Alisin** at kumpirmahin.
 - **Sa TUI:** Piliin ang `web` sa **Mga container**, pindutin ang `d`, saka ang `y`.
@@ -104,6 +117,7 @@ Sa Desktop, piliin ang **Mga practice container → web → Ihinto**. Pagkatapos
 - **Sa TUI:** Piliin ang `lab-net` sa **Mga network**, pindutin ang `d`, saka ang `y`.
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rm -f api
 podbag network rm lab-net

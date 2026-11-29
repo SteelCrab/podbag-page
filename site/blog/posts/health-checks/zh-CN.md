@@ -33,6 +33,19 @@ podbag lab start health-checks --tui
 
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
 
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
 ## 运行带健康检查的 Web 服务器
 
 运行一个名为 `web` 的 Web 服务器。它在 `8080` 端口上提供文字 `Hello from web`。如果默认端口 `18100` 已被占用，请使用 Training 中显示的端口。
@@ -74,6 +87,8 @@ podbag inspect web
 - **在 TUI 中：** 在**容器**中选择 `web`，然后按 `Enter`。
 - **在 Podbag Desktop 中：** 选择**在浏览器中打开**。
 - **在 TUI 中：** 在浏览器中打开 `http://127.0.0.1:18100/`。页面显示后按 `o`。
+
+在终端中，`podbag ps` 的 PORTS 列会显示同样的映射：`127.0.0.1:18100->8080/tcp`。这一步需要在 Desktop 或 TUI 中完成。
 
 ## 清理并结束
 

@@ -33,6 +33,19 @@ podbag lab start pause-and-rename --tui
 
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
 
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
 ## 웹 서버 실행
 
 `web`이라는 작은 웹 서버를 실행합니다. 이 서버는 `Hello from web`이라는 글자를 보여 주고, 내 컴퓨터의 `18090` 포트로 공개됩니다. `18090` 포트가 이미 사용 중이면 Training에 표시된 포트를 사용합니다.

@@ -33,6 +33,19 @@ podbag lab start restart-policies --tui
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Run a job that fails
 
 Run a container named `job`. It prints `try` and ends with the error code `1`. The option `--restart on-failure:3` starts it again after an error, at most 3 times.
@@ -93,7 +106,7 @@ Podbag waits until `app` has restarted at least once. `--restart unless-stopped`
 podbag stop app
 ```
 
-- **In Podbag Desktop:** Select **Practice containers → app → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → app → Stop**. The Stop button is the □ icon at the right end of the `app` row.
 - **In the TUI:** Select `app` in **Containers** and press `x`.
 
 Podbag checks that `app` has stopped. List all containers to see it stay stopped.

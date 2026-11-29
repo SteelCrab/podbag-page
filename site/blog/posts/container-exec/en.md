@@ -33,6 +33,19 @@ podbag lab start container-exec --tui
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Run a container with an environment variable
 
 An environment variable is a name with a value that programs can read. The `-e` option gives one to the container. The container runs `sleep 3600`, so it stays up for an hour and does nothing else. The `-d` option runs it in the background.

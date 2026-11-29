@@ -33,6 +33,19 @@ podbag lab start health-checks --tui
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
 
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
 ## Chạy máy chủ web có health check
 
 Chạy một máy chủ web tên `web`. Nó phục vụ dòng chữ `Hello from web` ở cổng `8080`. Nếu cổng mặc định `18100` đang được dùng, hãy dùng cổng hiển thị trong Training.
@@ -74,6 +87,8 @@ Phần `health` hiển thị `"status": "healthy"`, số lần kiểm tra thất
 - **Trong TUI:** Chọn `web` trong **Container** rồi nhấn `Enter`.
 - **Trong Podbag Desktop:** Chọn **Mở trong trình duyệt**.
 - **Trong TUI:** Mở `http://127.0.0.1:18100/` trong trình duyệt. Khi trang hiện ra, nhấn `o`.
+
+Trong terminal, `podbag ps` hiển thị cùng ánh xạ ở cột PORTS: `127.0.0.1:18100->8080/tcp`. Bước này được hoàn thành trong Desktop hoặc TUI.
 
 ## Dọn dẹp và kết thúc
 

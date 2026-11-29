@@ -131,13 +131,13 @@
     {
       "key": "removeImage",
       "names": {
-        "en": "Remove the image in the CLI",
-        "ko": "CLI에서 이미지 삭제하기",
-        "ja": "CLI でイメージを削除する",
-        "zh-CN": "在 CLI 中删除镜像",
-        "fil": "Burahin ang image sa CLI",
-        "es": "Elimina la imagen en la CLI",
-        "vi": "Xóa image trong CLI"
+        "en": "Remove the image",
+        "ko": "이미지 삭제하기",
+        "ja": "イメージを削除する",
+        "zh-CN": "删除镜像",
+        "fil": "Burahin ang image",
+        "es": "Elimina la imagen",
+        "vi": "Xóa image"
       },
       "command": "podbag rmi docker.io/library/busybox:1.37.0",
       "check": {

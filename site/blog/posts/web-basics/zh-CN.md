@@ -77,6 +77,8 @@ podbag run -d --name lab-web -p 127.0.0.1:18080:8080 docker.io/library/busybox:1
 - **在 Podbag Desktop 中：** 选择**实验容器 → lab-web → 查看端口**。
 - **在 TUI 中：** 在**容器**中选择 `lab-web`，然后按 `Enter`。
 
+在终端中，`podbag ps` 的 PORTS 列会显示同样的映射：`127.0.0.1:18080->8080/tcp`。这一步需要在 Desktop 或 TUI 中完成。
+
 ![在 Desktop 中查看端口映射](ports-en.png)
 
 ![在 Desktop 中查看端口映射](gui-ports-en.png)

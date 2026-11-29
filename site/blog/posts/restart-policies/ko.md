@@ -33,6 +33,19 @@ podbag lab start restart-policies --tui
 
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
 
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
 ## 실패하는 작업 실행
 
 `job`이라는 컨테이너를 실행합니다. 이 컨테이너는 `try`를 출력하고 오류 코드 `1`로 끝납니다. `--restart on-failure:3` 옵션은 오류가 나면 최대 3번까지 다시 시작합니다.
@@ -93,7 +106,7 @@ Podbag은 `app`이 한 번 이상 재시작할 때까지 기다립니다. Podbag
 podbag stop app
 ```
 
-- **Podbag Desktop에서:** **실습 컨테이너 → app → 중지**를 누릅니다.
+- **Podbag Desktop에서:** **실습 컨테이너 → app → 중지**를 누릅니다. 중지 버튼은 `app` 행 오른쪽 끝의 □ 아이콘입니다.
 - **TUI에서:** **컨테이너**에서 `app` 선택 후 `x` 키를 누릅니다.
 
 Podbag은 `app`이 중지됐는지 확인합니다. 모든 컨테이너를 보고 계속 멈춰 있는지 확인합니다.

@@ -60,6 +60,19 @@ services:
 
 如果实验开始时 `18107` 已被占用，Training 会把另一个端口写入文件，并在命令中显示该端口。
 
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。`compose.yaml` 中的两个服务都使用 `docker.io/library/busybox:1.37.0`，所以先拉取这个镜像。
+
+```sh
+docker pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
 ## 列出服务
 
 ```sh

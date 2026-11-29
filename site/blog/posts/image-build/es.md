@@ -52,13 +52,26 @@ CMD ["httpd", "-f", "-p", "8080", "-h", "/www"]
 
 `FROM` elige la imagen base. `COPY` pone la página en la imagen. `EXPOSE` indica el puerto. `CMD` es el comando que ejecuta el contenedor.
 
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. El Dockerfile de este módulo empieza con `FROM docker.io/library/busybox:1.37.0`, así que descarga primero esa imagen base.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
 ## Crea la imagen
 
 ```sh
 podbag build -t my-site:1 my-site
 ```
 
-La última palabra, `my-site`, es el contexto de build: la carpeta de la que lee `COPY`. `-t` da el nombre a la imagen. podbag descarga la imagen base y muestra cada paso. Podbag comprueba que existe la imagen `my-site:1`.
+La última palabra, `my-site`, es el contexto de build: la carpeta de la que lee `COPY`. `-t` da el nombre a la imagen. podbag usa la imagen base que descargaste y muestra cada paso. Podbag comprueba que existe la imagen `my-site:1`.
 
 ## Vuelve a crearla con la caché
 
@@ -89,11 +102,13 @@ Ve a **Contenedores de práctica → web → Ver puertos**. Selecciona **Abrir e
 - **En Podbag Desktop:** Selecciona **Abrir en el navegador**.
 - **En la TUI:** Abre `http://127.0.0.1:18095/` en un navegador. Cuando se vea la página, pulsa `o`.
 
+En una terminal, `podbag ps` muestra la misma asignación en la columna PORTS: `127.0.0.1:18095->8080/tcp`. El paso se completa en Desktop o en la TUI.
+
 ## Limpia y termina
 
-En Desktop, selecciona **Contenedores de práctica → web → Detener**. Luego elimina el contenedor y la imagen en la misma terminal.
+Detén `web` y luego elimina el contenedor y la imagen. Ejecuta los comandos en la misma terminal, o usa Desktop o la TUI.
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → web → Detener**.
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → web → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `web`.
 - **En la TUI:** Selecciona `web` en **Contenedores** y pulsa `x`.
 - **En Podbag Desktop:** Selecciona **Contenedores de práctica → web → Eliminar** y confirma.
 - **En la TUI:** Selecciona `web` en **Contenedores**, pulsa `d` y luego `y`.
@@ -101,6 +116,7 @@ En Desktop, selecciona **Contenedores de práctica → web → Detener**. Luego 
 - **En la TUI:** Selecciona `my-site:1` en **Imágenes**, pulsa `d` y luego `y`.
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rmi my-site:1
 exit

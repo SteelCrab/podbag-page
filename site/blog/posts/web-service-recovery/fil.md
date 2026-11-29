@@ -17,21 +17,17 @@ Maaaring lumabas agad ang web server kapag sinuri ng startup script nito ang kin
 
 ![Lumalabas ang unang lab-web dahil walang SITE_TITLE, at sinasabi iyon ng log nito; nakukuha ng pangalawang lab-web ang setting at naghahain ito sa 127.0.0.1:18082](architecture-fil-light.svg)
 
-## I-install at simulan ang module
+## Simulan ang module
 
 Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
 
-[I-download ang web-service-recovery.podbag](web-service-recovery.podbag). Sa Desktop, buksan ang **Training → I-install ang module**, piliin ang file, at kumpirmahin. Maaari mo rin itong i-install mula sa folder ng download.
-
-```sh
-podbag lab install web-service-recovery.podbag
-```
-
-Piliin ang **Ayusin ang web server gamit ang mga log** sa ilalim ng **Training**. Patakbuhin ang command sa pagsisimula sa terminal na bukas na. Magpatuloy sa prompt na `training $`.
+Buksan ang **Training** sa Podbag Desktop at piliin ang **Ayusin ang web server gamit ang mga log**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. Patakbuhin sa terminal mo ang command sa pagsisimula na ipinapakita nito.
 
 ```sh
 podbag lab start web-service-recovery
 ```
+
+Magpatuloy kapag lumabas ang prompt na `training $`. May sariling image store ang practice session, at wala itong laman sa simula.
 
 ![Inililista ng Training ang mga hakbang sa pag-aayos at ipinapakita ang command sa pagsisimula](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start web-service-recovery --tui
 ```
 
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
+
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
+![Ang button na I-pull ang docker.io/library/busybox:1.37.0 sa Mga practice container](gui-pull-en.png)
 
 ## Patakbuhin ang server at siyasatin ang pagkabigo
 
@@ -55,6 +66,8 @@ Buksan ang **Mga practice container → lab-web**. Hanapin ang `Exited (1)` sa d
 
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → lab-web**.
 - **Sa TUI:** Piliin ang `lab-web` sa **Mga container** at pindutin ang `Enter`.
+
+Sa terminal, ipinapakita ng `podbag ps -a` ang `Exited (1)` sa column na STATUS. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
 
 ![Ipinapakita ng detalye sa Mga practice container na lumabas ang lab-web na may code na 1](failed-en.png)
 
@@ -97,20 +110,23 @@ Pumunta sa **Mga practice container → lab-web → Tingnan ang mga port**. Pili
 - **Sa Podbag Desktop:** Piliin ang **Buksan sa browser**.
 - **Sa TUI:** Buksan ang `http://127.0.0.1:18082/` sa browser. Kapag lumabas ang page, pindutin ang `o`.
 
+Sa terminal, ipinapakita ng `podbag ps` ang parehong mapping sa column na PORTS: `127.0.0.1:18082->8080/tcp`. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
+
 ![Ipinapakita ng detalye ng tumatakbong server ang localhost address at ang button ng browser](ports-en.png)
 
 ![Ipinapakita ng naayos na page ang Recovered Podbag site](page-en.png)
 
 ## Maglinis at tapusin
 
-Sa Desktop, piliin ang **Mga practice container → lab-web → Ihinto**. Alisin ang container sa parehong terminal at tapusin ang session.
+Ihinto ang `lab-web` gamit ang `podbag stop lab-web`, o sa Desktop o sa TUI. Alisin ang container sa parehong terminal at tapusin ang session.
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → lab-web → Ihinto**.
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → lab-web → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `lab-web`.
 - **Sa TUI:** Piliin ang `lab-web` sa **Mga container** at pindutin ang `x`.
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → lab-web → Alisin** at kumpirmahin.
 - **Sa TUI:** Piliin ang `lab-web` sa **Mga container**, pindutin ang `d`, saka ang `y`.
 
 ```sh
+podbag stop lab-web
 podbag rm lab-web
 exit
 ```

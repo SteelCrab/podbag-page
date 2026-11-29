@@ -77,6 +77,8 @@ podbag run -d --name lab-web -p 127.0.0.1:18080:8080 docker.io/library/busybox:1
 - **Podbag Desktop에서:** **실습 컨테이너 → lab-web → 포트 보기**를 누릅니다.
 - **TUI에서:** **컨테이너**에서 `lab-web` 선택 후 `Enter` 키를 누릅니다.
 
+터미널에서는 `podbag ps`의 PORTS 열에서 같은 연결 `127.0.0.1:18080->8080/tcp`를 볼 수 있습니다. 이 단계는 Desktop이나 TUI에서 완료합니다.
+
 ![Desktop에서 포트 확인하기](ports-ko.png)
 
 ![Desktop에서 포트 확인하기](gui-ports-ko.png)

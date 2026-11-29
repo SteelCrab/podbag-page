@@ -17,21 +17,17 @@ Web 服务器的启动脚本会检查必需的设置，缺少设置时会立即�
 
 ![第一个 lab-web 因缺少 SITE_TITLE 而退出，日志中写明了原因；第二个 lab-web 获得该设置，并在 127.0.0.1:18082 上提供服务](architecture-zh-CN-light.svg)
 
-## 安装并开始模块
+## 开始模块
 
 需要 Podbag Desktop 和 CLI 0.4.0 或更高版本。
 
-[下载 web-service-recovery.podbag](web-service-recovery.podbag)。在 Desktop 中打开 **Training → 安装模块**，选择文件并确认。也可以在下载目录中运行以下命令安装。
-
-```sh
-podbag lab install web-service-recovery.podbag
-```
-
-在 **Training** 下选择**用日志恢复 Web 服务器**。在你当前的终端中运行启动命令。出现 `training $` 提示符后继续。
+在 Podbag Desktop 中打开 **Training**，选择**用日志恢复 Web 服务器**。点击**刷新**后会出现新模块。在终端中运行显示的启动命令。
 
 ```sh
 podbag lab start web-service-recovery
 ```
+
+终端显示 `training $` 提示符后继续。实验环境有自己的镜像存储，开始时是空的。
 
 ![Training 列出恢复步骤并显示启动命令](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start web-service-recovery --tui
 ```
 
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
+
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
+![实验容器页面上的“拉取 docker.io/library/busybox:1.37.0”按钮](gui-pull-en.png)
 
 ## 运行服务器并查看故障
 
@@ -55,6 +66,8 @@ podbag run -d --name lab-web --network none docker.io/library/busybox:1.37.0 sh 
 
 - **在 Podbag Desktop 中：** 选择**实验容器 → lab-web**。
 - **在 TUI 中：** 在**容器**中选择 `lab-web`，然后按 `Enter`。
+
+在终端中，`podbag ps -a` 的 STATUS 列会显示 `Exited (1)`。这一步需要在 Desktop 或 TUI 中完成。
 
 ![实验容器详情显示 lab-web 以退出码 1 退出](failed-en.png)
 
@@ -97,20 +110,23 @@ podbag run -d --name lab-web -p 127.0.0.1:18082:8080 -e 'SITE_TITLE=Recovered Po
 - **在 Podbag Desktop 中：** 选择**在浏览器中打开**。
 - **在 TUI 中：** 在浏览器中打开 `http://127.0.0.1:18082/`。页面显示后按 `o`。
 
+在终端中，`podbag ps` 的 PORTS 列会显示同样的映射：`127.0.0.1:18082->8080/tcp`。这一步需要在 Desktop 或 TUI 中完成。
+
 ![运行中服务器的详情显示 localhost 地址和浏览器按钮](ports-en.png)
 
 ![恢复后的页面显示 Recovered Podbag site](page-en.png)
 
 ## 清理并结束
 
-在 Desktop 中选择**实验容器 → lab-web → 停止**。在同一个终端中删除容器，然后结束实验。
+用 `podbag stop lab-web`，或在 Desktop 或 TUI 中停止 `lab-web`。在同一个终端中删除容器，然后结束实验。
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → lab-web → 停止**。
+- **在 Podbag Desktop 中：** 选择**实验容器 → lab-web → 停止**。停止按钮是 `lab-web` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `lab-web`，然后按 `x`。
 - **在 Podbag Desktop 中：** 选择**实验容器 → lab-web → 删除**并确认。
 - **在 TUI 中：** 在**容器**中选择 `lab-web`，按 `d`，再按 `y`。
 
 ```sh
+podbag stop lab-web
 podbag rm lab-web
 exit
 ```

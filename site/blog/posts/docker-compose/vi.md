@@ -60,6 +60,19 @@ services:
 
 Nếu `18107` đang được dùng khi phiên bắt đầu, Training ghi một cổng khác vào tệp và hiển thị cổng đó trong các lệnh.
 
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Hai dịch vụ trong `compose.yaml` dùng `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+docker pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
 ## Liệt kê các dịch vụ
 
 ```sh

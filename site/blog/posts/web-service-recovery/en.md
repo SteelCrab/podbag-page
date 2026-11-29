@@ -17,21 +17,17 @@ A web server can exit as soon as its startup script checks a required setting. I
 
 ![The first lab-web exits because SITE_TITLE is missing and its log says so; the second lab-web gets the setting and serves 127.0.0.1:18082](architecture-en-light.svg)
 
-## Install and start the module
+## Start the module
 
 You need Podbag Desktop and the CLI, version 0.4.0 or later.
 
-[Download web-service-recovery.podbag](web-service-recovery.podbag). In Desktop, open **Training → Install module**, choose the file, and confirm. You can also install it from the download folder.
-
-```sh
-podbag lab install web-service-recovery.podbag
-```
-
-Select **Recover a web server with logs** under **Training**. Run the start command in your existing terminal. Continue at the `training $` prompt.
+Open **Training** in Podbag Desktop and select **Recover a web server with logs**. New modules appear after **Refresh**. Run the start command it shows in your terminal.
 
 ```sh
 podbag lab start web-service-recovery
 ```
+
+Continue when it shows the `training $` prompt. The practice session has its own image store, and it starts empty.
 
 ![Training lists the recovery steps and shows the start command](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start web-service-recovery --tui
 ```
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
+
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
+![The Pull docker.io/library/busybox:1.37.0 button on Practice containers](gui-pull-en.png)
 
 ## Run the server and inspect the failure
 
@@ -55,6 +66,8 @@ Open **Practice containers → lab-web**. Look for `Exited (1)` in the container
 
 - **In Podbag Desktop:** Select **Practice containers → lab-web**.
 - **In the TUI:** Select `lab-web` in **Containers** and press `Enter`.
+
+In a terminal, `podbag ps -a` shows `Exited (1)` in the STATUS column. The step itself is done in Desktop or the TUI.
 
 ![The Practice containers detail shows lab-web exited with code 1](failed-en.png)
 
@@ -97,20 +110,23 @@ Go to **Practice containers → lab-web → View ports**. Select **Open in brows
 - **In Podbag Desktop:** Select **Open in browser**.
 - **In the TUI:** Open `http://127.0.0.1:18082/` in a browser. When the page shows, press `o`.
 
+In a terminal, `podbag ps` shows the same mapping in its PORTS column: `127.0.0.1:18082->8080/tcp`. The step itself is done in Desktop or the TUI.
+
 ![The running server details show the localhost address and browser button](ports-en.png)
 
 ![The recovered page displays Recovered Podbag site](page-en.png)
 
 ## Clean up and finish
 
-In Desktop, select **Practice containers → lab-web → Stop**. Remove the container in the same terminal and end the session.
+Stop `lab-web` with `podbag stop lab-web`, or in Desktop or the TUI. Remove the container in the same terminal and end the session.
 
-- **In Podbag Desktop:** Select **Practice containers → lab-web → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → lab-web → Stop**. The Stop button is the □ icon at the right end of the `lab-web` row.
 - **In the TUI:** Select `lab-web` in **Containers** and press `x`.
 - **In Podbag Desktop:** Select **Practice containers → lab-web → Remove** and confirm.
 - **In the TUI:** Select `lab-web` in **Containers**, press `d`, then `y`.
 
 ```sh
+podbag stop lab-web
 podbag rm lab-web
 exit
 ```

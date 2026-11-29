@@ -77,6 +77,8 @@ Buksan ang **Mga practice container → lab-web → Tingnan ang mga port**. Ang 
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → lab-web → Tingnan ang mga port**.
 - **Sa TUI:** Piliin ang `lab-web` sa **Mga container** at pindutin ang `Enter`.
 
+Sa terminal, ipinapakita ng `podbag ps` ang parehong mapping sa column na PORTS: `127.0.0.1:18080->8080/tcp`. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
+
 ![Tingnan ang port mapping sa Desktop](ports-en.png)
 
 ![Tingnan ang port mapping sa Desktop](gui-ports-en.png)

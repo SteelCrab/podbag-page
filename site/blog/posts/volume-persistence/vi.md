@@ -23,23 +23,17 @@ Volume lưu các tệp vẫn còn sau khi container bị xóa. Xem hình động
 
 [![Volume vẫn còn khi thay container](volume-life.webp)](volume-life.mp4)
 
-## Cài mô-đun
-
-[Tải volume-persistence.podbag](volume-persistence.podbag). Trong Desktop, chọn **Cài mô-đun** ở đầu mục **Training**. Chọn tệp đã tải và xác nhận.
-
-```sh
-podbag lab install volume-persistence.podbag
-```
-
-![Hộp thoại xác nhận cài đặt có tên mô-đun và tên tệp](install-en.png)
-
 ## Bắt đầu phiên thực hành
 
-Mở rộng **Training** ở thanh bên và chọn mô-đun. Sao chép lệnh bắt đầu vào terminal của bạn. Tiếp tục khi thấy dấu nhắc `training $`.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
+
+Mở **Training** trong Podbag Desktop và chọn **Giữ tệp khi thay container**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Chạy lệnh bắt đầu hiển thị ở đó trong terminal của bạn.
 
 ```sh
 podbag lab start volume-persistence
 ```
+
+Tiếp tục khi thấy dấu nhắc `training $`. Phiên thực hành có kho image riêng, và lúc đầu kho này trống.
 
 ![Bắt đầu phiên thực hành](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start volume-persistence --tui
 ```
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
+
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
+![Nút Tải docker.io/library/busybox:1.37.0 trong Container thực hành](gui-pull-en.png)
 
 ## Tạo volume
 
@@ -114,25 +123,37 @@ podbag rm app-b
 
 ## Mở chi tiết volume
 
-Chọn **Volume thực hành → training-data**. Phần chi tiết hiển thị tên và điểm gắn (mount point) của volume.
+`volume inspect` hiển thị chi tiết của volume, như tên và điểm gắn kết. Hãy chạy lệnh, hoặc mở volume trong Desktop hay TUI.
+
+```sh
+podbag volume inspect training-data
+```
 
 - **Trong Podbag Desktop:** Chọn **Volume thực hành → training-data**.
 - **Trong TUI:** Chọn `training-data` trong **Volume** rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng chi tiết có `training-data`.
 
 ![Mở chi tiết volume](inspect-en.png)
 
 ![Mở chi tiết volume](gui-inspect-en.png)
 
-## Xóa volume trong Desktop
+## Xóa volume
 
-Chọn **Xóa** và kiểm tra rằng hộp thoại ghi tên `training-data`. Volume và tệp bên trong bị xóa.
+`volume rm` xóa volume và các tệp bên trong. Hãy chạy lệnh, hoặc xóa nó trong Desktop hay TUI. Trong Desktop, hãy kiểm tra hộp thoại hiển thị `training-data`.
+
+```sh
+podbag volume rm training-data
+```
 
 - **Trong Podbag Desktop:** Chọn **Volume thực hành → training-data → Xóa** và xác nhận.
 - **Trong TUI:** Chọn `training-data` trong **Volume**, nhấn `d`, rồi nhấn `y`.
 
-![Xóa volume trong Desktop](delete-en.png)
+Podbag kiểm tra rằng `training-data` đã bị xóa.
 
-![Xóa volume trong Desktop](gui-delete-en.png)
+![Xóa volume](delete-en.png)
+
+![Xóa volume](gui-delete-en.png)
 
 ## Kiểm tra danh sách volume
 

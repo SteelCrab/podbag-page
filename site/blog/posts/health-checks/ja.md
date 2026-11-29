@@ -33,6 +33,19 @@ podbag lab start health-checks --tui
 
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
 
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
 ## ヘルスチェック付きで Web サーバーを実行する
 
 `web` という名前の Web サーバーを実行します。このサーバーは、ポート `8080` でテキスト `Hello from web` を配信します。既定の `18100` がすでに使われている場合は、Training に表示されるポートを使います。
@@ -74,6 +87,8 @@ podbag inspect web
 - **TUI で:** **コンテナ**で `web` を選び、`Enter` を押します。
 - **Podbag Desktop で:** **ブラウザーで開く**を選びます。
 - **TUI で:** ブラウザーで `http://127.0.0.1:18100/` を開きます。ページが表示されたら `o` を押します。
+
+ターミナルでは、`podbag ps` の PORTS 列に同じ対応 `127.0.0.1:18100->8080/tcp` が表示されます。この手順は Desktop か TUI で完了します。
 
 ## 片付けて終了する
 

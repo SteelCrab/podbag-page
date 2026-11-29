@@ -23,23 +23,17 @@ A volume stores files that can survive container removal. Watch the animation an
 
 [![A volume survives container replacement](volume-life.webp)](volume-life.mp4)
 
-## Install the module
-
-[Download volume-persistence.podbag](volume-persistence.podbag). In Desktop, select **Install module** at the top of **Training**. Choose the downloaded file and confirm.
-
-```sh
-podbag lab install volume-persistence.podbag
-```
-
-![Install confirmation with the module and file name](install-en.png)
-
 ## Start the practice session
 
-Expand **Training** in the sidebar and select the module. Copy the start command into your terminal. Continue when it shows the `training $` prompt.
+You need Podbag Desktop and the CLI, version 0.4.0 or later.
+
+Open **Training** in Podbag Desktop and select **Keep files across containers**. New modules appear after **Refresh**. Run the start command it shows in your terminal.
 
 ```sh
 podbag lab start volume-persistence
 ```
+
+Continue when it shows the `training $` prompt. The practice session has its own image store, and it starts empty.
 
 ![Start the practice session](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start volume-persistence --tui
 ```
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
+
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
+![The Pull docker.io/library/busybox:1.37.0 button on Practice containers](gui-pull-en.png)
 
 ## Create the volume
 
@@ -114,25 +123,37 @@ podbag rm app-b
 
 ## Open the volume details
 
-Select **Practice volumes → training-data**. The details show its name and mount point.
+`volume inspect` shows the volume's details, such as its name and mount point. Run the command, or open the volume in Desktop or the TUI.
+
+```sh
+podbag volume inspect training-data
+```
 
 - **In Podbag Desktop:** Select **Practice volumes → training-data**.
 - **In the TUI:** Select `training-data` in **Volumes** and press `Enter`.
+
+Podbag checks that the details name `training-data`.
 
 ![Open the volume details](inspect-en.png)
 
 ![Open the volume details](gui-inspect-en.png)
 
-## Delete the volume in Desktop
+## Delete the volume
 
-Select **Remove** and confirm that the dialog names `training-data`. The volume and its file are deleted.
+`volume rm` deletes the volume and the files in it. Run the command, or delete it in Desktop or the TUI. In Desktop, confirm that the dialog names `training-data`.
+
+```sh
+podbag volume rm training-data
+```
 
 - **In Podbag Desktop:** Select **Practice volumes → training-data → Remove** and confirm.
 - **In the TUI:** Select `training-data` in **Volumes**, press `d`, then `y`.
 
-![Delete the volume in Desktop](delete-en.png)
+Podbag checks that `training-data` is gone.
 
-![Delete the volume in Desktop](gui-delete-en.png)
+![Delete the volume](delete-en.png)
+
+![Delete the volume](gui-delete-en.png)
 
 ## Check the volume list
 

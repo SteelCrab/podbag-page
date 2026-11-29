@@ -21,23 +21,17 @@ Replace a running web service while keeping its content. Use the same volume and
 
 [Run your first container](../container-basics/) → [Open a web server in the browser](../web-basics/) → [Keep files across containers](../volume-persistence/) → **Replace and clean up a web service**
 
-## Install the module
-
-[Download web-service-lifecycle.podbag](web-service-lifecycle.podbag). In Desktop, select **Install module** at the top of **Training**. Choose the downloaded file and confirm.
-
-```sh
-podbag lab install web-service-lifecycle.podbag
-```
-
-![Install confirmation with the module and file name](install-en.png)
-
 ## Start the practice session
 
-Expand **Training** in the sidebar and select the module. Copy the start command into your terminal. Continue when it shows the `training $` prompt.
+You need Podbag Desktop and the CLI, version 0.4.0 or later.
+
+Open **Training** in Podbag Desktop and select **Replace and clean up a web service**. New modules appear after **Refresh**. Run the start command it shows in your terminal.
 
 ```sh
 podbag lab start web-service-lifecycle
 ```
+
+Continue when it shows the `training $` prompt. The practice session has its own image store, and it starts empty.
 
 ![Start the practice session](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start web-service-lifecycle --tui
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
 If the default port is already in use, use the port in Training. The command and browser address show the same port.
+
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
+![The Pull docker.io/library/busybox:1.37.0 button on Practice containers](gui-pull-en.png)
 
 ## Create the site volume
 
@@ -81,6 +90,8 @@ Select **Practice containers → site-v1 → View ports**. Check the address in 
 - **In Podbag Desktop:** Select **Practice containers → site-v1 → View ports**.
 - **In the TUI:** Select `site-v1` in **Containers** and press `Enter`.
 
+In a terminal, `podbag ps` shows the same mapping in its PORTS column: `127.0.0.1:18081->8080/tcp`. The step itself is done in Desktop or the TUI.
+
 ![Check the first server ports](ports-en.png)
 
 ![Check the first server ports](gui-ports-en.png)
@@ -98,10 +109,16 @@ Select **Open in browser**. Confirm that the page displays **My Podbag site**.
 
 ## Stop the first server
 
-Select **Practice containers → site-v1 → Stop**.
+`stop` stops a running container. The container is not removed. It stays with the state `exited`. Run the command, or stop it in Desktop or the TUI.
 
-- **In Podbag Desktop:** Select **Practice containers → site-v1 → Stop**.
+```sh
+podbag stop site-v1
+```
+
+- **In Podbag Desktop:** Select **Practice containers → site-v1 → Stop**. The Stop button is the □ icon at the right end of the `site-v1` row.
 - **In the TUI:** Select `site-v1` in **Containers** and press `x`.
+
+Podbag checks that `site-v1` has stopped.
 
 ![Stop the first server](stop-en.png)
 
@@ -137,6 +154,8 @@ Select **Practice containers → site-v2 → View ports**. Confirm the address m
 - **In Podbag Desktop:** Select **Practice containers → site-v2 → View ports**.
 - **In the TUI:** Select `site-v2` in **Containers** and press `Enter`.
 
+In a terminal, `podbag ps` shows the same mapping in its PORTS column: `127.0.0.1:18081->8080/tcp`. The step itself is done in Desktop or the TUI.
+
 ![Check the replacement server ports](portsReplacement-en.png)
 
 ![Check the replacement server ports](gui-ports-replacement-en.png)
@@ -154,10 +173,16 @@ Select **Open in browser** again. The page still displays **My Podbag site**. De
 
 ## Stop the replacement server
 
-Select **Practice containers → site-v2 → Stop**.
+`stop` stops a running container. The container is not removed. It stays with the state `exited`. Run the command, or stop it in Desktop or the TUI.
 
-- **In Podbag Desktop:** Select **Practice containers → site-v2 → Stop**.
+```sh
+podbag stop site-v2
+```
+
+- **In Podbag Desktop:** Select **Practice containers → site-v2 → Stop**. The Stop button is the □ icon at the right end of the `site-v2` row.
 - **In the TUI:** Select `site-v2` in **Containers** and press `x`.
+
+Podbag checks that `site-v2` has stopped.
 
 ![Stop the replacement server](stopReplacement-en.png)
 
@@ -178,10 +203,16 @@ podbag rm site-v2
 
 ## Open the site volume details
 
-Select **Practice volumes → site-data** to see the remaining volume.
+`volume inspect` shows the volume's details, such as its name and mount point. Run the command, or open the volume in Desktop or the TUI.
+
+```sh
+podbag volume inspect site-data
+```
 
 - **In Podbag Desktop:** Select **Practice volumes → site-data**.
 - **In the TUI:** Select `site-data` in **Volumes** and press `Enter`.
+
+Podbag checks that the details name `site-data`.
 
 ![Open the site volume details](inspect-en.png)
 
@@ -189,10 +220,16 @@ Select **Practice volumes → site-data** to see the remaining volume.
 
 ## Delete the site volume
 
-Select **Remove** and confirm the volume name.
+`volume rm` deletes the volume and the files in it. Run the command, or delete it in Desktop or the TUI. In Desktop, confirm that the dialog names `site-data`.
+
+```sh
+podbag volume rm site-data
+```
 
 - **In Podbag Desktop:** Select **Practice volumes → site-data → Remove** and confirm.
 - **In the TUI:** Select `site-data` in **Volumes**, press `d`, then `y`.
+
+Podbag checks that `site-data` is gone.
 
 ![Delete the site volume](delete-en.png)
 

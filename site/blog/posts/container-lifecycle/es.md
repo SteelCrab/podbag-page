@@ -33,6 +33,19 @@ podbag lab start container-lifecycle --tui
 
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
 
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
 ## Crea un contenedor sin iniciarlo
 
 `podbag create` crea el contenedor, pero no inicia su programa. El programa es un pequeño bucle de shell. Se ejecuta hasta que recibe una señal de parada (`TERM`). Entonces termina con el código de salida `0`.
@@ -74,7 +87,7 @@ Podbag comprueba que `app` está en ejecución.
 podbag stop app
 ```
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → app → Detener**.
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → app → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `app`.
 - **En la TUI:** Selecciona `app` en **Contenedores** y pulsa `x`.
 
 Podbag comprueba que `app` está en el estado `exited`.

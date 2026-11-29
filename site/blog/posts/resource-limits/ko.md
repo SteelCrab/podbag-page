@@ -33,6 +33,19 @@ podbag lab start resource-limits --tui
 
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
 
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
 ## 제한을 걸고 컨테이너 실행
 
 `app`이라는 조용한 컨테이너를 실행합니다. 이 컨테이너는 메모리를 최대 64 MiB, CPU를 하나의 절반만 씁니다. `-d` 옵션은 백그라운드에서 실행합니다. `sleep 3600`은 컨테이너를 한 시간 동안 켜 둡니다.
