@@ -21,23 +21,17 @@ Un servidor web escucha en un puerto dentro de su contenedor. Al publicar un pue
 
 [Ejecuta tu primer contenedor](../container-basics/) → **Abre un servidor web en el navegador** → [Conserva archivos entre contenedores](../volume-persistence/) → [Sustituye y limpia un servicio web](../web-service-lifecycle/)
 
-## Instala el módulo
-
-[Descargar web-basics.podbag](web-basics.podbag). En Desktop, selecciona **Instalar módulo** en la parte superior de **Training**. Elige el archivo descargado y confirma.
-
-```sh
-podbag lab install web-basics.podbag
-```
-
-![Confirmación de instalación con el nombre del módulo y del archivo](install-en.png)
-
 ## Inicia la sesión de práctica
 
-Despliega **Training** en la barra lateral y selecciona el módulo. Copia el comando de inicio en tu terminal. Continúa cuando aparezca el prompt `training $`.
+Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior.
+
+Abre **Training** en Podbag Desktop y selecciona **Abre un servidor web en el navegador**. Los módulos nuevos aparecen después de **Actualizar**. Ejecuta en tu terminal el comando de inicio que muestra.
 
 ```sh
 podbag lab start web-basics
 ```
+
+Continúa cuando aparezca el prompt `training $`. La sesión de práctica tiene su propio almacén de imágenes, y empieza vacío.
 
 ![Inicia la sesión de práctica](start-en.png)
 
@@ -51,9 +45,24 @@ En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un coma
 
 Si el puerto predeterminado ya está en uso, usa el puerto que indica Training. El comando y la dirección del navegador muestran el mismo puerto.
 
+## Descarga la imagen
+
+Un contenedor se ejecuta a partir de una imagen. Una imagen contiene el programa y sus archivos. El almacén de imágenes de la práctica está vacío, así que descarga la imagen antes de ejecutar el servidor web.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+`docker.io` es Docker Hub. Podbag comprueba que la imagen `docker.io/library/busybox:1.37.0` está guardada.
+
+![El botón Descargar docker.io/library/busybox:1.37.0 en Contenedores de práctica](gui-pull-en.png)
+
 ## Ejecuta el servidor web
 
-Copia el comando del paso actual. Ejecuta BusyBox y sirve el archivo `/www/index.html`. La primera vez se descarga la imagen.
+Copia el comando del paso actual. Ejecuta BusyBox y sirve el archivo `/www/index.html`. Usa la imagen del paso anterior, así que no se descarga de nuevo.
 
 ```sh
 podbag run -d --name lab-web -p 127.0.0.1:18080:8080 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && printf "%s\n" "Podbag Training" > /www/index.html && exec httpd -f -p 8080 -h /www'
@@ -83,16 +92,22 @@ Selecciona **Abrir en el navegador**. La página muestra **Podbag Training**. De
 
 ![Abre la página en el navegador](web-browser-en.png)
 
-## Detén el servidor en Desktop
+## Detén el servidor web
 
-Vuelve a **Contenedores de práctica**. Busca `lab-web` y selecciona **Detener** en su fila.
+`stop` detiene un contenedor en ejecución. El contenedor no se elimina. Queda en el estado `exited`. Ejecuta el comando, o detenlo en Desktop o en la TUI.
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → lab-web → Detener**.
+```sh
+podbag stop lab-web
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → lab-web → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `lab-web`.
 - **En la TUI:** Selecciona `lab-web` en **Contenedores** y pulsa `x`.
 
-![Detén el servidor en Desktop](stop-en.png)
+Podbag comprueba que `lab-web` se ha detenido.
 
-![Detén el servidor en Desktop](gui-stop-en.png)
+![El paso Detén el servidor web muestra la ruta en Desktop y el comando podbag stop lab-web](stop-en.png)
+
+![El botón Detener en el extremo derecho de la fila de lab-web en Contenedores de práctica](gui-stop-en.png)
 
 ## Elimina el contenedor detenido
 

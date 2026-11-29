@@ -40,7 +40,8 @@ def html_escape(text):
 
 
 def course():
-    return json.loads((SOURCE / "modules/web-basics.podbag").read_text())
+    """A podbag-course-v1 module to edit in the rule tests: web-basics as it was before v2."""
+    return json.loads((HERE / "fixtures/course-v1.podbag").read_text())
 
 
 def encode(module):
@@ -130,7 +131,11 @@ UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
         "removeWriter": ("remove", "app-a"),
         "removeReader": ("remove", "app-b"),
     },
-    "web-basics": {"remove": ("remove", "lab-web")},
+    "web-basics": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
+        "stop": ("stop", "lab-web"),
+        "remove": ("remove", "lab-web"),
+    },
     "web-service-lifecycle": {
         "create": ("create-volume", "site-data"),
         "remove": ("remove", "site-v1"),
@@ -501,7 +506,7 @@ class UiSteps(unittest.TestCase):
                 if "ui" in step:
                     found.setdefault(name, {})[step["key"]] = (step["ui"]["action"], step["ui"]["name"])
         self.assertEqual(found, UI_STEPS)
-        self.assertEqual(sum(len(v) for v in found.values()), 60)
+        self.assertEqual(sum(len(v) for v in found.values()), 62)
         self.assertEqual(found["pause-and-rename"]["unpause"], ("resume", "web"))
 
     def test_ui_keeps_the_format(self):
@@ -512,7 +517,7 @@ class UiSteps(unittest.TestCase):
             self.assertIn(module["format"], {*training.COURSES, *training.LEGACY}, name)
             formats[module["format"]] += 1
         # Exact counts, as on origin/main on 2026-11-27 (a new module changes them on purpose).
-        self.assertEqual(formats, {"podbag-course-v1": 5, "podbag-course-v2": 20,
+        self.assertEqual(formats, {"podbag-course-v1": 4, "podbag-course-v2": 21,
                                    "podbag-container-basics-v1": 1, "podbag-cli-gui-volumes-v1": 1})
 
 

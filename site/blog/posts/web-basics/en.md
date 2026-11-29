@@ -21,23 +21,17 @@ A web server listens on a port inside its container. Publishing a port gives you
 
 [Run your first container](../container-basics/) → **Open a web server in the browser** → [Keep files across containers](../volume-persistence/) → [Replace and clean up a web service](../web-service-lifecycle/)
 
-## Install the module
-
-[Download web-basics.podbag](web-basics.podbag). In Desktop, select **Install module** at the top of **Training**. Choose the downloaded file and confirm.
-
-```sh
-podbag lab install web-basics.podbag
-```
-
-![Install confirmation with the module and file name](install-en.png)
-
 ## Start the practice session
 
-Expand **Training** in the sidebar and select the module. Copy the start command into your terminal. Continue when it shows the `training $` prompt.
+You need Podbag Desktop and the CLI, version 0.4.0 or later.
+
+Open **Training** in Podbag Desktop and select **Open a web server in the browser**. New modules appear after **Refresh**. Run the start command it shows in your terminal.
 
 ```sh
 podbag lab start web-basics
 ```
+
+Continue when it shows the `training $` prompt. The practice session has its own image store, and it starts empty.
 
 ![Start the practice session](start-en.png)
 
@@ -51,9 +45,24 @@ In the TUI, press `:` to open the training shell for a command step, type `exit`
 
 If the default port is already in use, use the port in Training. The command and browser address show the same port.
 
+## Pull the image
+
+A container runs from an image. An image holds the program and its files. The practice image store is empty, so pull the image before you run the web server.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+`docker.io` is Docker Hub. Podbag checks that the image `docker.io/library/busybox:1.37.0` is stored.
+
+![The Pull docker.io/library/busybox:1.37.0 button on Practice containers](gui-pull-en.png)
+
 ## Run the web server
 
-Copy the command from the current step. It runs BusyBox and serves the file `/www/index.html`. The first run downloads the image.
+Copy the command from the current step. It runs BusyBox and serves the file `/www/index.html`. It uses the image from the previous step, so nothing is downloaded again.
 
 ```sh
 podbag run -d --name lab-web -p 127.0.0.1:18080:8080 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && printf "%s\n" "Podbag Training" > /www/index.html && exec httpd -f -p 8080 -h /www'
@@ -83,16 +92,22 @@ Select **Open in browser**. The page shows **Podbag Training**. Desktop checks t
 
 ![Open the page in the browser](web-browser-en.png)
 
-## Stop the server in Desktop
+## Stop the web server
 
-Return to **Practice containers**. Find `lab-web` and select **Stop** in its row.
+`stop` stops a running container. The container is not removed. It stays with the state `exited`. Run the command, or stop it in Desktop or the TUI.
 
-- **In Podbag Desktop:** Select **Practice containers → lab-web → Stop**.
+```sh
+podbag stop lab-web
+```
+
+- **In Podbag Desktop:** Select **Practice containers → lab-web → Stop**. The Stop button is the □ icon at the right end of the `lab-web` row.
 - **In the TUI:** Select `lab-web` in **Containers** and press `x`.
 
-![Stop the server in Desktop](stop-en.png)
+Podbag checks that `lab-web` has stopped.
 
-![Stop the server in Desktop](gui-stop-en.png)
+![The Stop the web server step shows the Desktop path and the podbag stop lab-web command](stop-en.png)
+
+![The Stop button at the right end of the lab-web row in Practice containers](gui-stop-en.png)
 
 ## Remove the stopped container
 

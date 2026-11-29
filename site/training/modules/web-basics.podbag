@@ -1,5 +1,5 @@
 {
-  "format": "podbag-course-v1",
+  "format": "podbag-course-v2",
   "id": "web-basics",
   "port": 18080,
   "translations": {
@@ -40,6 +40,27 @@
     }
   },
   "steps": [
+    {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
     {
       "key": "runWeb",
       "names": {
@@ -93,29 +114,34 @@
     {
       "key": "stop",
       "names": {
-        "en": "Stop the container in Desktop",
-        "ko": "Desktop에서 컨테이너 중지하기",
-        "ja": "Desktop でコンテナを停止する",
-        "zh-CN": "在 Desktop 中停止容器",
-        "fil": "Ihinto ang container sa Desktop",
-        "es": "Detén el contenedor en Desktop",
-        "vi": "Dừng container trong Desktop"
+        "en": "Stop the web server",
+        "ko": "웹 서버 중지하기",
+        "ja": "Web サーバーを停止する",
+        "zh-CN": "停止 Web 服务器",
+        "fil": "Ihinto ang web server",
+        "es": "Detén el servidor web",
+        "vi": "Dừng máy chủ web"
       },
+      "command": "podbag stop lab-web",
       "check": {
-        "kind": "desktop-stop",
+        "kind": "container-stopped",
+        "name": "lab-web"
+      },
+      "ui": {
+        "action": "stop",
         "name": "lab-web"
       }
     },
     {
       "key": "remove",
       "names": {
-        "en": "Remove the container in the CLI",
-        "ko": "CLI에서 컨테이너 삭제하기",
-        "ja": "CLI でコンテナを削除する",
-        "zh-CN": "在 CLI 中删除容器",
-        "fil": "Burahin ang container sa CLI",
-        "es": "Elimina el contenedor en la CLI",
-        "vi": "Xóa container trong CLI"
+        "en": "Remove the stopped container",
+        "ko": "중지한 컨테이너 삭제하기",
+        "ja": "停止したコンテナを削除する",
+        "zh-CN": "删除已停止的容器",
+        "fil": "Alisin ang nakahintong container",
+        "es": "Elimina el contenedor detenido",
+        "vi": "Xóa container đã dừng"
       },
       "command": "podbag rm lab-web",
       "check": {

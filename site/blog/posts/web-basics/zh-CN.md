@@ -21,23 +21,17 @@ Web 服务器在容器内的端口上监听。发布端口后，浏览器可以�
 
 [运行第一个容器](../container-basics/) → **在浏览器中打开 Web 服务器** → [在不同容器之间保留文件](../volume-persistence/) → [替换并清理 Web 服务](../web-service-lifecycle/)
 
-## 安装模块
-
-[下载 web-basics.podbag](web-basics.podbag)。在 Desktop 中，点击 **Training** 顶部的**安装模块**。选择下载的文件并确认。
-
-```sh
-podbag lab install web-basics.podbag
-```
-
-![安装确认窗口显示模块和文件名](install-en.png)
-
 ## 开始实验
 
-在侧栏中展开 **Training**，选择该模块。将启动命令复制到终端中运行。终端显示 `training $` 提示符后继续。
+需要 Podbag Desktop 和 CLI 0.4.0 或更高版本。
+
+在 Podbag Desktop 中打开 **Training**，选择**在浏览器中打开 Web 服务器**。点击**刷新**后会出现新模块。在终端中运行显示的启动命令。
 
 ```sh
 podbag lab start web-basics
 ```
+
+终端显示 `training $` 提示符后继续。实验环境有自己的镜像存储，开始时是空的。
 
 ![开始实验](start-en.png)
 
@@ -51,9 +45,24 @@ podbag lab start web-basics --tui
 
 如果默认端口已被占用，请使用 Training 中显示的端口。命令和浏览器地址会显示同一个端口。
 
+## 拉取镜像
+
+容器从镜像运行。镜像包含程序和文件。实验环境的镜像存储是空的，所以运行 Web 服务器之前先拉取镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+`docker.io` 是 Docker Hub。Podbag 会检查 `docker.io/library/busybox:1.37.0` 是否已保存。
+
+![实验容器页面上的“拉取 docker.io/library/busybox:1.37.0”按钮](gui-pull-en.png)
+
 ## 运行 Web 服务器
 
-复制当前步骤中的命令。它运行 BusyBox，并提供文件 `/www/index.html`。第一次运行时会下载镜像。
+复制当前步骤中的命令。它运行 BusyBox，并提供文件 `/www/index.html`。它使用上一步拉取的镜像，不会再次下载。
 
 ```sh
 podbag run -d --name lab-web -p 127.0.0.1:18080:8080 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && printf "%s\n" "Podbag Training" > /www/index.html && exec httpd -f -p 8080 -h /www'
@@ -83,16 +92,22 @@ podbag run -d --name lab-web -p 127.0.0.1:18080:8080 docker.io/library/busybox:1
 
 ![在浏览器中打开页面](web-browser-en.png)
 
-## 在 Desktop 中停止服务器
+## 停止 Web 服务器
 
-回到**实验容器**。找到 `lab-web`，点击该行的**停止**。
+`stop` 会停止正在运行的容器。容器不会被删除，会以 `exited` 状态保留。可以运行命令，也可以在 Desktop 或 TUI 中停止。
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → lab-web → 停止**。
+```sh
+podbag stop lab-web
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → lab-web → 停止**。停止按钮是 `lab-web` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `lab-web`，然后按 `x`。
 
-![在 Desktop 中停止服务器](stop-en.png)
+Podbag 会检查 `lab-web` 是否已停止。
 
-![在 Desktop 中停止服务器](gui-stop-en.png)
+![“停止 Web 服务器”步骤显示 Desktop 中的操作和 podbag stop lab-web 命令](stop-en.png)
+
+![实验容器中 lab-web 这一行最右侧的停止按钮](gui-stop-en.png)
 
 ## 删除已停止的容器
 
