@@ -93,7 +93,30 @@
         <div class="card reveal" style="--d:5"><b>{{f6_t}}</b><span>{{f6_d}}</span></div>
         <div class="card reveal" style="--d:6"><b>{{f7_t}}</b><span>{{f7_d}}</span></div>
         <div class="card reveal" style="--d:7"><b>{{f8_t}}</b><span>{{f8_d}}</span></div>
+        <div class="card reveal" style="--d:8"><b>{{f9_t}}</b><span>{{f9_d}}</span></div>
+        <div class="card reveal" style="--d:9"><b>{{f10_t}}</b><span>{{f10_d}}</span></div>
+        <div class="card reveal" style="--d:10"><b>{{f11_t}}</b><span>{{f11_d}}</span></div>
+        <div class="card reveal" style="--d:11"><b>{{f12_t}}</b><span>{{f12_d}}</span></div>
       </div>
+    </section>
+
+    <section class="block" id="desktop">
+      <h2 class="reveal">{{desktop_title}}</h2>
+      <p class="sub reveal">{{desktop_sub}}</p>
+      <div class="storage reveal">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="{{root}}home/desktop-{{lang}}-dark.png" width="1200" height="800">
+          <img src="{{root}}home/desktop-{{lang}}-light.png" alt="{{desktop_alt|attr}}" width="1200" height="800" loading="lazy">
+        </picture>
+      </div>
+      <ul class="points reveal">
+        <li>{{desktop_b1}}</li>
+        <li>{{desktop_b2}}</li>
+        <li>{{desktop_b3}}</li>
+        <li>{{desktop_b4}}</li>
+        <li>{{desktop_b5}}</li>
+      </ul>
+      <p class="note reveal"><a href="training/gui/">{{gui_title}}</a> · <a href="#install-desktop">{{desktop_install}}</a></p>
     </section>
 
     <section class="block" id="how">
@@ -161,6 +184,22 @@
 
     <section class="block" id="install">
       <h2 class="reveal">{{install_title}}</h2>
+      <h3 class="reveal" id="install-desktop">{{desktop_h}}</h3>
+      <p class="reveal">{{desktop_p}}</p>
+      <div class="table-wrap reveal">
+        <table>
+          <tr><th>{{th_system}}</th><th>{{th_file}}</th></tr>
+          <tr><td>{{sys_mac}}</td><td><code>podbag-desktop-aarch64-macos.dmg</code></td></tr>
+          <tr><td>{{sys_mac_intel}}</td><td><code>podbag-desktop-x86_64-macos.dmg</code></td></tr>
+          <tr><td>{{sys_linux_deb}}</td><td><code>podbag-desktop_{{version}}-1_amd64.deb</code><br><code>podbag-desktop_{{version}}-1_arm64.deb</code></td></tr>
+          <tr><td>{{sys_linux_rpm}}</td><td><code>podbag-desktop-{{version}}-1.x86_64.rpm</code><br><code>podbag-desktop-{{version}}-1.aarch64.rpm</code></td></tr>
+          <tr><td>{{sys_win_x86}}</td><td><code>podbag-desktop-x86_64-windows.msi</code></td></tr>
+          <tr><td>{{sys_win_arm}}</td><td><code>podbag-desktop-aarch64-windows.msi</code></td></tr>
+        </table>
+      </div>
+      <p class="note reveal">{{windows_note}}</p>
+      <p class="note reveal">{{desktop_mac_note}}</p>
+      <div class="code reveal"><pre><code>curl -fsSL https://podbag.dev/install.sh | PODBAG_DESKTOP=1 sh</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
       <h3 class="reveal">{{install_script_h}}</h3>
       <div class="code reveal"><pre><code>curl -fsSL https://podbag.dev/install.sh | sh</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
       <ul class="points reveal">
@@ -176,6 +215,7 @@
           <tr><td>{{sys_linux_x86}}</td><td><code>podbag-x86_64-linux</code></td></tr>
           <tr><td>{{sys_linux_arm}}</td><td><code>podbag-aarch64-linux</code></td></tr>
           <tr><td>{{sys_mac}}</td><td><code>podbag-aarch64-macos</code></td></tr>
+          <tr><td>{{sys_mac_intel}}</td><td><code>podbag-x86_64-macos</code></td></tr>
           <tr><td>{{sys_win_x86}}</td><td><code>podbag-x86_64-windows.exe</code></td></tr>
           <tr><td>{{sys_win_arm}}</td><td><code>podbag-aarch64-windows.exe</code></td></tr>
         </table>
@@ -235,6 +275,7 @@ docker compose up -d</code></pre><button type="button" data-copied="{{copied|att
     <section class="block" id="docs">
       <h2 class="reveal">{{docs_title}}</h2>
       <ul class="points reveal">
+        <li>{{doc_training}}</li>
         <li>{{doc_usage}}</li>
         <li>{{doc_arch}}</li>
         <li>{{doc_build}}</li>

@@ -23,7 +23,7 @@ Buksan ang **Training** sa Podbag Desktop at piliin ang **I-pause at palitan ang
 podbag lab start pause-and-rename
 ```
 
-Kailangan mo ng build ng Podbag na may Training catalog (pagkatapos ng v0.3.2). Magpatuloy sa prompt na `training $`.
+Kailangan mo ang Podbag 0.4.0 o mas bago. Magpatuloy sa prompt na `training $`.
 
 Para gawin ang mga hakbang sa TUI sa halip na sa Podbag Desktop, idagdag ang `--tui`.
 

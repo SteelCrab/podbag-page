@@ -17,7 +17,7 @@ Container ghi các thay đổi của nó lên trên image. Bản thân image kh�
 
 ## Bắt đầu mô-đun
 
-Bạn cần bản Podbag Desktop và CLI có danh mục Training. Danh mục này được thêm sau v0.3.2.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
 
 Mở **Training** trong Podbag Desktop và chọn **Lưu thay đổi của container thành image**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Hoặc chạy lệnh này trong terminal:
 

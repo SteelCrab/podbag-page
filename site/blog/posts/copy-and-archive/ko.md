@@ -17,7 +17,7 @@ draft: false
 
 ## 실습 시작
 
-Training 카탈로그가 들어 있는 Podbag Desktop과 CLI가 필요합니다. 이 기능은 v0.3.2 이후에 추가됐습니다. Docker CLI도 필요합니다. podbag에는 자체 `cp` 명령이 없으므로 복사 단계는 `docker cp`를 씁니다. 실습 환경은 `docker`를 내 Docker 설정이 아니라 실습 엔진에 연결합니다. Docker CLI 단계는 Linux와 macOS에서 할 수 있습니다. Windows의 Podbag Desktop은 이 모듈을 목록에 보여 주지 않습니다.
+Podbag Desktop과 CLI 0.4.0 이상이 필요합니다. Docker CLI도 필요합니다. podbag에는 자체 `cp` 명령이 없으므로 복사 단계는 `docker cp`를 씁니다. 실습 환경은 `docker`를 내 Docker 설정이 아니라 실습 엔진에 연결합니다. Docker CLI 단계는 Linux와 macOS에서 할 수 있습니다. Windows의 Podbag Desktop은 이 모듈을 목록에 보여 주지 않습니다.
 
 Podbag Desktop에서 **Training**을 열고 **파일 복사하고 이미지를 아카이브로 옮기기**를 선택합니다. 새 모듈은 **새로 고침**을 누르면 나타납니다. 터미널에서 다음 명령을 실행해도 됩니다.
 

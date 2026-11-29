@@ -23,7 +23,7 @@ Podbag Desktop에서 **Training**을 열고 **쓰지 않는 이미지 압축하�
 podbag lab start image-compression
 ```
 
-이미지 압축을 지원하는 Podbag 빌드가 필요합니다(v0.3.2 이후). `training $` 프롬프트가 나오면 다음 단계로 진행합니다.
+Podbag 0.4.0 이상이 필요합니다. `training $` 프롬프트가 나오면 다음 단계로 진행합니다.
 
 Podbag Desktop 대신 TUI에서 실습하려면 `--tui`를 붙입니다.
 

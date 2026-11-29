@@ -19,7 +19,7 @@ Containers on the same network can reach each other by name. In this module, you
 
 ## Install and start the module
 
-This module requires a build of Podbag Desktop and the CLI that supports `container-network`. It was added after v0.3.2.
+You need Podbag Desktop and the CLI, version 0.4.0 or later.
 
 [Download container-network.podbag](container-network.podbag). In Desktop, open **Training → Install module**, choose the file, and confirm. You can also install it from the download folder.
 

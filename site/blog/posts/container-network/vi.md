@@ -19,7 +19,7 @@ Các container trong cùng một mạng có thể gọi nhau bằng tên. Trong 
 
 ## Cài và bắt đầu mô-đun
 
-Mô-đun này cần bản Podbag Desktop và CLI có hỗ trợ `container-network`. Mô-đun được thêm sau v0.3.2.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
 
 [Tải container-network.podbag](container-network.podbag). Trong Desktop, mở **Training → Cài mô-đun**, chọn tệp và xác nhận. Bạn cũng có thể cài từ thư mục tải xuống.
 

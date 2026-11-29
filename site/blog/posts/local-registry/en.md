@@ -17,7 +17,7 @@ A registry is a server that keeps images. Docker Hub is one. You can also run a 
 
 ## Start the module
 
-You need a build of Podbag Desktop and the CLI with the Training catalog. It was added after v0.3.2.
+You need Podbag Desktop and the CLI, version 0.4.0 or later.
 
 Open **Training** in Podbag Desktop and select **Push and pull with a local registry**. New modules appear after **Refresh**. Or run this command in a terminal:
 

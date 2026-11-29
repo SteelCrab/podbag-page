@@ -17,7 +17,7 @@ A veces necesitas un archivo dentro de un contenedor, o sacar un archivo de él.
 
 ## Inicia el módulo
 
-Necesitas una versión de Podbag Desktop y de la CLI con el catálogo de Training. Se añadió después de v0.3.2. También necesitas la CLI de Docker. podbag no tiene un comando `cp` propio, así que los pasos de copia usan `docker cp`. La sesión dirige `docker` a su propio motor, no a tu instalación de Docker. Los pasos con la CLI de Docker funcionan en Linux y macOS. En Windows, Podbag Desktop no muestra este módulo.
+Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior. También necesitas la CLI de Docker. podbag no tiene un comando `cp` propio, así que los pasos de copia usan `docker cp`. La sesión dirige `docker` a su propio motor, no a tu instalación de Docker. Los pasos con la CLI de Docker funcionan en Linux y macOS. En Windows, Podbag Desktop no muestra este módulo.
 
 Abre **Training** en Podbag Desktop y selecciona **Copia archivos y mueve una imagen en un archivo tar**. Los módulos nuevos aparecen después de **Actualizar**. O ejecuta este comando en una terminal:
 

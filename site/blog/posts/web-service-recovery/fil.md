@@ -19,7 +19,7 @@ Maaaring lumabas agad ang web server kapag sinuri ng startup script nito ang kin
 
 ## I-install at simulan ang module
 
-Kailangan ng module na ito ng build ng Podbag Desktop at ng CLI na sumusuporta sa `web-service-recovery`. Idinagdag ito pagkatapos ng v0.3.2.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
 
 [I-download ang web-service-recovery.podbag](web-service-recovery.podbag). Sa Desktop, buksan ang **Training → I-install ang module**, piliin ang file, at kumpirmahin. Maaari mo rin itong i-install mula sa folder ng download.
 

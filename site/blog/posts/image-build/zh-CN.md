@@ -17,7 +17,7 @@ Dockerfile 是一个文本文件，写着制作镜像的步骤。`podbag build` 
 
 ## 开始模块
 
-需要带有 Training 目录的 Podbag Desktop 和 CLI 版本。该目录在 v0.3.2 之后加入。
+需要 Podbag Desktop 和 CLI 0.4.0 或更高版本。
 
 在 Podbag Desktop 中打开 **Training**，选择**用 Dockerfile 构建镜像**。点击**刷新**后会出现新模块。也可以在终端中运行以下命令：
 

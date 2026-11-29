@@ -23,7 +23,7 @@ draft: false
 podbag lab start health-checks
 ```
 
-需要带有 Training 目录的 Podbag 版本（v0.3.2 之后）。出现 `training $` 提示符后继续。
+需要 Podbag 0.4.0 或更高版本。出现 `training $` 提示符后继续。
 
 要在 TUI 而不是 Podbag Desktop 中完成这些步骤，请加上 `--tui`。
 

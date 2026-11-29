@@ -17,7 +17,7 @@ Isinusulat ng container ang mga pagbabago nito sa ibabaw ng image nito. Hindi na
 
 ## Simulan ang module
 
-Kailangan mo ng build ng Podbag Desktop at ng CLI na may Training catalog. Idinagdag ito pagkatapos ng v0.3.2.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
 
 Buksan ang **Training** sa Podbag Desktop at piliin ang **I-save bilang image ang mga pagbabago sa container**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. O patakbuhin ang command na ito sa terminal:
 

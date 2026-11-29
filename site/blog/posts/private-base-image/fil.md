@@ -23,7 +23,7 @@ Buksan ang **Training** sa Podbag Desktop at piliin ang **Mag-build mula sa prib
 podbag lab start private-base-image
 ```
 
-Kailangan mo ng build ng Podbag na nagpu-pull ng mga base image gamit ang login mo (pagkatapos ng v0.3.2). Magpatuloy sa prompt na `training $`.
+Kailangan mo ang Podbag 0.4.0 o mas bago. Magpatuloy sa prompt na `training $`.
 
 Para gawin ang mga hakbang sa TUI sa halip na sa Podbag Desktop, idagdag ang `--tui`.
 

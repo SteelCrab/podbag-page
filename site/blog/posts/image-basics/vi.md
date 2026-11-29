@@ -17,7 +17,7 @@ Image là bản mẫu chỉ đọc mà container dùng để bắt đầu. Tag l
 
 ## Bắt đầu mô-đun
 
-Bạn cần bản Podbag Desktop và CLI có danh mục Training. Danh mục này được thêm sau v0.3.2.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
 
 Mở **Training** trong Podbag Desktop và chọn **Kéo, gắn tag và xóa image**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Hoặc chạy lệnh này trong terminal:
 

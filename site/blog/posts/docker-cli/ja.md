@@ -17,7 +17,7 @@ podbag は Docker Engine API を提供できます。`docker` コマンドはこ
 
 ## モジュールを開始する
 
-Training カタログがある Podbag Desktop と CLI のビルドが必要です。カタログは v0.3.2 より後に追加されました。Docker CLI（`docker` コマンド）も必要です。Docker Engine は必要ありません。Docker CLI の手順は Linux と macOS で動きます。Windows の Podbag Desktop には、このモジュールは表示されません。
+Podbag Desktop と CLI の 0.4.0 以降が必要です。Docker CLI（`docker` コマンド）も必要です。Docker Engine は必要ありません。Docker CLI の手順は Linux と macOS で動きます。Windows の Podbag Desktop には、このモジュールは表示されません。
 
 Podbag Desktop で **Training** を開き、**Podbag で Docker CLI を使う**を選びます。新しいモジュールは**更新**の後に表示されます。ターミナルで次のコマンドを実行しても開始できます。
 

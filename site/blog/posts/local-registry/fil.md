@@ -17,7 +17,7 @@ Ang registry ay server na nag-iingat ng mga image. Isa rito ang Docker Hub. Maaa
 
 ## Simulan ang module
 
-Kailangan mo ng build ng Podbag Desktop at ng CLI na may Training catalog. Idinagdag ito pagkatapos ng v0.3.2.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
 
 Buksan ang **Training** sa Podbag Desktop at piliin ang **Mag-push at mag-pull gamit ang lokal na registry**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. O patakbuhin ang command na ito sa terminal:
 

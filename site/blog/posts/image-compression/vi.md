@@ -23,7 +23,7 @@ Mở **Training** trong Podbag Desktop và chọn **Nén các image không dùng
 podbag lab start image-compression
 ```
 
-Bạn cần bản Podbag có tính năng nén image (sau v0.3.2). Tiếp tục tại dấu nhắc `training $`.
+Bạn cần Podbag 0.4.0 trở lên. Tiếp tục tại dấu nhắc `training $`.
 
 Để làm các bước trong TUI thay cho Podbag Desktop, hãy thêm `--tui`.
 

@@ -17,7 +17,7 @@ Docker Compose 用一个文件 `compose.yaml` 启动多个容器。这个文件�
 
 ## 开始模块
 
-需要带有 Training 目录的 Podbag Desktop 和 CLI 版本。该目录在 v0.3.2 之后加入。还需要 Docker CLI 和 Docker Compose 插件（`docker compose`）。不需要 Docker Engine。Docker CLI 步骤可在 Linux 和 macOS 上运行。在 Windows 上，Podbag Desktop 不显示此模块。
+需要 Podbag Desktop 和 CLI 0.4.0 或更高版本。还需要 Docker CLI 和 Docker Compose 插件（`docker compose`）。不需要 Docker Engine。Docker CLI 步骤可在 Linux 和 macOS 上运行。在 Windows 上，Podbag Desktop 不显示此模块。
 
 在 Podbag Desktop 中打开 **Training**，选择**用 Docker Compose 运行两个服务**。点击**刷新**后会出现新模块。也可以在终端中运行以下命令：
 

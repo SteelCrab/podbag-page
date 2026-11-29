@@ -19,7 +19,7 @@ Un servidor web puede terminar en cuanto su script de inicio comprueba un ajuste
 
 ## Instala e inicia el módulo
 
-Este módulo necesita una versión de Podbag Desktop y de la CLI compatible con `web-service-recovery`. Se añadió después de v0.3.2.
+Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior.
 
 [Descargar web-service-recovery.podbag](web-service-recovery.podbag). En Desktop, abre **Training → Instalar módulo**, elige el archivo y confirma. También puedes instalarlo desde la carpeta de descargas.
 
