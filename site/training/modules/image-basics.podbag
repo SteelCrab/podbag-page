@@ -42,13 +42,13 @@
     {
       "key": "pull",
       "names": {
-        "en": "Pull an image in the CLI",
-        "ko": "CLI에서 이미지 내려받기",
-        "ja": "CLI でイメージを取得する",
-        "zh-CN": "在 CLI 中拉取镜像",
-        "fil": "I-pull ang image sa CLI",
-        "es": "Descarga una imagen en la CLI",
-        "vi": "Tải image về trong CLI"
+        "en": "Pull an image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga una imagen",
+        "vi": "Tải image về"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -152,13 +152,13 @@
     {
       "key": "removeImage",
       "names": {
-        "en": "Remove the image in the CLI",
-        "ko": "CLI에서 이미지 삭제하기",
-        "ja": "CLI でイメージを削除する",
-        "zh-CN": "在 CLI 中删除镜像",
-        "fil": "Burahin ang image sa CLI",
-        "es": "Elimina la imagen en la CLI",
-        "vi": "Xóa image trong CLI"
+        "en": "Remove the image",
+        "ko": "이미지 삭제하기",
+        "ja": "イメージを削除する",
+        "zh-CN": "删除镜像",
+        "fil": "Burahin ang image",
+        "es": "Elimina la imagen",
+        "vi": "Xóa image"
       },
       "command": "podbag rmi docker.io/library/busybox:1.37.0",
       "check": {

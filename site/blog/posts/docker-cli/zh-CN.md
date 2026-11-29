@@ -93,7 +93,7 @@ podbag 显示同一个容器。引擎只有一个，`docker` 和 `podbag` 是使
 
 用 `docker` 停止并删除容器。Podbag 会先检查 `web` 是否已停止，再检查它是否已删除。
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → web → 停止**。
+- **在 Podbag Desktop 中：** 选择**实验容器 → web → 停止**。停止按钮是 `web` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `web`，然后按 `x`。
 - **在 Podbag Desktop 中：** 选择**实验容器 → web → 删除**并确认。
 - **在 TUI 中：** 在**容器**中选择 `web`，按 `d`，再按 `y`。

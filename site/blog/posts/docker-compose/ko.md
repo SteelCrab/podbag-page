@@ -60,6 +60,19 @@ services:
 
 실습을 시작할 때 `18107`이 사용 중이면 Training이 다른 포트를 파일에 적고, 명령에도 그 포트를 보여 줍니다.
 
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. `compose.yaml`의 두 서비스는 `docker.io/library/busybox:1.37.0` 이미지를 쓰므로, 먼저 이미지를 내려받습니다.
+
+```sh
+docker pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
 ## 서비스 목록 보기
 
 ```sh

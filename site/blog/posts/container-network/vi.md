@@ -17,21 +17,17 @@ Các container trong cùng một mạng có thể gọi nhau bằng tên. Trong 
 
 ![Trong mạng lab-net, một container dùng một lần và máy chủ web gọi api bằng tên; chỉ web công bố cổng 127.0.0.1:18083](architecture-vi-light.svg)
 
-## Cài và bắt đầu mô-đun
+## Bắt đầu mô-đun
 
 Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
 
-[Tải container-network.podbag](container-network.podbag). Trong Desktop, mở **Training → Cài mô-đun**, chọn tệp và xác nhận. Bạn cũng có thể cài từ thư mục tải xuống.
-
-```sh
-podbag lab install container-network.podbag
-```
-
-Chọn **Kết nối hai container bằng tên** trong **Training**. Chạy lệnh bắt đầu trong terminal bạn đang dùng. Tiếp tục tại dấu nhắc `training $`.
+Mở **Training** trong Podbag Desktop và chọn **Kết nối hai container bằng tên**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Chạy lệnh bắt đầu hiển thị ở đó trong terminal của bạn.
 
 ```sh
 podbag lab start container-network
 ```
+
+Tiếp tục khi thấy dấu nhắc `training $`. Phiên thực hành có kho image riêng, và lúc đầu kho này trống.
 
 ![Training liệt kê các bước về mạng và hiển thị lệnh bắt đầu](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start container-network --tui
 ```
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
+
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
+![Nút Tải docker.io/library/busybox:1.37.0 trong Container thực hành](gui-pull-en.png)
 
 ## Tạo mạng và chạy máy chủ api
 
@@ -86,15 +97,17 @@ podbag run -d --name web --network lab-net -p 127.0.0.1:18083:8080 docker.io/lib
 - **Trong Podbag Desktop:** Chọn **Mở trong trình duyệt**.
 - **Trong TUI:** Mở `http://127.0.0.1:18083/` trong trình duyệt. Khi trang hiện ra, nhấn `o`.
 
+Trong terminal, `podbag ps` hiển thị cùng ánh xạ ở cột PORTS: `127.0.0.1:18083->8080/tcp`. Bước này được hoàn thành trong Desktop hoặc TUI.
+
 ![Chi tiết máy chủ web hiển thị địa chỉ localhost và nút mở trình duyệt](ports-en.png)
 
 ![Trang web hiển thị Hello from api](page-en.png)
 
 ## Dọn dẹp và kết thúc
 
-Trong Desktop, chọn **Container thực hành → web → Dừng**. Sau đó xóa cả hai container và mạng trong cùng terminal. `api` vẫn đang chạy, nên `-f` dừng nó trước khi xóa. Chỉ xóa được mạng khi không còn container nào dùng nó.
+Dừng `web` bằng `podbag stop web`, hoặc trong Desktop hay TUI. Sau đó xóa cả hai container và mạng trong cùng terminal. `api` vẫn đang chạy, nên `-f` dừng nó trước khi xóa. Chỉ xóa được mạng khi không còn container nào dùng nó.
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → web → Dừng**.
+- **Trong Podbag Desktop:** Chọn **Container thực hành → web → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `web`.
 - **Trong TUI:** Chọn `web` trong **Container** rồi nhấn `x`.
 - **Trong Podbag Desktop:** Chọn **Container thực hành → web → Xóa** và xác nhận.
 - **Trong TUI:** Chọn `web` trong **Container**, nhấn `d`, rồi nhấn `y`.
@@ -104,6 +117,7 @@ Trong Desktop, chọn **Container thực hành → web → Dừng**. Sau đó x�
 - **Trong TUI:** Chọn `lab-net` trong **Mạng**, nhấn `d`, rồi nhấn `y`.
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rm -f api
 podbag network rm lab-net

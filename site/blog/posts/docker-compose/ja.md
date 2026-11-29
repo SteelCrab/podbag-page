@@ -60,6 +60,19 @@ services:
 
 実習の開始時に `18107` が使われている場合、Training はファイルに別のポートを書き、そのポートをコマンドに表示します。
 
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。`compose.yaml` の 2 つのサービスは `docker.io/library/busybox:1.37.0` を使うので、先にイメージを取得します。
+
+```sh
+docker pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
 ## サービスを一覧表示する
 
 ```sh

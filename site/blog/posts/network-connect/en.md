@@ -33,6 +33,19 @@ podbag lab start network-connect --tui
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Create two networks
 
 Create the networks `front-net` and `back-net`. Each one is a separate bridge with its own addresses.
@@ -72,7 +85,7 @@ Podbag changes the networks of a container only while it is stopped. The change 
 podbag stop api
 ```
 
-- **In Podbag Desktop:** Select **Practice containers → api → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → api → Stop**. The Stop button is the □ icon at the right end of the `api` row.
 - **In the TUI:** Select `api` in **Containers** and press `x`.
 
 Podbag checks that `api` is in the state `exited`.
@@ -112,7 +125,7 @@ The terminal prints `Hello from api`. Podbag checks this output. Each alias work
 
 Stop `api` again. Then remove `back-net` from it with `podbag network disconnect`.
 
-- **In Podbag Desktop:** Select **Practice containers → api → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → api → Stop**. The Stop button is the □ icon at the right end of the `api` row.
 - **In the TUI:** Select `api` in **Containers** and press `x`.
 
 ```sh

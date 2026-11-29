@@ -60,6 +60,19 @@ services:
 
 Si `18107` está en uso cuando se inicia la sesión, Training escribe otro puerto en el archivo y lo muestra en sus comandos.
 
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los dos servicios de `compose.yaml` usan `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+docker pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
 ## Lista los servicios
 
 ```sh

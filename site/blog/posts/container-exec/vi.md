@@ -33,6 +33,19 @@ podbag lab start container-exec --tui
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
 
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
 ## Chạy container với một biến môi trường
 
 Biến môi trường là một tên kèm giá trị mà chương trình có thể đọc. Tùy chọn `-e` đưa một biến vào container. Container chạy `sleep 3600`, nên nó chạy trong một giờ và không làm gì khác. Tùy chọn `-d` chạy nó ở chế độ nền.

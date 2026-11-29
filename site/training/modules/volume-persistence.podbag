@@ -1,5 +1,5 @@
 {
-  "format": "podbag-course-v1",
+  "format": "podbag-course-v2",
   "id": "volume-persistence",
   "translations": {
     "en": {
@@ -40,15 +40,36 @@
   },
   "steps": [
     {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
+    {
       "key": "create",
       "names": {
-        "en": "Create the volume in the CLI",
-        "ko": "CLI에서 볼륨 만들기",
-        "ja": "CLI でボリュームを作成する",
-        "zh-CN": "在 CLI 中创建卷",
-        "fil": "Gumawa ng volume sa CLI",
-        "es": "Crea el volumen en la CLI",
-        "vi": "Tạo volume trong CLI"
+        "en": "Create the volume",
+        "ko": "볼륨 만들기",
+        "ja": "ボリュームを作成する",
+        "zh-CN": "创建卷",
+        "fil": "Gumawa ng volume",
+        "es": "Crea el volumen",
+        "vi": "Tạo volume"
       },
       "command": "podbag volume create training-data",
       "check": {
@@ -81,13 +102,13 @@
     {
       "key": "removeWriter",
       "names": {
-        "en": "Remove app-a in the CLI",
-        "ko": "CLI에서 app-a 삭제하기",
-        "ja": "CLI で app-a を削除する",
-        "zh-CN": "在 CLI 中删除 app-a",
-        "fil": "Burahin ang app-a sa CLI",
-        "es": "Elimina app-a en la CLI",
-        "vi": "Xóa app-a trong CLI"
+        "en": "Remove app-a",
+        "ko": "app-a 삭제하기",
+        "ja": "app-a を削除する",
+        "zh-CN": "删除 app-a",
+        "fil": "Burahin ang app-a",
+        "es": "Elimina app-a",
+        "vi": "Xóa app-a"
       },
       "command": "podbag rm app-a",
       "check": {
@@ -119,13 +140,13 @@
     {
       "key": "removeReader",
       "names": {
-        "en": "Remove app-b in the CLI",
-        "ko": "CLI에서 app-b 삭제하기",
-        "ja": "CLI で app-b を削除する",
-        "zh-CN": "在 CLI 中删除 app-b",
-        "fil": "Burahin ang app-b sa CLI",
-        "es": "Elimina app-b en la CLI",
-        "vi": "Xóa app-b trong CLI"
+        "en": "Remove app-b",
+        "ko": "app-b 삭제하기",
+        "ja": "app-b を削除する",
+        "zh-CN": "删除 app-b",
+        "fil": "Burahin ang app-b",
+        "es": "Elimina app-b",
+        "vi": "Xóa app-b"
       },
       "command": "podbag rm app-b",
       "check": {
@@ -140,32 +161,42 @@
     {
       "key": "inspect",
       "names": {
-        "en": "Inspect the volume in Practice volumes",
-        "ko": "실습 볼륨에서 상세 정보 열기",
-        "ja": "実習ボリュームで詳細を開く",
-        "zh-CN": "在实验卷中查看详情",
-        "fil": "Buksan ang detalye sa Mga practice volume",
-        "es": "Abre los detalles en Volúmenes de práctica",
-        "vi": "Mở chi tiết trong Volume thực hành"
+        "en": "Inspect the volume",
+        "ko": "볼륨 상세 정보 보기",
+        "ja": "ボリュームの詳細を見る",
+        "zh-CN": "查看卷的详细信息",
+        "fil": "Tingnan ang mga detalye ng volume",
+        "es": "Consulta los detalles del volumen",
+        "vi": "Xem chi tiết volume"
       },
       "check": {
-        "kind": "desktop-inspect-volume",
+        "kind": "output-contains",
+        "text": "training-data"
+      },
+      "command": "podbag volume inspect training-data",
+      "ui": {
+        "action": "inspect",
         "name": "training-data"
       }
     },
     {
       "key": "delete",
       "names": {
-        "en": "Delete the volume in Desktop",
-        "ko": "Desktop에서 볼륨 삭제하기",
-        "ja": "Desktop でボリュームを削除する",
-        "zh-CN": "在 Desktop 中删除卷",
-        "fil": "Burahin ang volume sa Desktop",
-        "es": "Elimina el volumen en Desktop",
-        "vi": "Xóa volume trong Desktop"
+        "en": "Delete the volume",
+        "ko": "볼륨 삭제하기",
+        "ja": "ボリュームを削除する",
+        "zh-CN": "删除卷",
+        "fil": "Burahin ang volume",
+        "es": "Elimina el volumen",
+        "vi": "Xóa volume"
       },
       "check": {
-        "kind": "desktop-delete-volume",
+        "kind": "volume-absent",
+        "name": "training-data"
+      },
+      "command": "podbag volume rm training-data",
+      "ui": {
+        "action": "remove-volume",
         "name": "training-data"
       }
     },

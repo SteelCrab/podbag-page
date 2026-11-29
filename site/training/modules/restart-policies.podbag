@@ -40,6 +40,27 @@
   },
   "steps": [
     {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
+    {
       "key": "runJob",
       "names": {
         "en": "Run a failing job with on-failure",
@@ -98,13 +119,13 @@
     {
       "key": "removeJob",
       "names": {
-        "en": "Remove the job in the CLI",
-        "ko": "CLI에서 작업 삭제하기",
-        "ja": "CLI でジョブを削除する",
-        "zh-CN": "在 CLI 中删除任务",
-        "fil": "Burahin ang job sa CLI",
-        "es": "Elimina la tarea en la CLI",
-        "vi": "Xóa tác vụ trong CLI"
+        "en": "Remove the job",
+        "ko": "작업 삭제하기",
+        "ja": "ジョブを削除する",
+        "zh-CN": "删除任务",
+        "fil": "Burahin ang job",
+        "es": "Elimina la tarea",
+        "vi": "Xóa tác vụ"
       },
       "command": "podbag rm job",
       "check": {
@@ -137,13 +158,13 @@
     {
       "key": "stopApp",
       "names": {
-        "en": "Stop the container in the CLI",
-        "ko": "CLI에서 컨테이너 중지하기",
-        "ja": "CLI でコンテナを停止する",
-        "zh-CN": "在 CLI 中停止容器",
-        "fil": "Ihinto ang container sa CLI",
-        "es": "Detén el contenedor en la CLI",
-        "vi": "Dừng container trong CLI"
+        "en": "Stop the container",
+        "ko": "컨테이너 중지하기",
+        "ja": "コンテナを停止する",
+        "zh-CN": "停止容器",
+        "fil": "Ihinto ang container",
+        "es": "Detén el contenedor",
+        "vi": "Dừng container"
       },
       "command": "podbag stop app",
       "check": {
@@ -196,13 +217,13 @@
     {
       "key": "removeApp",
       "names": {
-        "en": "Remove the container in the CLI",
-        "ko": "CLI에서 컨테이너 삭제하기",
-        "ja": "CLI でコンテナを削除する",
-        "zh-CN": "在 CLI 中删除容器",
-        "fil": "Burahin ang container sa CLI",
-        "es": "Elimina el contenedor en la CLI",
-        "vi": "Xóa container trong CLI"
+        "en": "Remove the container",
+        "ko": "컨테이너 삭제하기",
+        "ja": "コンテナを削除する",
+        "zh-CN": "删除容器",
+        "fil": "Burahin ang container",
+        "es": "Elimina el contenedor",
+        "vi": "Xóa container"
       },
       "command": "podbag rm -f app",
       "check": {

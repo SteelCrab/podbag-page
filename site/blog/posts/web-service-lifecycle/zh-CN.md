@@ -21,23 +21,17 @@ draft: false
 
 [运行第一个容器](../container-basics/) → [在浏览器中打开 Web 服务器](../web-basics/) → [在不同容器之间保留文件](../volume-persistence/) → **替换并清理 Web 服务**
 
-## 安装模块
-
-[下载 web-service-lifecycle.podbag](web-service-lifecycle.podbag)。在 Desktop 中，点击 **Training** 顶部的**安装模块**。选择下载的文件并确认。
-
-```sh
-podbag lab install web-service-lifecycle.podbag
-```
-
-![安装确认窗口显示模块和文件名](install-en.png)
-
 ## 开始实验
 
-在侧栏中展开 **Training**，选择该模块。将启动命令复制到终端中运行。终端显示 `training $` 提示符后继续。
+需要 Podbag Desktop 和 CLI 0.4.0 或更高版本。
+
+在 Podbag Desktop 中打开 **Training**，选择**替换并清理 Web 服务**。点击**刷新**后会出现新模块。在终端中运行显示的启动命令。
 
 ```sh
 podbag lab start web-service-lifecycle
 ```
+
+终端显示 `training $` 提示符后继续。实验环境有自己的镜像存储，开始时是空的。
 
 ![开始实验](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start web-service-lifecycle --tui
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
 
 如果默认端口已被占用，请使用 Training 中显示的端口。命令和浏览器地址会显示同一个端口。
+
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
+![实验容器页面上的“拉取 docker.io/library/busybox:1.37.0”按钮](gui-pull-en.png)
 
 ## 创建网站卷
 
@@ -81,6 +90,8 @@ podbag run -d --name site-v1 -p 127.0.0.1:18081:8080 -v site-data:/site docker.i
 - **在 Podbag Desktop 中：** 选择**实验容器 → site-v1 → 查看端口**。
 - **在 TUI 中：** 在**容器**中选择 `site-v1`，然后按 `Enter`。
 
+在终端中，`podbag ps` 的 PORTS 列会显示同样的映射：`127.0.0.1:18081->8080/tcp`。这一步需要在 Desktop 或 TUI 中完成。
+
 ![查看第一个服务器的端口](ports-en.png)
 
 ![查看第一个服务器的端口](gui-ports-en.png)
@@ -98,10 +109,16 @@ podbag run -d --name site-v1 -p 127.0.0.1:18081:8080 -v site-data:/site docker.i
 
 ## 停止第一个服务器
 
-选择**实验容器 → site-v1 → 停止**。
+`stop` 会停止正在运行的容器。容器不会被删除，会以 `exited` 状态保留。可以运行命令，也可以在 Desktop 或 TUI 中停止。
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → site-v1 → 停止**。
+```sh
+podbag stop site-v1
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → site-v1 → 停止**。停止按钮是 `site-v1` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `site-v1`，然后按 `x`。
+
+Podbag 会检查 `site-v1` 是否已停止。
 
 ![停止第一个服务器](stop-en.png)
 
@@ -137,6 +154,8 @@ podbag run -d --name site-v2 -p 127.0.0.1:18081:8080 -v site-data:/site:ro docke
 - **在 Podbag Desktop 中：** 选择**实验容器 → site-v2 → 查看端口**。
 - **在 TUI 中：** 在**容器**中选择 `site-v2`，然后按 `Enter`。
 
+在终端中，`podbag ps` 的 PORTS 列会显示同样的映射：`127.0.0.1:18081->8080/tcp`。这一步需要在 Desktop 或 TUI 中完成。
+
 ![查看替换服务器的端口](portsReplacement-en.png)
 
 ![查看替换服务器的端口](gui-ports-replacement-en.png)
@@ -154,10 +173,16 @@ podbag run -d --name site-v2 -p 127.0.0.1:18081:8080 -v site-data:/site:ro docke
 
 ## 停止替换服务器
 
-选择**实验容器 → site-v2 → 停止**。
+`stop` 会停止正在运行的容器。容器不会被删除，会以 `exited` 状态保留。可以运行命令，也可以在 Desktop 或 TUI 中停止。
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → site-v2 → 停止**。
+```sh
+podbag stop site-v2
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → site-v2 → 停止**。停止按钮是 `site-v2` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `site-v2`，然后按 `x`。
+
+Podbag 会检查 `site-v2` 是否已停止。
 
 ![停止替换服务器](stopReplacement-en.png)
 
@@ -178,10 +203,16 @@ podbag rm site-v2
 
 ## 打开网站卷详情
 
-选择**实验卷 → site-data**，查看保留下来的卷。
+`volume inspect` 会显示卷的详细信息，例如名称和挂载点。可以运行命令，也可以在 Desktop 或 TUI 中打开这个卷。
+
+```sh
+podbag volume inspect site-data
+```
 
 - **在 Podbag Desktop 中：** 选择**实验卷 → site-data**。
 - **在 TUI 中：** 在**卷**中选择 `site-data`，然后按 `Enter`。
+
+Podbag 会检查详细信息中是否有 `site-data`。
 
 ![打开网站卷详情](inspect-en.png)
 
@@ -189,10 +220,16 @@ podbag rm site-v2
 
 ## 删除网站卷
 
-点击**删除**，确认卷名。
+`volume rm` 会删除卷及其中的文件。可以运行命令，也可以在 Desktop 或 TUI 中删除。在 Desktop 中，请确认对话框中显示的是 `site-data`。
+
+```sh
+podbag volume rm site-data
+```
 
 - **在 Podbag Desktop 中：** 选择**实验卷 → site-data → 删除**并确认。
 - **在 TUI 中：** 在**卷**中选择 `site-data`，按 `d`，再按 `y`。
+
+Podbag 会检查 `site-data` 是否已删除。
 
 ![删除网站卷](delete-en.png)
 

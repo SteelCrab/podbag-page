@@ -60,6 +60,19 @@ services:
 
 Kung gamit na ang `18107` pagsisimula ng session, isusulat ng Training ang ibang port sa file at ipapakita ito sa mga command nito.
 
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Ginagamit ng dalawang service sa `compose.yaml` ang `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+docker pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
 ## Ilista ang mga service
 
 ```sh

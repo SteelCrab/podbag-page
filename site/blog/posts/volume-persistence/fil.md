@@ -23,23 +23,17 @@ Nag-iimbak ang volume ng mga file na nananatili kahit maalis ang container. Pano
 
 [![Nananatili ang volume kahit palitan ang container](volume-life.webp)](volume-life.mp4)
 
-## I-install ang module
-
-[I-download ang volume-persistence.podbag](volume-persistence.podbag). Sa Desktop, piliin ang **I-install ang module** sa itaas ng **Training**. Piliin ang na-download na file at kumpirmahin.
-
-```sh
-podbag lab install volume-persistence.podbag
-```
-
-![Kumpirmasyon ng pag-install na may pangalan ng module at file](install-en.png)
-
 ## Simulan ang practice session
 
-Palawakin ang **Training** sa sidebar at piliin ang module. Kopyahin ang command sa pagsisimula sa terminal mo. Magpatuloy kapag lumabas ang prompt na `training $`.
+Kailangan mo ang Podbag Desktop at ang CLI, bersyon 0.4.0 o mas bago.
+
+Buksan ang **Training** sa Podbag Desktop at piliin ang **Panatilihin ang mga file sa pagitan ng mga container**. Lalabas ang mga bagong module pagkatapos ng **I-refresh**. Patakbuhin sa terminal mo ang command sa pagsisimula na ipinapakita nito.
 
 ```sh
 podbag lab start volume-persistence
 ```
+
+Magpatuloy kapag lumabas ang prompt na `training $`. May sariling image store ang practice session, at wala itong laman sa simula.
 
 ![Simulan ang practice session](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start volume-persistence --tui
 ```
 
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
+
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
+![Ang button na I-pull ang docker.io/library/busybox:1.37.0 sa Mga practice container](gui-pull-en.png)
 
 ## Gumawa ng volume
 
@@ -114,25 +123,37 @@ podbag rm app-b
 
 ## Buksan ang detalye ng volume
 
-Piliin ang **Mga practice volume → training-data**. Ipinapakita ng detalye ang pangalan at mount point nito.
+Ipinapakita ng `volume inspect` ang mga detalye ng volume, gaya ng pangalan at mount point nito. Patakbuhin ang command, o buksan ang volume sa Desktop o sa TUI.
+
+```sh
+podbag volume inspect training-data
+```
 
 - **Sa Podbag Desktop:** Piliin ang **Mga practice volume → training-data**.
 - **Sa TUI:** Piliin ang `training-data` sa **Mga volume** at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na nasa mga detalye ang `training-data`.
 
 ![Buksan ang detalye ng volume](inspect-en.png)
 
 ![Buksan ang detalye ng volume](gui-inspect-en.png)
 
-## Burahin ang volume sa Desktop
+## Burahin ang volume
 
-Piliin ang **Alisin** at tiyaking `training-data` ang pangalan sa dialog. Mabubura ang volume at ang file nito.
+Binubura ng `volume rm` ang volume at ang mga file sa loob nito. Patakbuhin ang command, o burahin ito sa Desktop o sa TUI. Sa Desktop, tiyaking `training-data` ang nakasulat sa dialog.
+
+```sh
+podbag volume rm training-data
+```
 
 - **Sa Podbag Desktop:** Piliin ang **Mga practice volume → training-data → Alisin** at kumpirmahin.
 - **Sa TUI:** Piliin ang `training-data` sa **Mga volume**, pindutin ang `d`, saka ang `y`.
 
-![Burahin ang volume sa Desktop](delete-en.png)
+Sinusuri ng Podbag na wala na ang `training-data`.
 
-![Burahin ang volume sa Desktop](gui-delete-en.png)
+![Burahin ang volume](delete-en.png)
+
+![Burahin ang volume](gui-delete-en.png)
 
 ## Tingnan ang listahan ng volume
 

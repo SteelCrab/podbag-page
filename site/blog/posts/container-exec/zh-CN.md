@@ -33,6 +33,19 @@ podbag lab start container-exec --tui
 
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
 
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
 ## 运行带环境变量的容器
 
 环境变量是一个带值的名称，程序可以读取它。`-e` 选项为容器设置一个环境变量。容器运行 `sleep 3600`，所以它会保持运行一小时，不做其他事情。`-d` 选项让它在后台运行。

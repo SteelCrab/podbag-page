@@ -43,13 +43,13 @@
     {
       "key": "pull",
       "names": {
-        "en": "Pull the busybox image in the CLI",
-        "ko": "CLI에서 busybox 이미지 받기",
-        "ja": "CLI で busybox イメージを取得する",
-        "zh-CN": "在 CLI 中拉取 busybox 镜像",
-        "fil": "I-pull ang busybox image sa CLI",
-        "es": "Descarga la imagen busybox en la CLI",
-        "vi": "Tải image busybox trong CLI"
+        "en": "Pull the busybox image",
+        "ko": "busybox 이미지 받기",
+        "ja": "busybox イメージを取得する",
+        "zh-CN": "拉取 busybox 镜像",
+        "fil": "I-pull ang busybox image",
+        "es": "Descarga la imagen busybox",
+        "vi": "Tải image busybox"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -174,13 +174,13 @@
     {
       "key": "removeRegistry",
       "names": {
-        "en": "Remove the registry in the CLI",
-        "ko": "CLI에서 레지스트리 삭제하기",
-        "ja": "CLI でレジストリを削除する",
-        "zh-CN": "在 CLI 中删除镜像仓库",
-        "fil": "Burahin ang registry sa CLI",
-        "es": "Elimina el registro en la CLI",
-        "vi": "Xóa registry trong CLI"
+        "en": "Remove the registry",
+        "ko": "레지스트리 삭제하기",
+        "ja": "レジストリを削除する",
+        "zh-CN": "删除镜像仓库",
+        "fil": "Burahin ang registry",
+        "es": "Elimina el registro",
+        "vi": "Xóa registry"
       },
       "command": "podbag rm -f registry",
       "check": {

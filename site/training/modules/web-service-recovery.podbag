@@ -1,5 +1,5 @@
 {
-  "format": "podbag-course-v1",
+  "format": "podbag-course-v2",
   "id": "web-service-recovery",
   "port": 18082,
   "translations": {
@@ -41,6 +41,27 @@
   },
   "steps": [
     {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
+    {
       "key": "runFailed",
       "names": {
         "en": "Run the server with a missing setting",
@@ -77,13 +98,13 @@
     {
       "key": "readRecoveryLogs",
       "names": {
-        "en": "Read the startup error in the CLI",
-        "ko": "CLI에서 시작 실패 로그 읽기",
-        "ja": "CLI で起動失敗のログを読む",
-        "zh-CN": "在 CLI 中读取启动错误日志",
-        "fil": "Basahin ang error sa pagsisimula sa CLI",
-        "es": "Lee el error de inicio en la CLI",
-        "vi": "Đọc lỗi khởi động trong CLI"
+        "en": "Read the startup error",
+        "ko": "시작 실패 로그 읽기",
+        "ja": "起動失敗のログを読む",
+        "zh-CN": "读取启动错误日志",
+        "fil": "Basahin ang error sa pagsisimula",
+        "es": "Lee el error de inicio",
+        "vi": "Đọc lỗi khởi động"
       },
       "command": "podbag logs lab-web",
       "check": {
@@ -98,13 +119,13 @@
     {
       "key": "removeFailed",
       "names": {
-        "en": "Remove the failed container in the CLI",
-        "ko": "CLI에서 종료된 컨테이너 삭제하기",
-        "ja": "CLI で失敗したコンテナを削除する",
-        "zh-CN": "在 CLI 中删除失败的容器",
-        "fil": "Burahin ang pumalyang container sa CLI",
-        "es": "Elimina el contenedor que falló en la CLI",
-        "vi": "Xóa container gặp lỗi trong CLI"
+        "en": "Remove the failed container",
+        "ko": "종료된 컨테이너 삭제하기",
+        "ja": "失敗したコンテナを削除する",
+        "zh-CN": "删除失败的容器",
+        "fil": "Burahin ang pumalyang container",
+        "es": "Elimina el contenedor que falló",
+        "vi": "Xóa container gặp lỗi"
       },
       "command": "podbag rm lab-web",
       "check": {
@@ -169,29 +190,34 @@
     {
       "key": "stop",
       "names": {
-        "en": "Stop the container in Desktop",
-        "ko": "Desktop에서 컨테이너 중지하기",
-        "ja": "Desktop でコンテナを停止する",
-        "zh-CN": "在 Desktop 中停止容器",
-        "fil": "Ihinto ang container sa Desktop",
-        "es": "Detén el contenedor en Desktop",
-        "vi": "Dừng container trong Desktop"
+        "en": "Stop the container",
+        "ko": "컨테이너 중지하기",
+        "ja": "コンテナを停止する",
+        "zh-CN": "停止容器",
+        "fil": "Ihinto ang container",
+        "es": "Detén el contenedor",
+        "vi": "Dừng container"
       },
       "check": {
-        "kind": "desktop-stop",
+        "kind": "container-stopped",
+        "name": "lab-web"
+      },
+      "command": "podbag stop lab-web",
+      "ui": {
+        "action": "stop",
         "name": "lab-web"
       }
     },
     {
       "key": "remove",
       "names": {
-        "en": "Remove the container in the CLI",
-        "ko": "CLI에서 컨테이너 삭제하기",
-        "ja": "CLI でコンテナを削除する",
-        "zh-CN": "在 CLI 中删除容器",
-        "fil": "Burahin ang container sa CLI",
-        "es": "Elimina el contenedor en la CLI",
-        "vi": "Xóa container trong CLI"
+        "en": "Remove the container",
+        "ko": "컨테이너 삭제하기",
+        "ja": "コンテナを削除する",
+        "zh-CN": "删除容器",
+        "fil": "Burahin ang container",
+        "es": "Elimina el contenedor",
+        "vi": "Xóa container"
       },
       "command": "podbag rm lab-web",
       "check": {

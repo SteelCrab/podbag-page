@@ -52,13 +52,26 @@ CMD ["httpd", "-f", "-p", "8080", "-h", "/www"]
 
 `FROM` 选择基础镜像。`COPY` 把页面放入镜像。`EXPOSE` 标明端口。`CMD` 是容器要运行的命令。
 
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的 Dockerfile 以 `FROM docker.io/library/busybox:1.37.0` 开头，所以先拉取这个基础镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
 ## 构建镜像
 
 ```sh
 podbag build -t my-site:1 my-site
 ```
 
-最后一个词 `my-site` 是构建上下文，也就是 `COPY` 读取文件的文件夹。`-t` 为镜像命名。podbag 会拉取基础镜像，并打印每个步骤。Podbag 会检查镜像 `my-site:1` 是否存在。
+最后一个词 `my-site` 是构建上下文，也就是 `COPY` 读取文件的文件夹。`-t` 为镜像命名。podbag 会使用已拉取的基础镜像，并打印每个步骤。Podbag 会检查镜像 `my-site:1` 是否存在。
 
 ## 利用缓存再次构建
 
@@ -89,11 +102,13 @@ podbag run -d --name web -p 127.0.0.1:18095:8080 my-site:1
 - **在 Podbag Desktop 中：** 选择**在浏览器中打开**。
 - **在 TUI 中：** 在浏览器中打开 `http://127.0.0.1:18095/`。页面显示后按 `o`。
 
+在终端中，`podbag ps` 的 PORTS 列会显示同样的映射：`127.0.0.1:18095->8080/tcp`。这一步需要在 Desktop 或 TUI 中完成。
+
 ## 清理并结束
 
-在 Desktop 中选择**实验容器 → web → 停止**。然后在同一个终端中删除容器和镜像。
+停止 `web`，然后删除容器和镜像。可以在同一个终端中运行命令，也可以使用 Desktop 或 TUI。
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → web → 停止**。
+- **在 Podbag Desktop 中：** 选择**实验容器 → web → 停止**。停止按钮是 `web` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `web`，然后按 `x`。
 - **在 Podbag Desktop 中：** 选择**实验容器 → web → 删除**并确认。
 - **在 TUI 中：** 在**容器**中选择 `web`，按 `d`，再按 `y`。
@@ -101,6 +116,7 @@ podbag run -d --name web -p 127.0.0.1:18095:8080 my-site:1
 - **在 TUI 中：** 在**镜像**中选择 `my-site:1`，按 `d`，再按 `y`。
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rmi my-site:1
 exit

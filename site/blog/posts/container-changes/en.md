@@ -35,6 +35,19 @@ podbag lab start container-changes --tui
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Run a container that writes a file
 
 Run a container named `app`. It writes one file, `/hello.txt`, and ends. There is no `--rm`, so the stopped container stays.

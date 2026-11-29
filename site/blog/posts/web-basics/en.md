@@ -77,6 +77,8 @@ Open **Practice containers → lab-web → View ports**. The default mapping is 
 - **In Podbag Desktop:** Select **Practice containers → lab-web → View ports**.
 - **In the TUI:** Select `lab-web` in **Containers** and press `Enter`.
 
+In a terminal, `podbag ps` shows the same mapping in its PORTS column: `127.0.0.1:18080->8080/tcp`. The step itself is done in Desktop or the TUI.
+
 ![Check the port mapping in Desktop](ports-en.png)
 
 ![Check the port mapping in Desktop](gui-ports-en.png)

@@ -33,6 +33,19 @@ podbag lab start pause-and-rename --tui
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Run a web server
 
 Run a small web server named `web`. It serves the text `Hello from web` and publishes port `18090` on your computer. Use the port shown in Training if `18090` is already in use.

@@ -33,6 +33,19 @@ podbag lab start health-checks --tui
 
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
 
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
 ## Magpatakbo ng web server na may health check
 
 Magpatakbo ng web server na `web`. Inihahain nito ang text na `Hello from web` sa port na `8080`. Gamitin ang port na nasa Training kung gamit na ang default na `18100`.
@@ -74,6 +87,8 @@ Pumunta sa **Mga practice container → web → Tingnan ang mga port**. Piliin a
 - **Sa TUI:** Piliin ang `web` sa **Mga container** at pindutin ang `Enter`.
 - **Sa Podbag Desktop:** Piliin ang **Buksan sa browser**.
 - **Sa TUI:** Buksan ang `http://127.0.0.1:18100/` sa browser. Kapag lumabas ang page, pindutin ang `o`.
+
+Sa terminal, ipinapakita ng `podbag ps` ang parehong mapping sa column na PORTS: `127.0.0.1:18100->8080/tcp`. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
 
 ## Maglinis at tapusin
 

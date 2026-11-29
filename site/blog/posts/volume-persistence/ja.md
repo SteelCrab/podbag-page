@@ -23,23 +23,17 @@ draft: false
 
 [![コンテナを入れ替えてもボリュームは残ります](volume-life.webp)](volume-life.mp4)
 
-## モジュールをインストールする
-
-[volume-persistence.podbag をダウンロード](volume-persistence.podbag)します。Desktop で **Training** の上部にある**モジュールをインストール**を選びます。ダウンロードしたファイルを指定して確認します。
-
-```sh
-podbag lab install volume-persistence.podbag
-```
-
-![モジュール名とファイル名が表示されたインストールの確認画面](install-en.png)
-
 ## 実習を開始する
 
-サイドバーの **Training** を展開し、モジュールを選びます。開始コマンドをコピーし、ターミナルで実行します。`training $` プロンプトが表示されたら続けます。
+Podbag Desktop と CLI の 0.4.0 以降が必要です。
+
+Podbag Desktop で **Training** を開き、**コンテナが変わってもファイルを残す**を選びます。新しいモジュールは**更新**の後に表示されます。表示された開始コマンドをターミナルで実行します。
 
 ```sh
 podbag lab start volume-persistence
 ```
+
+`training $` プロンプトが表示されたら続けます。実習環境には専用のイメージ保存場所があり、最初は空です。
 
 ![実習を開始する](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start volume-persistence --tui
 ```
 
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
+
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
+![実習コンテナにある docker.io/library/busybox:1.37.0 を取得ボタン](gui-pull-en.png)
 
 ## ボリュームを作成する
 
@@ -114,25 +123,37 @@ podbag rm app-b
 
 ## ボリュームの詳細を開く
 
-**実習ボリューム → training-data** を選びます。詳細に名前とマウントポイントが表示されます。
+`volume inspect` は、名前やマウント先など、ボリュームの詳細を表示します。コマンドを実行するか、Desktop または TUI でボリュームを開きます。
+
+```sh
+podbag volume inspect training-data
+```
 
 - **Podbag Desktop で:** **実習ボリューム → training-data**を選びます。
 - **TUI で:** **ボリューム**で `training-data` を選び、`Enter` を押します。
+
+Podbag は詳細に `training-data` があることを確認します。
 
 ![ボリュームの詳細を開く](inspect-en.png)
 
 ![ボリュームの詳細を開く](gui-inspect-en.png)
 
-## Desktop でボリュームを削除する
+## ボリュームを削除する
 
-**削除**を選び、確認画面に `training-data` と表示されていることを確かめます。ボリュームと中のファイルが削除されます。
+`volume rm` はボリュームとその中のファイルを削除します。コマンドを実行するか、Desktop または TUI で削除します。Desktop では、確認画面に `training-data` が表示されていることを確かめます。
+
+```sh
+podbag volume rm training-data
+```
 
 - **Podbag Desktop で:** **実習ボリューム → training-data → 削除**を選び、確認します。
 - **TUI で:** **ボリューム**で `training-data` を選び、`d` を押してから `y` を押します。
 
-![Desktop でボリュームを削除する](delete-en.png)
+Podbag は `training-data` がなくなったことを確認します。
 
-![Desktop でボリュームを削除する](gui-delete-en.png)
+![ボリュームを削除する](delete-en.png)
+
+![ボリュームを削除する](gui-delete-en.png)
 
 ## ボリュームの一覧を確認する
 

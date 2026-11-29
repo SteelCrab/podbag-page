@@ -21,23 +21,17 @@ draft: false
 
 [첫 컨테이너 실행하기](../container-basics/) → [브라우저에서 웹 서버 열기](../web-basics/) → [컨테이너를 바꿔도 파일 남기기](../volume-persistence/) → **웹 서비스 교체하고 정리하기**
 
-## 모듈 설치하기
-
-[web-service-lifecycle.podbag 다운로드](web-service-lifecycle.podbag). Desktop의 **Training** 상단에서 **모듈 설치**를 누릅니다. 다운로드한 파일을 선택하고 확인합니다.
-
-```sh
-podbag lab install web-service-lifecycle.podbag
-```
-
-![모듈 이름과 파일이 표시된 설치 확인 창](install-ko.png)
-
 ## 실습 시작하기
 
-왼쪽 메뉴에서 **Training**을 펼치고 설치한 모듈을 선택합니다. 시작 명령을 복사해 사용 중인 터미널에서 실행합니다. `training $` 프롬프트가 나타나면 다음 단계로 이동합니다.
+Podbag Desktop과 CLI 0.4.0 이상이 필요합니다.
+
+Podbag Desktop에서 **Training**을 열고 **웹 서비스 교체하고 정리하기**를 선택합니다. 새 모듈은 **새로 고침**을 누르면 나타납니다. 표시된 시작 명령을 터미널에서 실행합니다.
 
 ```sh
 podbag lab start web-service-lifecycle
 ```
+
+`training $` 프롬프트가 나타나면 다음 단계로 이동합니다. 실습 환경에는 별도의 이미지 저장소가 있고, 처음에는 비어 있습니다.
 
 ![실습 시작하기](start-ko.png)
 
@@ -50,6 +44,21 @@ podbag lab start web-service-lifecycle --tui
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
 
 기본 포트가 사용 중이면 Training에 표시된 포트를 사용합니다. 실행 명령과 접속 주소에 같은 포트가 표시됩니다.
+
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
+![실습 컨테이너 위쪽의 docker.io/library/busybox:1.37.0 받기 버튼](gui-pull-ko.png)
 
 ## 웹 페이지용 볼륨 만들기
 
@@ -81,6 +90,8 @@ podbag run -d --name site-v1 -p 127.0.0.1:18081:8080 -v site-data:/site docker.i
 - **Podbag Desktop에서:** **실습 컨테이너 → site-v1 → 포트 보기**를 누릅니다.
 - **TUI에서:** **컨테이너**에서 `site-v1` 선택 후 `Enter` 키를 누릅니다.
 
+터미널에서는 `podbag ps`의 PORTS 열에서 같은 연결 `127.0.0.1:18081->8080/tcp`를 볼 수 있습니다. 이 단계는 Desktop이나 TUI에서 완료합니다.
+
 ![첫 서버의 포트 확인하기](ports-ko.png)
 
 ![첫 서버의 포트 확인하기](gui-ports-ko.png)
@@ -98,10 +109,16 @@ podbag run -d --name site-v1 -p 127.0.0.1:18081:8080 -v site-data:/site docker.i
 
 ## 첫 서버 중지하기
 
-**실습 컨테이너 → site-v1 → 중지**를 누릅니다.
+`stop`은 실행 중인 컨테이너를 멈춥니다. 컨테이너는 삭제되지 않고 `exited` 상태로 남습니다. 명령을 실행하거나 Desktop 또는 TUI에서 중지합니다.
 
-- **Podbag Desktop에서:** **실습 컨테이너 → site-v1 → 중지**를 누릅니다.
+```sh
+podbag stop site-v1
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → site-v1 → 중지**를 누릅니다. 중지 버튼은 `site-v1` 행 오른쪽 끝의 □ 아이콘입니다.
 - **TUI에서:** **컨테이너**에서 `site-v1` 선택 후 `x` 키를 누릅니다.
+
+Podbag은 `site-v1` 컨테이너가 중지됐는지 확인합니다.
 
 ![첫 서버 중지하기](stop-ko.png)
 
@@ -137,6 +154,8 @@ podbag run -d --name site-v2 -p 127.0.0.1:18081:8080 -v site-data:/site:ro docke
 - **Podbag Desktop에서:** **실습 컨테이너 → site-v2 → 포트 보기**를 누릅니다.
 - **TUI에서:** **컨테이너**에서 `site-v2` 선택 후 `Enter` 키를 누릅니다.
 
+터미널에서는 `podbag ps`의 PORTS 열에서 같은 연결 `127.0.0.1:18081->8080/tcp`를 볼 수 있습니다. 이 단계는 Desktop이나 TUI에서 완료합니다.
+
 ![교체 서버의 포트 확인하기](portsReplacement-ko.png)
 
 ![교체 서버의 포트 확인하기](gui-ports-replacement-ko.png)
@@ -154,10 +173,16 @@ podbag run -d --name site-v2 -p 127.0.0.1:18081:8080 -v site-data:/site:ro docke
 
 ## 교체 서버 중지하기
 
-**실습 컨테이너 → site-v2 → 중지**를 누릅니다.
+`stop`은 실행 중인 컨테이너를 멈춥니다. 컨테이너는 삭제되지 않고 `exited` 상태로 남습니다. 명령을 실행하거나 Desktop 또는 TUI에서 중지합니다.
 
-- **Podbag Desktop에서:** **실습 컨테이너 → site-v2 → 중지**를 누릅니다.
+```sh
+podbag stop site-v2
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → site-v2 → 중지**를 누릅니다. 중지 버튼은 `site-v2` 행 오른쪽 끝의 □ 아이콘입니다.
 - **TUI에서:** **컨테이너**에서 `site-v2` 선택 후 `x` 키를 누릅니다.
+
+Podbag은 `site-v2` 컨테이너가 중지됐는지 확인합니다.
 
 ![교체 서버 중지하기](stopReplacement-ko.png)
 
@@ -178,25 +203,37 @@ podbag rm site-v2
 
 ## 웹 페이지용 볼륨 확인하기
 
-**실습 볼륨 → site-data**를 눌러 남은 볼륨을 확인합니다.
+`volume inspect`는 볼륨의 이름과 마운트 위치 같은 상세 정보를 보여 줍니다. 명령을 실행하거나 Desktop 또는 TUI에서 볼륨을 엽니다.
+
+```sh
+podbag volume inspect site-data
+```
 
 - **Podbag Desktop에서:** **실습 볼륨 → site-data**를 누릅니다.
 - **TUI에서:** **볼륨**에서 `site-data` 선택 후 `Enter` 키를 누릅니다.
 
+Podbag은 상세 정보에 `site-data`가 나오는지 확인합니다.
+
 ![웹 페이지용 볼륨 확인하기](inspect-ko.png)
 
-![웹 페이지용 볼륨 확인하기](gui-inspect-en.png)
+![웹 페이지용 볼륨 확인하기](gui-inspect-ko.png)
 
 ## 웹 페이지용 볼륨 삭제하기
 
-**삭제**를 누릅니다. 확인 창에서 볼륨 이름을 확인한 뒤 삭제합니다.
+`volume rm`은 볼륨과 그 안의 파일을 삭제합니다. 명령을 실행하거나 Desktop 또는 TUI에서 삭제합니다. Desktop에서는 확인 창에 `site-data`가 표시되는지 확인합니다.
+
+```sh
+podbag volume rm site-data
+```
 
 - **Podbag Desktop에서:** **실습 볼륨 → site-data → 삭제**를 누르고 확인합니다.
 - **TUI에서:** **볼륨**에서 `site-data` 선택 후 `d` 키, `y` 키를 차례로 누릅니다.
 
+Podbag은 `site-data` 볼륨이 삭제됐는지 확인합니다.
+
 ![웹 페이지용 볼륨 삭제하기](delete-ko.png)
 
-![웹 페이지용 볼륨 삭제하기](gui-delete-en.png)
+![웹 페이지용 볼륨 삭제하기](gui-delete-ko.png)
 
 ## 컨테이너 목록 확인하기
 

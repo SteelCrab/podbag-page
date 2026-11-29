@@ -33,6 +33,19 @@ podbag lab start health-checks --tui
 
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
 
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
 ## 상태 검사를 넣어 웹 서버 실행
 
 `web`이라는 웹 서버를 실행합니다. 이 서버는 `8080` 포트에서 `Hello from web`이라는 글자를 보여 줍니다. 기본 포트 `18100`이 이미 사용 중이면 Training에 표시된 포트를 사용합니다.
@@ -74,6 +87,8 @@ podbag inspect web
 - **TUI에서:** **컨테이너**에서 `web` 선택 후 `Enter` 키를 누릅니다.
 - **Podbag Desktop에서:** **브라우저에서 열기**를 누릅니다.
 - **TUI에서:** 브라우저에서 `http://127.0.0.1:18100/` 주소를 엽니다. 페이지가 보이면 `o` 키를 누릅니다.
+
+터미널에서는 `podbag ps`의 PORTS 열에서 같은 연결 `127.0.0.1:18100->8080/tcp`를 볼 수 있습니다. 이 단계는 Desktop이나 TUI에서 완료합니다.
 
 ## 실습 리소스 정리
 

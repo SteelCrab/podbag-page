@@ -23,23 +23,17 @@ draft: false
 
 [![컨테이너 교체와 볼륨 보존](volume-life.webp)](volume-life.mp4)
 
-## 모듈 설치하기
-
-[volume-persistence.podbag 다운로드](volume-persistence.podbag). Desktop의 **Training** 상단에서 **모듈 설치**를 누릅니다. 다운로드한 파일을 선택하고 확인합니다.
-
-```sh
-podbag lab install volume-persistence.podbag
-```
-
-![모듈 이름과 파일이 표시된 설치 확인 창](install-ko.png)
-
 ## 실습 시작하기
 
-왼쪽 메뉴에서 **Training**을 펼치고 설치한 모듈을 선택합니다. 시작 명령을 복사해 사용 중인 터미널에서 실행합니다. `training $` 프롬프트가 나타나면 다음 단계로 이동합니다.
+Podbag Desktop과 CLI 0.4.0 이상이 필요합니다.
+
+Podbag Desktop에서 **Training**을 열고 **컨테이너를 바꿔도 파일 남기기**를 선택합니다. 새 모듈은 **새로 고침**을 누르면 나타납니다. 표시된 시작 명령을 터미널에서 실행합니다.
 
 ```sh
 podbag lab start volume-persistence
 ```
+
+`training $` 프롬프트가 나타나면 다음 단계로 이동합니다. 실습 환경에는 별도의 이미지 저장소가 있고, 처음에는 비어 있습니다.
 
 ![실습 시작하기](start-ko.png)
 
@@ -50,6 +44,21 @@ podbag lab start volume-persistence --tui
 ```
 
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
+
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
+![실습 컨테이너 위쪽의 docker.io/library/busybox:1.37.0 받기 버튼](gui-pull-ko.png)
 
 ## 볼륨 만들기
 
@@ -114,25 +123,37 @@ podbag rm app-b
 
 ## 볼륨 상세 정보 열기
 
-**실습 볼륨 → training-data**를 누릅니다. 상세 정보에서 볼륨 이름과 마운트 경로를 확인합니다.
+`volume inspect`는 볼륨의 이름과 마운트 위치 같은 상세 정보를 보여 줍니다. 명령을 실행하거나 Desktop 또는 TUI에서 볼륨을 엽니다.
+
+```sh
+podbag volume inspect training-data
+```
 
 - **Podbag Desktop에서:** **실습 볼륨 → training-data**를 누릅니다.
 - **TUI에서:** **볼륨**에서 `training-data` 선택 후 `Enter` 키를 누릅니다.
 
+Podbag은 상세 정보에 `training-data`가 나오는지 확인합니다.
+
 ![볼륨 상세 정보 열기](inspect-ko.png)
 
-![볼륨 상세 정보 열기](gui-inspect-en.png)
+![볼륨 상세 정보 열기](gui-inspect-ko.png)
 
-## Desktop에서 볼륨 삭제하기
+## 볼륨 삭제하기
 
-**삭제**를 누릅니다. 확인 창에 `training-data`가 표시되는지 확인하고 삭제합니다. 볼륨과 그 안의 파일이 삭제됩니다.
+`volume rm`은 볼륨과 그 안의 파일을 삭제합니다. 명령을 실행하거나 Desktop 또는 TUI에서 삭제합니다. Desktop에서는 확인 창에 `training-data`가 표시되는지 확인합니다.
+
+```sh
+podbag volume rm training-data
+```
 
 - **Podbag Desktop에서:** **실습 볼륨 → training-data → 삭제**를 누르고 확인합니다.
 - **TUI에서:** **볼륨**에서 `training-data` 선택 후 `d` 키, `y` 키를 차례로 누릅니다.
 
-![Desktop에서 볼륨 삭제하기](delete-ko.png)
+Podbag은 `training-data` 볼륨이 삭제됐는지 확인합니다.
 
-![Desktop에서 볼륨 삭제하기](gui-delete-en.png)
+![볼륨 삭제하기](delete-ko.png)
+
+![볼륨 삭제하기](gui-delete-ko.png)
 
 ## 볼륨 목록 확인하기
 

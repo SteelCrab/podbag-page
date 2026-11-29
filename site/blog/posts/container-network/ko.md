@@ -17,21 +17,17 @@ draft: false
 
 ![lab-net 네트워크에서 일회용 컨테이너와 web 서버가 이름으로 api에 접속합니다. 포트는 web만 127.0.0.1:18083으로 공개합니다](architecture-ko-light.svg)
 
-## 모듈 설치 및 실습 시작
+## 실습 시작
 
 Podbag Desktop과 CLI 0.4.0 이상이 필요합니다.
 
-[container-network.podbag 다운로드](container-network.podbag). Desktop에서 **Training → 모듈 설치**를 누릅니다. 내려받은 파일을 선택한 뒤 확인합니다. 다운로드 폴더에서 다음 명령으로 설치할 수도 있습니다.
-
-```sh
-podbag lab install container-network.podbag
-```
-
-**Training**에서 **이름으로 컨테이너 두 개 연결하기**를 선택합니다. 사용 중인 터미널에서 시작 명령을 실행합니다. `training $` 프롬프트가 나오면 다음 단계로 진행합니다.
+Podbag Desktop에서 **Training**을 열고 **이름으로 컨테이너 두 개 연결하기**를 선택합니다. 새 모듈은 **새로 고침**을 누르면 나타납니다. 표시된 시작 명령을 터미널에서 실행합니다.
 
 ```sh
 podbag lab start container-network
 ```
+
+`training $` 프롬프트가 나타나면 다음 단계로 이동합니다. 실습 환경에는 별도의 이미지 저장소가 있고, 처음에는 비어 있습니다.
 
 ![Training의 네트워크 단계 목록과 시작 명령](start-ko.png)
 
@@ -42,6 +38,21 @@ podbag lab start container-network --tui
 ```
 
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
+
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
+![실습 컨테이너 위쪽의 docker.io/library/busybox:1.37.0 받기 버튼](gui-pull-ko.png)
 
 ## 네트워크 만들고 api 서버 실행
 
@@ -86,15 +97,17 @@ podbag run -d --name web --network lab-net -p 127.0.0.1:18083:8080 docker.io/lib
 - **Podbag Desktop에서:** **브라우저에서 열기**를 누릅니다.
 - **TUI에서:** 브라우저에서 `http://127.0.0.1:18083/` 주소를 엽니다. 페이지가 보이면 `o` 키를 누릅니다.
 
+터미널에서는 `podbag ps`의 PORTS 열에서 같은 연결 `127.0.0.1:18083->8080/tcp`를 볼 수 있습니다. 이 단계는 Desktop이나 TUI에서 완료합니다.
+
 ![web 서버 상세 화면의 로컬 주소와 브라우저 열기 버튼](ports-ko.png)
 
 ![Hello from api가 표시된 웹 페이지](page-en.png)
 
 ## 실습 리소스 정리
 
-Desktop에서 **실습 컨테이너 → web → 중지**를 누릅니다. 같은 터미널에서 컨테이너 두 개와 네트워크를 삭제합니다. `api`는 아직 실행 중이므로 `-f` 옵션으로 중지한 뒤 삭제합니다. 네트워크는 사용하는 컨테이너가 없을 때 삭제할 수 있습니다.
+`podbag stop web` 명령이나 Desktop 또는 TUI로 `web` 컨테이너를 중지합니다. 같은 터미널에서 컨테이너 두 개와 네트워크를 삭제합니다. `api`는 아직 실행 중이므로 `-f` 옵션으로 중지한 뒤 삭제합니다. 네트워크는 사용하는 컨테이너가 없을 때 삭제할 수 있습니다.
 
-- **Podbag Desktop에서:** **실습 컨테이너 → web → 중지**를 누릅니다.
+- **Podbag Desktop에서:** **실습 컨테이너 → web → 중지**를 누릅니다. 중지 버튼은 `web` 행 오른쪽 끝의 □ 아이콘입니다.
 - **TUI에서:** **컨테이너**에서 `web` 선택 후 `x` 키를 누릅니다.
 - **Podbag Desktop에서:** **실습 컨테이너 → web → 삭제**를 누르고 확인합니다.
 - **TUI에서:** **컨테이너**에서 `web` 선택 후 `d` 키, `y` 키를 차례로 누릅니다.
@@ -104,6 +117,7 @@ Desktop에서 **실습 컨테이너 → web → 중지**를 누릅니다. 같은
 - **TUI에서:** **네트워크**에서 `lab-net` 선택 후 `d` 키, `y` 키를 차례로 누릅니다.
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rm -f api
 podbag network rm lab-net

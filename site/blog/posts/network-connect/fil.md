@@ -33,6 +33,19 @@ podbag lab start network-connect --tui
 
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
 
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
 ## Gumawa ng dalawang network
 
 Gawin ang mga network na `front-net` at `back-net`. Hiwalay na bridge ang bawat isa, na may sariling mga address.
@@ -72,7 +85,7 @@ Binabago lang ng Podbag ang mga network ng container habang nakahinto ito. Magka
 podbag stop api
 ```
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → api → Ihinto**.
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → api → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `api`.
 - **Sa TUI:** Piliin ang `api` sa **Mga container** at pindutin ang `x`.
 
 Sinusuri ng Podbag na nasa state na `exited` ang `api`.
@@ -112,7 +125,7 @@ Ipinapakita ng terminal ang `Hello from api`. Sinusuri ng Podbag ang output na i
 
 Ihinto ulit ang `api`. Pagkatapos, alisin dito ang `back-net` gamit ang `podbag network disconnect`.
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → api → Ihinto**.
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → api → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `api`.
 - **Sa TUI:** Piliin ang `api` sa **Mga container** at pindutin ang `x`.
 
 ```sh

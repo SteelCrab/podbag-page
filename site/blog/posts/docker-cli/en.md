@@ -93,7 +93,7 @@ Go to **Practice containers → web → View ports**. Select **Open in browser**
 
 Stop and remove the container with `docker`. Podbag checks that `web` stops, and then that it is gone.
 
-- **In Podbag Desktop:** Select **Practice containers → web → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → web → Stop**. The Stop button is the □ icon at the right end of the `web` row.
 - **In the TUI:** Select `web` in **Containers** and press `x`.
 - **In Podbag Desktop:** Select **Practice containers → web → Remove** and confirm.
 - **In the TUI:** Select `web` in **Containers**, press `d`, then `y`.

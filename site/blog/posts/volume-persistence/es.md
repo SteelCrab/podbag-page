@@ -23,23 +23,17 @@ Un volumen guarda archivos que pueden seguir existiendo después de eliminar un 
 
 [![Un volumen sigue ahí cuando se sustituye el contenedor](volume-life.webp)](volume-life.mp4)
 
-## Instala el módulo
-
-[Descargar volume-persistence.podbag](volume-persistence.podbag). En Desktop, selecciona **Instalar módulo** en la parte superior de **Training**. Elige el archivo descargado y confirma.
-
-```sh
-podbag lab install volume-persistence.podbag
-```
-
-![Confirmación de instalación con el nombre del módulo y del archivo](install-en.png)
-
 ## Inicia la sesión de práctica
 
-Despliega **Training** en la barra lateral y selecciona el módulo. Copia el comando de inicio en tu terminal. Continúa cuando aparezca el prompt `training $`.
+Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior.
+
+Abre **Training** en Podbag Desktop y selecciona **Conserva archivos entre contenedores**. Los módulos nuevos aparecen después de **Actualizar**. Ejecuta en tu terminal el comando de inicio que muestra.
 
 ```sh
 podbag lab start volume-persistence
 ```
+
+Continúa cuando aparezca el prompt `training $`. La sesión de práctica tiene su propio almacén de imágenes, y empieza vacío.
 
 ![Inicia la sesión de práctica](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start volume-persistence --tui
 ```
 
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
+
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
+![El botón Descargar docker.io/library/busybox:1.37.0 en Contenedores de práctica](gui-pull-en.png)
 
 ## Crea el volumen
 
@@ -114,25 +123,37 @@ podbag rm app-b
 
 ## Abre los detalles del volumen
 
-Selecciona **Volúmenes de práctica → training-data**. Los detalles muestran su nombre y su punto de montaje.
+`volume inspect` muestra los detalles del volumen, como su nombre y su punto de montaje. Ejecuta el comando, o abre el volumen en Desktop o en la TUI.
+
+```sh
+podbag volume inspect training-data
+```
 
 - **En Podbag Desktop:** Selecciona **Volúmenes de práctica → training-data**.
 - **En la TUI:** Selecciona `training-data` en **Volúmenes** y pulsa `Enter`.
+
+Podbag comprueba que los detalles nombran `training-data`.
 
 ![Abre los detalles del volumen](inspect-en.png)
 
 ![Abre los detalles del volumen](gui-inspect-en.png)
 
-## Elimina el volumen en Desktop
+## Elimina el volumen
 
-Selecciona **Eliminar** y comprueba que el cuadro de diálogo nombra `training-data`. Confirma. Se borran el volumen y su archivo.
+`volume rm` elimina el volumen y sus archivos. Ejecuta el comando, o elimínalo en Desktop o en la TUI. En Desktop, comprueba que el diálogo nombra `training-data`.
+
+```sh
+podbag volume rm training-data
+```
 
 - **En Podbag Desktop:** Selecciona **Volúmenes de práctica → training-data → Eliminar** y confirma.
 - **En la TUI:** Selecciona `training-data` en **Volúmenes**, pulsa `d` y luego `y`.
 
-![Elimina el volumen en Desktop](delete-en.png)
+Podbag comprueba que `training-data` ya no existe.
 
-![Elimina el volumen en Desktop](gui-delete-en.png)
+![Elimina el volumen](delete-en.png)
+
+![Elimina el volumen](gui-delete-en.png)
 
 ## Comprueba la lista de volúmenes
 

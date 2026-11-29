@@ -93,7 +93,7 @@ Ve a **Contenedores de práctica → web → Ver puertos**. Selecciona **Abrir e
 
 Detén y elimina el contenedor con `docker`. Podbag comprueba que `web` se detiene y después que ya no existe.
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → web → Detener**.
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → web → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `web`.
 - **En la TUI:** Selecciona `web` en **Contenedores** y pulsa `x`.
 - **En Podbag Desktop:** Selecciona **Contenedores de práctica → web → Eliminar** y confirma.
 - **En la TUI:** Selecciona `web` en **Contenedores**, pulsa `d` y luego `y`.

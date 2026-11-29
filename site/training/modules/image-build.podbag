@@ -45,6 +45,27 @@
   },
   "steps": [
     {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
+    {
       "key": "build",
       "names": {
         "en": "Build the image from the Dockerfile",
@@ -132,29 +153,34 @@
     {
       "key": "stop",
       "names": {
-        "en": "Stop the container in Desktop",
-        "ko": "Desktop에서 컨테이너 중지하기",
-        "ja": "Desktop でコンテナを停止する",
-        "zh-CN": "在 Desktop 中停止容器",
-        "fil": "Ihinto ang container sa Desktop",
-        "es": "Detén el contenedor en Desktop",
-        "vi": "Dừng container trong Desktop"
+        "en": "Stop the container",
+        "ko": "컨테이너 중지하기",
+        "ja": "コンテナを停止する",
+        "zh-CN": "停止容器",
+        "fil": "Ihinto ang container",
+        "es": "Detén el contenedor",
+        "vi": "Dừng container"
       },
       "check": {
-        "kind": "desktop-stop",
+        "kind": "container-stopped",
+        "name": "web"
+      },
+      "command": "podbag stop web",
+      "ui": {
+        "action": "stop",
         "name": "web"
       }
     },
     {
       "key": "remove",
       "names": {
-        "en": "Remove the container in the CLI",
-        "ko": "CLI에서 컨테이너 삭제하기",
-        "ja": "CLI でコンテナを削除する",
-        "zh-CN": "在 CLI 中删除容器",
-        "fil": "Burahin ang container sa CLI",
-        "es": "Elimina el contenedor en la CLI",
-        "vi": "Xóa container trong CLI"
+        "en": "Remove the container",
+        "ko": "컨테이너 삭제하기",
+        "ja": "コンテナを削除する",
+        "zh-CN": "删除容器",
+        "fil": "Burahin ang container",
+        "es": "Elimina el contenedor",
+        "vi": "Xóa container"
       },
       "command": "podbag rm web",
       "check": {
@@ -169,13 +195,13 @@
     {
       "key": "removeImage",
       "names": {
-        "en": "Remove the image in the CLI",
-        "ko": "CLI에서 이미지 삭제하기",
-        "ja": "CLI でイメージを削除する",
-        "zh-CN": "在 CLI 中删除镜像",
-        "fil": "Burahin ang image sa CLI",
-        "es": "Elimina la imagen en la CLI",
-        "vi": "Xóa image trong CLI"
+        "en": "Remove the image",
+        "ko": "이미지 삭제하기",
+        "ja": "イメージを削除する",
+        "zh-CN": "删除镜像",
+        "fil": "Burahin ang image",
+        "es": "Elimina la imagen",
+        "vi": "Xóa image"
       },
       "command": "podbag rmi my-site:1",
       "check": {

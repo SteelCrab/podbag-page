@@ -33,6 +33,19 @@ podbag lab start network-connect --tui
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
 
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
 ## Tạo hai mạng
 
 Tạo hai mạng `front-net` và `back-net`. Mỗi mạng là một bridge riêng với dải địa chỉ riêng.
@@ -72,7 +85,7 @@ Podbag chỉ đổi mạng của container khi container đã dừng. Thay đổ
 podbag stop api
 ```
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → api → Dừng**.
+- **Trong Podbag Desktop:** Chọn **Container thực hành → api → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `api`.
 - **Trong TUI:** Chọn `api` trong **Container** rồi nhấn `x`.
 
 Podbag kiểm tra rằng `api` ở trạng thái `exited`.
@@ -112,7 +125,7 @@ Terminal in `Hello from api`. Podbag kiểm tra kết quả này. Mỗi bí danh
 
 Dừng `api` một lần nữa. Sau đó gỡ `back-net` khỏi nó bằng `podbag network disconnect`.
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → api → Dừng**.
+- **Trong Podbag Desktop:** Chọn **Container thực hành → api → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `api`.
 - **Trong TUI:** Chọn `api` trong **Container** rồi nhấn `x`.
 
 ```sh

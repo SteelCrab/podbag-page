@@ -33,6 +33,19 @@ podbag lab start network-connect --tui
 
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
 
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
 ## 创建两个网络
 
 创建网络 `front-net` 和 `back-net`。每个网络都是独立的网桥，有自己的地址。
@@ -72,7 +85,7 @@ Podbag 只在容器停止时更改它的网络。更改从下次启动开始生�
 podbag stop api
 ```
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → api → 停止**。
+- **在 Podbag Desktop 中：** 选择**实验容器 → api → 停止**。停止按钮是 `api` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `api`，然后按 `x`。
 
 Podbag 会检查 `api` 是否处于 `exited` 状态。
@@ -112,7 +125,7 @@ podbag run --rm --network back-net docker.io/library/busybox:1.37.0 wget -qO- ht
 
 再次停止 `api`。然后用 `podbag network disconnect` 将它从 `back-net` 中移除。
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → api → 停止**。
+- **在 Podbag Desktop 中：** 选择**实验容器 → api → 停止**。停止按钮是 `api` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `api`，然后按 `x`。
 
 ```sh

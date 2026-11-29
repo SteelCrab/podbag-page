@@ -21,23 +21,17 @@ Sustituye un servicio web en ejecución sin perder su contenido. Usa el mismo vo
 
 [Ejecuta tu primer contenedor](../container-basics/) → [Abre un servidor web en el navegador](../web-basics/) → [Conserva archivos entre contenedores](../volume-persistence/) → **Sustituye y limpia un servicio web**
 
-## Instala el módulo
-
-[Descargar web-service-lifecycle.podbag](web-service-lifecycle.podbag). En Desktop, selecciona **Instalar módulo** en la parte superior de **Training**. Elige el archivo descargado y confirma.
-
-```sh
-podbag lab install web-service-lifecycle.podbag
-```
-
-![Confirmación de instalación con el nombre del módulo y del archivo](install-en.png)
-
 ## Inicia la sesión de práctica
 
-Despliega **Training** en la barra lateral y selecciona el módulo. Copia el comando de inicio en tu terminal. Continúa cuando aparezca el prompt `training $`.
+Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior.
+
+Abre **Training** en Podbag Desktop y selecciona **Sustituye y limpia un servicio web**. Los módulos nuevos aparecen después de **Actualizar**. Ejecuta en tu terminal el comando de inicio que muestra.
 
 ```sh
 podbag lab start web-service-lifecycle
 ```
+
+Continúa cuando aparezca el prompt `training $`. La sesión de práctica tiene su propio almacén de imágenes, y empieza vacío.
 
 ![Inicia la sesión de práctica](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start web-service-lifecycle --tui
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
 
 Si el puerto predeterminado ya está en uso, usa el puerto que indica Training. El comando y la dirección del navegador muestran el mismo puerto.
+
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
+![El botón Descargar docker.io/library/busybox:1.37.0 en Contenedores de práctica](gui-pull-en.png)
 
 ## Crea el volumen del sitio
 
@@ -81,6 +90,8 @@ Selecciona **Contenedores de práctica → site-v1 → Ver puertos**. Comprueba 
 - **En Podbag Desktop:** Selecciona **Contenedores de práctica → site-v1 → Ver puertos**.
 - **En la TUI:** Selecciona `site-v1` en **Contenedores** y pulsa `Enter`.
 
+En una terminal, `podbag ps` muestra la misma asignación en la columna PORTS: `127.0.0.1:18081->8080/tcp`. El paso se completa en Desktop o en la TUI.
+
 ![Comprueba los puertos del primer servidor](ports-en.png)
 
 ![Comprueba los puertos del primer servidor](gui-ports-en.png)
@@ -98,10 +109,16 @@ Selecciona **Abrir en el navegador**. Comprueba que la página muestra **My Podb
 
 ## Detén el primer servidor
 
-Selecciona **Contenedores de práctica → site-v1 → Detener**.
+`stop` detiene un contenedor en ejecución. El contenedor no se elimina. Queda en el estado `exited`. Ejecuta el comando, o detenlo en Desktop o en la TUI.
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → site-v1 → Detener**.
+```sh
+podbag stop site-v1
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → site-v1 → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `site-v1`.
 - **En la TUI:** Selecciona `site-v1` en **Contenedores** y pulsa `x`.
+
+Podbag comprueba que `site-v1` se ha detenido.
 
 ![Detén el primer servidor](stop-en.png)
 
@@ -137,6 +154,8 @@ Selecciona **Contenedores de práctica → site-v2 → Ver puertos**. Comprueba 
 - **En Podbag Desktop:** Selecciona **Contenedores de práctica → site-v2 → Ver puertos**.
 - **En la TUI:** Selecciona `site-v2` en **Contenedores** y pulsa `Enter`.
 
+En una terminal, `podbag ps` muestra la misma asignación en la columna PORTS: `127.0.0.1:18081->8080/tcp`. El paso se completa en Desktop o en la TUI.
+
 ![Comprueba los puertos del servidor de sustitución](portsReplacement-en.png)
 
 ![Comprueba los puertos del servidor de sustitución](gui-ports-replacement-en.png)
@@ -154,10 +173,16 @@ Selecciona de nuevo **Abrir en el navegador**. La página sigue mostrando **My P
 
 ## Detén el servidor de sustitución
 
-Selecciona **Contenedores de práctica → site-v2 → Detener**.
+`stop` detiene un contenedor en ejecución. El contenedor no se elimina. Queda en el estado `exited`. Ejecuta el comando, o detenlo en Desktop o en la TUI.
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → site-v2 → Detener**.
+```sh
+podbag stop site-v2
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → site-v2 → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `site-v2`.
 - **En la TUI:** Selecciona `site-v2` en **Contenedores** y pulsa `x`.
+
+Podbag comprueba que `site-v2` se ha detenido.
 
 ![Detén el servidor de sustitución](stopReplacement-en.png)
 
@@ -178,10 +203,16 @@ podbag rm site-v2
 
 ## Abre los detalles del volumen del sitio
 
-Selecciona **Volúmenes de práctica → site-data** para ver el volumen que queda.
+`volume inspect` muestra los detalles del volumen, como su nombre y su punto de montaje. Ejecuta el comando, o abre el volumen en Desktop o en la TUI.
+
+```sh
+podbag volume inspect site-data
+```
 
 - **En Podbag Desktop:** Selecciona **Volúmenes de práctica → site-data**.
 - **En la TUI:** Selecciona `site-data` en **Volúmenes** y pulsa `Enter`.
+
+Podbag comprueba que los detalles nombran `site-data`.
 
 ![Abre los detalles del volumen del sitio](inspect-en.png)
 
@@ -189,10 +220,16 @@ Selecciona **Volúmenes de práctica → site-data** para ver el volumen que que
 
 ## Elimina el volumen del sitio
 
-Selecciona **Eliminar** y confirma el nombre del volumen.
+`volume rm` elimina el volumen y sus archivos. Ejecuta el comando, o elimínalo en Desktop o en la TUI. En Desktop, comprueba que el diálogo nombra `site-data`.
+
+```sh
+podbag volume rm site-data
+```
 
 - **En Podbag Desktop:** Selecciona **Volúmenes de práctica → site-data → Eliminar** y confirma.
 - **En la TUI:** Selecciona `site-data` en **Volúmenes**, pulsa `d` y luego `y`.
+
+Podbag comprueba que `site-data` ya no existe.
 
 ![Elimina el volumen del sitio](delete-en.png)
 

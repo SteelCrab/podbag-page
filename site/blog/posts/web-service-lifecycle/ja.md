@@ -21,23 +21,17 @@ draft: false
 
 [最初のコンテナを実行する](../container-basics/) → [ブラウザーで Web サーバーを開く](../web-basics/) → [コンテナが変わってもファイルを残す](../volume-persistence/) → **Web サービスを入れ替えて片付ける**
 
-## モジュールをインストールする
-
-[web-service-lifecycle.podbag をダウンロード](web-service-lifecycle.podbag)します。Desktop で **Training** の上部にある**モジュールをインストール**を選びます。ダウンロードしたファイルを指定して確認します。
-
-```sh
-podbag lab install web-service-lifecycle.podbag
-```
-
-![モジュール名とファイル名が表示されたインストールの確認画面](install-en.png)
-
 ## 実習を開始する
 
-サイドバーの **Training** を展開し、モジュールを選びます。開始コマンドをコピーし、ターミナルで実行します。`training $` プロンプトが表示されたら続けます。
+Podbag Desktop と CLI の 0.4.0 以降が必要です。
+
+Podbag Desktop で **Training** を開き、**Web サービスを入れ替えて片付ける**を選びます。新しいモジュールは**更新**の後に表示されます。表示された開始コマンドをターミナルで実行します。
 
 ```sh
 podbag lab start web-service-lifecycle
 ```
+
+`training $` プロンプトが表示されたら続けます。実習環境には専用のイメージ保存場所があり、最初は空です。
 
 ![実習を開始する](start-en.png)
 
@@ -50,6 +44,21 @@ podbag lab start web-service-lifecycle --tui
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
 
 既定のポートがすでに使われている場合は、Training に表示されるポートを使います。コマンドとブラウザーのアドレスには同じポートが表示されます。
+
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
+![実習コンテナにある docker.io/library/busybox:1.37.0 を取得ボタン](gui-pull-en.png)
 
 ## サイト用のボリュームを作成する
 
@@ -81,6 +90,8 @@ podbag run -d --name site-v1 -p 127.0.0.1:18081:8080 -v site-data:/site docker.i
 - **Podbag Desktop で:** **実習コンテナ → site-v1 → ポートを表示**を選びます。
 - **TUI で:** **コンテナ**で `site-v1` を選び、`Enter` を押します。
 
+ターミナルでは、`podbag ps` の PORTS 列に同じ対応 `127.0.0.1:18081->8080/tcp` が表示されます。この手順は Desktop か TUI で完了します。
+
 ![1 つ目のサーバーのポートを確認する](ports-en.png)
 
 ![1 つ目のサーバーのポートを確認する](gui-ports-en.png)
@@ -98,10 +109,16 @@ podbag run -d --name site-v1 -p 127.0.0.1:18081:8080 -v site-data:/site docker.i
 
 ## 1 つ目のサーバーを停止する
 
-**実習コンテナ → site-v1 → 停止**を選びます。
+`stop` は実行中のコンテナを止めます。コンテナは削除されず、`exited` の状態で残ります。コマンドを実行するか、Desktop または TUI で停止します。
 
-- **Podbag Desktop で:** **実習コンテナ → site-v1 → 停止**を選びます。
+```sh
+podbag stop site-v1
+```
+
+- **Podbag Desktop で:** **実習コンテナ → site-v1 → 停止**を選びます。停止ボタンは `site-v1` の行の右端にある □ アイコンです。
 - **TUI で:** **コンテナ**で `site-v1` を選び、`x` を押します。
+
+Podbag は `site-v1` が停止したことを確認します。
 
 ![1 つ目のサーバーを停止する](stop-en.png)
 
@@ -137,6 +154,8 @@ podbag run -d --name site-v2 -p 127.0.0.1:18081:8080 -v site-data:/site:ro docke
 - **Podbag Desktop で:** **実習コンテナ → site-v2 → ポートを表示**を選びます。
 - **TUI で:** **コンテナ**で `site-v2` を選び、`Enter` を押します。
 
+ターミナルでは、`podbag ps` の PORTS 列に同じ対応 `127.0.0.1:18081->8080/tcp` が表示されます。この手順は Desktop か TUI で完了します。
+
 ![入れ替え用のサーバーのポートを確認する](portsReplacement-en.png)
 
 ![入れ替え用のサーバーのポートを確認する](gui-ports-replacement-en.png)
@@ -154,10 +173,16 @@ podbag run -d --name site-v2 -p 127.0.0.1:18081:8080 -v site-data:/site:ro docke
 
 ## 入れ替え用のサーバーを停止する
 
-**実習コンテナ → site-v2 → 停止**を選びます。
+`stop` は実行中のコンテナを止めます。コンテナは削除されず、`exited` の状態で残ります。コマンドを実行するか、Desktop または TUI で停止します。
 
-- **Podbag Desktop で:** **実習コンテナ → site-v2 → 停止**を選びます。
+```sh
+podbag stop site-v2
+```
+
+- **Podbag Desktop で:** **実習コンテナ → site-v2 → 停止**を選びます。停止ボタンは `site-v2` の行の右端にある □ アイコンです。
 - **TUI で:** **コンテナ**で `site-v2` を選び、`x` を押します。
+
+Podbag は `site-v2` が停止したことを確認します。
 
 ![入れ替え用のサーバーを停止する](stopReplacement-en.png)
 
@@ -178,10 +203,16 @@ podbag rm site-v2
 
 ## サイト用のボリュームの詳細を開く
 
-**実習ボリューム → site-data** を選び、残っているボリュームを確認します。
+`volume inspect` は、名前やマウント先など、ボリュームの詳細を表示します。コマンドを実行するか、Desktop または TUI でボリュームを開きます。
+
+```sh
+podbag volume inspect site-data
+```
 
 - **Podbag Desktop で:** **実習ボリューム → site-data**を選びます。
 - **TUI で:** **ボリューム**で `site-data` を選び、`Enter` を押します。
+
+Podbag は詳細に `site-data` があることを確認します。
 
 ![サイト用のボリュームの詳細を開く](inspect-en.png)
 
@@ -189,10 +220,16 @@ podbag rm site-v2
 
 ## サイト用のボリュームを削除する
 
-**削除**を選び、ボリューム名を確認します。
+`volume rm` はボリュームとその中のファイルを削除します。コマンドを実行するか、Desktop または TUI で削除します。Desktop では、確認画面に `site-data` が表示されていることを確かめます。
+
+```sh
+podbag volume rm site-data
+```
 
 - **Podbag Desktop で:** **実習ボリューム → site-data → 削除**を選び、確認します。
 - **TUI で:** **ボリューム**で `site-data` を選び、`d` を押してから `y` を押します。
+
+Podbag は `site-data` がなくなったことを確認します。
 
 ![サイト用のボリュームを削除する](delete-en.png)
 

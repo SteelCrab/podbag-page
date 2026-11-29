@@ -17,21 +17,17 @@ Máy chủ web có thể thoát ngay khi script khởi động kiểm tra một 
 
 ![lab-web đầu tiên thoát vì thiếu SITE_TITLE và nhật ký của nó báo điều đó; lab-web thứ hai có cài đặt này và phục vụ 127.0.0.1:18082](architecture-vi-light.svg)
 
-## Cài và bắt đầu mô-đun
+## Bắt đầu mô-đun
 
 Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
 
-[Tải web-service-recovery.podbag](web-service-recovery.podbag). Trong Desktop, mở **Training → Cài mô-đun**, chọn tệp và xác nhận. Bạn cũng có thể cài từ thư mục tải xuống.
-
-```sh
-podbag lab install web-service-recovery.podbag
-```
-
-Chọn **Khôi phục máy chủ web bằng nhật ký** trong **Training**. Chạy lệnh bắt đầu trong terminal bạn đang dùng. Tiếp tục tại dấu nhắc `training $`.
+Mở **Training** trong Podbag Desktop và chọn **Khôi phục máy chủ web bằng nhật ký**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Chạy lệnh bắt đầu hiển thị ở đó trong terminal của bạn.
 
 ```sh
 podbag lab start web-service-recovery
 ```
+
+Tiếp tục khi thấy dấu nhắc `training $`. Phiên thực hành có kho image riêng, và lúc đầu kho này trống.
 
 ![Training liệt kê các bước khôi phục và hiển thị lệnh bắt đầu](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start web-service-recovery --tui
 ```
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
+
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
+![Nút Tải docker.io/library/busybox:1.37.0 trong Container thực hành](gui-pull-en.png)
 
 ## Chạy máy chủ và xem lỗi
 
@@ -55,6 +66,8 @@ Mở **Container thực hành → lab-web**. Tìm `Exited (1)` trong chi tiết 
 
 - **Trong Podbag Desktop:** Chọn **Container thực hành → lab-web**.
 - **Trong TUI:** Chọn `lab-web` trong **Container** rồi nhấn `Enter`.
+
+Trong terminal, `podbag ps -a` hiển thị `Exited (1)` ở cột STATUS. Bước này được hoàn thành trong Desktop hoặc TUI.
 
 ![Chi tiết trong Container thực hành cho thấy lab-web đã thoát với mã 1](failed-en.png)
 
@@ -97,20 +110,23 @@ podbag run -d --name lab-web -p 127.0.0.1:18082:8080 -e 'SITE_TITLE=Recovered Po
 - **Trong Podbag Desktop:** Chọn **Mở trong trình duyệt**.
 - **Trong TUI:** Mở `http://127.0.0.1:18082/` trong trình duyệt. Khi trang hiện ra, nhấn `o`.
 
+Trong terminal, `podbag ps` hiển thị cùng ánh xạ ở cột PORTS: `127.0.0.1:18082->8080/tcp`. Bước này được hoàn thành trong Desktop hoặc TUI.
+
 ![Chi tiết máy chủ đang chạy hiển thị địa chỉ localhost và nút mở trình duyệt](ports-en.png)
 
 ![Trang đã khôi phục hiển thị Recovered Podbag site](page-en.png)
 
 ## Dọn dẹp và kết thúc
 
-Trong Desktop, chọn **Container thực hành → lab-web → Dừng**. Xóa container trong cùng terminal và kết thúc phiên.
+Dừng `lab-web` bằng `podbag stop lab-web`, hoặc trong Desktop hay TUI. Xóa container trong cùng terminal và kết thúc phiên.
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → lab-web → Dừng**.
+- **Trong Podbag Desktop:** Chọn **Container thực hành → lab-web → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `lab-web`.
 - **Trong TUI:** Chọn `lab-web` trong **Container** rồi nhấn `x`.
 - **Trong Podbag Desktop:** Chọn **Container thực hành → lab-web → Xóa** và xác nhận.
 - **Trong TUI:** Chọn `lab-web` trong **Container**, nhấn `d`, rồi nhấn `y`.
 
 ```sh
+podbag stop lab-web
 podbag rm lab-web
 exit
 ```

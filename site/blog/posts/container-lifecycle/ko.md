@@ -33,6 +33,19 @@ podbag lab start container-lifecycle --tui
 
 TUI에서는 `:` 키로 명령 단계용 Training 셸을 열고, `exit`를 입력해 TUI로 돌아오며, `q` 키로 실습을 끝냅니다.
 
+## 이미지 내려받기
+
+실습 환경은 빈 이미지 저장소로 시작합니다. 이 모듈의 컨테이너는 `docker.io/library/busybox:1.37.0` 이미지로 실행하므로, 먼저 이미지를 내려받습니다.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop에서:** **실습 컨테이너 → docker.io/library/busybox:1.37.0 받기**를 누릅니다.
+- **TUI에서:** **이미지** 탭을 열고 `p` 키를 누른 뒤 `docker.io/library/busybox:1.37.0` 입력 후 `Enter` 키를 누릅니다.
+
+Podbag은 이미지가 저장됐는지 확인합니다.
+
 ## 시작하지 않고 컨테이너 만들기
 
 `podbag create`는 컨테이너를 만들지만 프로그램을 시작하지 않습니다. 이 프로그램은 작은 셸 반복문입니다. 중지 신호(`TERM`)를 받을 때까지 실행되고, 신호를 받으면 종료 코드 `0`으로 끝납니다.
@@ -74,7 +87,7 @@ Podbag은 `app`이 실행 중인지 확인합니다.
 podbag stop app
 ```
 
-- **Podbag Desktop에서:** **실습 컨테이너 → app → 중지**를 누릅니다.
+- **Podbag Desktop에서:** **실습 컨테이너 → app → 중지**를 누릅니다. 중지 버튼은 `app` 행 오른쪽 끝의 □ 아이콘입니다.
 - **TUI에서:** **컨테이너**에서 `app` 선택 후 `x` 키를 누릅니다.
 
 Podbag은 `app`이 `exited` 상태인지 확인합니다.

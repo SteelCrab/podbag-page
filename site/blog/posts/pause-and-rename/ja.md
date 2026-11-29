@@ -33,6 +33,19 @@ podbag lab start pause-and-rename --tui
 
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
 
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
 ## Web サーバーを実行する
 
 `web` という小さな Web サーバーを実行します。このサーバーはテキスト `Hello from web` を配信し、このコンピューターのポート `18090` を公開します。`18090` がすでに使われている場合は、Training に表示されるポートを使います。

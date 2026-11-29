@@ -52,13 +52,26 @@ CMD ["httpd", "-f", "-p", "8080", "-h", "/www"]
 
 Pinipili ng `FROM` ang base image. Inilalagay ng `COPY` ang page sa image. Itinatala ng `EXPOSE` ang port. Ang `CMD` ang command na pinapatakbo ng container.
 
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Nagsisimula ang Dockerfile ng module na ito sa `FROM docker.io/library/busybox:1.37.0`, kaya i-pull muna ang base image na ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
 ## I-build ang image
 
 ```sh
 podbag build -t my-site:1 my-site
 ```
 
-Ang huling salita, `my-site`, ang build context. Ito ang folder na binabasa ng `COPY`. Binibigyan ng `-t` ng pangalan ang image. Kinukuha ng podbag ang base image at ipinapakita ang bawat hakbang. Sinusuri ng Podbag na may image na `my-site:1`.
+Ang huling salita, `my-site`, ang build context. Ito ang folder na binabasa ng `COPY`. Binibigyan ng `-t` ng pangalan ang image. Ginagamit ng podbag ang na-pull na base image at ipinapakita ang bawat hakbang. Sinusuri ng Podbag na may image na `my-site:1`.
 
 ## Mag-build ulit gamit ang cache
 
@@ -89,11 +102,13 @@ Pumunta sa **Mga practice container → web → Tingnan ang mga port**. Piliin a
 - **Sa Podbag Desktop:** Piliin ang **Buksan sa browser**.
 - **Sa TUI:** Buksan ang `http://127.0.0.1:18095/` sa browser. Kapag lumabas ang page, pindutin ang `o`.
 
+Sa terminal, ipinapakita ng `podbag ps` ang parehong mapping sa column na PORTS: `127.0.0.1:18095->8080/tcp`. Sa Desktop o sa TUI tinatapos ang hakbang na ito.
+
 ## Maglinis at tapusin
 
-Sa Desktop, piliin ang **Mga practice container → web → Ihinto**. Pagkatapos, alisin ang container at ang image sa parehong terminal.
+Ihinto ang `web`, saka alisin ang container at ang image. Patakbuhin ang mga command sa parehong terminal, o gamitin ang Desktop o ang TUI.
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Ihinto**.
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `web`.
 - **Sa TUI:** Piliin ang `web` sa **Mga container** at pindutin ang `x`.
 - **Sa Podbag Desktop:** Piliin ang **Mga practice container → web → Alisin** at kumpirmahin.
 - **Sa TUI:** Piliin ang `web` sa **Mga container**, pindutin ang `d`, saka ang `y`.
@@ -101,6 +116,7 @@ Sa Desktop, piliin ang **Mga practice container → web → Ihinto**. Pagkatapos
 - **Sa TUI:** Piliin ang `my-site:1` sa **Mga image**, pindutin ang `d`, saka ang `y`.
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rmi my-site:1
 exit

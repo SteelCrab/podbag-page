@@ -33,6 +33,19 @@ podbag lab start restart-policies --tui
 
 Sa TUI, pindutin ang `:` para buksan ang training shell sa isang hakbang na command. I-type ang `exit` para bumalik sa TUI. Pindutin ang `q` para tapusin ang practice session.
 
+## I-pull ang image
+
+Walang laman ang image store sa simula ng practice session. Tumatakbo ang mga container sa module na ito mula sa `docker.io/library/busybox:1.37.0`, kaya i-pull muna ito.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → I-pull ang docker.io/library/busybox:1.37.0**.
+- **Sa TUI:** Buksan ang **Mga image**, pindutin ang `p`, i-type ang `docker.io/library/busybox:1.37.0` at pindutin ang `Enter`.
+
+Sinusuri ng Podbag na naka-store ang image.
+
 ## Magpatakbo ng job na nabibigo
 
 Magpatakbo ng container na `job`. Ipinapakita nito ang `try` at natatapos ito sa error code na `1`. Sinisimulan ito ulit ng option na `--restart on-failure:3` pagkatapos ng error, hanggang 3 beses.
@@ -93,7 +106,7 @@ Inihihinto ng `podbag stop` ang container. Tinatapos din nito ang mga restart ha
 podbag stop app
 ```
 
-- **Sa Podbag Desktop:** Piliin ang **Mga practice container → app → Ihinto**.
+- **Sa Podbag Desktop:** Piliin ang **Mga practice container → app → Ihinto**. Ang button na Ihinto ay ang icon na □ sa dulong kanan ng hanay ng `app`.
 - **Sa TUI:** Piliin ang `app` sa **Mga container** at pindutin ang `x`.
 
 Sinusuri ng Podbag na huminto na ang `app`. Ilista ang lahat ng container para makitang nananatili itong nakahinto.

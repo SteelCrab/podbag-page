@@ -17,21 +17,17 @@ Containers on the same network can reach each other by name. In this module, you
 
 ![On the network lab-net, a one-time container and the web server reach api by name; only web publishes a port, 127.0.0.1:18083](architecture-en-light.svg)
 
-## Install and start the module
+## Start the module
 
 You need Podbag Desktop and the CLI, version 0.4.0 or later.
 
-[Download container-network.podbag](container-network.podbag). In Desktop, open **Training → Install module**, choose the file, and confirm. You can also install it from the download folder.
-
-```sh
-podbag lab install container-network.podbag
-```
-
-Select **Connect two containers by name** under **Training**. Run the start command in your existing terminal. Continue at the `training $` prompt.
+Open **Training** in Podbag Desktop and select **Connect two containers by name**. New modules appear after **Refresh**. Run the start command it shows in your terminal.
 
 ```sh
 podbag lab start container-network
 ```
+
+Continue when it shows the `training $` prompt. The practice session has its own image store, and it starts empty.
 
 ![Training lists the network steps and shows the start command](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start container-network --tui
 ```
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
+
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
+![The Pull docker.io/library/busybox:1.37.0 button on Practice containers](gui-pull-en.png)
 
 ## Create a network and run the api server
 
@@ -86,15 +97,17 @@ Go to **Practice containers → web → View ports**. Select **Open in browser**
 - **In Podbag Desktop:** Select **Open in browser**.
 - **In the TUI:** Open `http://127.0.0.1:18083/` in a browser. When the page shows, press `o`.
 
+In a terminal, `podbag ps` shows the same mapping in its PORTS column: `127.0.0.1:18083->8080/tcp`. The step itself is done in Desktop or the TUI.
+
 ![The web server details show the localhost address and browser button](ports-en.png)
 
 ![The web page displays Hello from api](page-en.png)
 
 ## Clean up and finish
 
-In Desktop, select **Practice containers → web → Stop**. Then remove both containers and the network in the same terminal. `api` is still running, so `-f` stops it before removing it. A network can be removed when no container uses it.
+Stop `web` with `podbag stop web`, or in Desktop or the TUI. Then remove both containers and the network in the same terminal. `api` is still running, so `-f` stops it before removing it. A network can be removed when no container uses it.
 
-- **In Podbag Desktop:** Select **Practice containers → web → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → web → Stop**. The Stop button is the □ icon at the right end of the `web` row.
 - **In the TUI:** Select `web` in **Containers** and press `x`.
 - **In Podbag Desktop:** Select **Practice containers → web → Remove** and confirm.
 - **In the TUI:** Select `web` in **Containers**, press `d`, then `y`.
@@ -104,6 +117,7 @@ In Desktop, select **Practice containers → web → Stop**. Then remove both co
 - **In the TUI:** Select `lab-net` in **Networks**, press `d`, then `y`.
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rm -f api
 podbag network rm lab-net

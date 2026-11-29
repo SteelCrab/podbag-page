@@ -77,6 +77,8 @@ Abre **Contenedores de práctica → lab-web → Ver puertos**. La asignación p
 - **En Podbag Desktop:** Selecciona **Contenedores de práctica → lab-web → Ver puertos**.
 - **En la TUI:** Selecciona `lab-web` en **Contenedores** y pulsa `Enter`.
 
+En una terminal, `podbag ps` muestra la misma asignación en la columna PORTS: `127.0.0.1:18080->8080/tcp`. El paso se completa en Desktop o en la TUI.
+
 ![Comprueba la asignación de puertos en Desktop](ports-en.png)
 
 ![Comprueba la asignación de puertos en Desktop](gui-ports-en.png)

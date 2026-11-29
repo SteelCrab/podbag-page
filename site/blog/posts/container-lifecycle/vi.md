@@ -33,6 +33,19 @@ podbag lab start container-lifecycle --tui
 
 Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `exit` để quay lại TUI và nhấn `q` để kết thúc phiên.
 
+## Tải image về
+
+Phiên thực hành bắt đầu với kho image trống. Các container trong mô-đun này chạy từ `docker.io/library/busybox:1.37.0`, nên hãy tải image này về trước.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+Podbag kiểm tra rằng image đã được lưu.
+
 ## Tạo container mà không chạy
 
 `podbag create` tạo container nhưng không chạy chương trình của nó. Chương trình là một vòng lặp shell nhỏ. Nó chạy cho đến khi nhận tín hiệu dừng (`TERM`). Sau đó nó kết thúc với mã thoát `0`.
@@ -74,7 +87,7 @@ Podbag kiểm tra rằng `app` đang chạy.
 podbag stop app
 ```
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → app → Dừng**.
+- **Trong Podbag Desktop:** Chọn **Container thực hành → app → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `app`.
 - **Trong TUI:** Chọn `app` trong **Container** rồi nhấn `x`.
 
 Podbag kiểm tra rằng `app` ở trạng thái `exited`.

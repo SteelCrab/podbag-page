@@ -40,6 +40,27 @@
   },
   "steps": [
     {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
+    {
       "key": "run",
       "names": {
         "en": "Run a container that writes a file",
@@ -128,13 +149,13 @@
     {
       "key": "remove",
       "names": {
-        "en": "Remove the container in the CLI",
-        "ko": "CLI에서 컨테이너 삭제하기",
-        "ja": "CLI でコンテナを削除する",
-        "zh-CN": "在 CLI 中删除容器",
-        "fil": "Burahin ang container sa CLI",
-        "es": "Elimina el contenedor en la CLI",
-        "vi": "Xóa container trong CLI"
+        "en": "Remove the container",
+        "ko": "컨테이너 삭제하기",
+        "ja": "コンテナを削除する",
+        "zh-CN": "删除容器",
+        "fil": "Burahin ang container",
+        "es": "Elimina el contenedor",
+        "vi": "Xóa container"
       },
       "command": "podbag rm app",
       "check": {
@@ -149,13 +170,13 @@
     {
       "key": "removeImage",
       "names": {
-        "en": "Remove the new image in the CLI",
-        "ko": "CLI에서 새 이미지 삭제하기",
-        "ja": "CLI で新しいイメージを削除する",
-        "zh-CN": "在 CLI 中删除新镜像",
-        "fil": "Burahin ang bagong image sa CLI",
-        "es": "Elimina la imagen nueva en la CLI",
-        "vi": "Xóa image mới trong CLI"
+        "en": "Remove the new image",
+        "ko": "새 이미지 삭제하기",
+        "ja": "新しいイメージを削除する",
+        "zh-CN": "删除新镜像",
+        "fil": "Burahin ang bagong image",
+        "es": "Elimina la imagen nueva",
+        "vi": "Xóa image mới"
       },
       "command": "podbag rmi app-snapshot:1",
       "check": {

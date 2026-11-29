@@ -33,6 +33,19 @@ podbag lab start health-checks --tui
 
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
 
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
 ## Ejecuta un servidor web con una comprobación de estado
 
 Ejecuta un servidor web llamado `web`. Sirve el texto `Hello from web` en el puerto `8080`. Si el puerto predeterminado `18100` ya está en uso, usa el puerto que indica Training.
@@ -74,6 +87,8 @@ Ve a **Contenedores de práctica → web → Ver puertos**. Selecciona **Abrir e
 - **En la TUI:** Selecciona `web` en **Contenedores** y pulsa `Enter`.
 - **En Podbag Desktop:** Selecciona **Abrir en el navegador**.
 - **En la TUI:** Abre `http://127.0.0.1:18100/` en un navegador. Cuando se vea la página, pulsa `o`.
+
+En una terminal, `podbag ps` muestra la misma asignación en la columna PORTS: `127.0.0.1:18100->8080/tcp`. El paso se completa en Desktop o en la TUI.
 
 ## Limpia y termina
 

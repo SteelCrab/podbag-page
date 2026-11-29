@@ -50,22 +50,27 @@ def encode(module):
 
 UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
     "container-changes": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "remove": ("remove", "app"),
         "removeImage": ("remove-image", "app-snapshot:1"),
     },
-    "container-exec": {"remove": ("remove", "app")},
+    "container-exec": {"pull": ("pull", "docker.io/library/busybox:1.37.0"), "remove": ("remove", "app")},
     "container-lifecycle": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "start": ("start", "app"),
         "stop": ("stop", "app"),
         "restart": ("restart", "app"),
         "remove": ("remove", "app"),
     },
     "container-network": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
+        "stop": ("stop", "web"),
         "remove": ("remove", "web"),
         "removeApi": ("remove", "api"),
         "deleteNetwork": ("remove-network", "lab-net"),
     },
     "copy-and-archive": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "remove": ("remove", "app"),
         "removeImage": ("remove-image", "docker.io/library/busybox:1.37.0"),
     },
@@ -74,17 +79,20 @@ UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
         "stop": ("stop", "web"),
         "remove": ("remove", "web"),
     },
-    "health-checks": {"remove": ("remove", "web")},
-    "hosts-and-dns": {
-        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
-        "remove": ("remove", "dns-demo"),
-    },
+    "docker-compose": {"pull": ("pull", "docker.io/library/busybox:1.37.0")},
+    "health-checks": {"pull": ("pull", "docker.io/library/busybox:1.37.0"), "remove": ("remove", "web")},
+    "hosts-and-dns": {"pull": ("pull", "docker.io/library/busybox:1.37.0"), "remove": ("remove", "dns-demo")},
     "image-basics": {
         "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "removeTag": ("remove-image", "my-busybox:1"),
         "removeImage": ("remove-image", "docker.io/library/busybox:1.37.0"),
     },
-    "image-build": {"remove": ("remove", "web"), "removeImage": ("remove-image", "my-site:1")},
+    "image-build": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
+        "stop": ("stop", "web"),
+        "remove": ("remove", "web"),
+        "removeImage": ("remove-image", "my-site:1"),
+    },
     "image-compression": {"pull": ("pull", "docker.io/library/busybox:1.37.0")},
     "local-registry": {
         "pull": ("pull", "docker.io/library/busybox:1.37.0"),
@@ -93,6 +101,7 @@ UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
         "removeRegistry": ("remove", "registry"),
     },
     "network-connect": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "stopApi": ("stop", "api"),
         "startApi": ("start", "api"),
         "stopAgain": ("stop", "api"),
@@ -100,6 +109,7 @@ UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
         "removeNetworks": ("remove-network", "back-net"),
     },
     "pause-and-rename": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "pause": ("pause", "web"),
         "unpause": ("resume", "web"),
         "remove": ("remove", "site"),
@@ -109,8 +119,9 @@ UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
         "removeBase": ("remove-image", "127.0.0.1:{port}/training/base:1"),
         "removeRegistry": ("remove", "registry"),
     },
-    "resource-limits": {"remove": ("remove", "app")},
+    "resource-limits": {"pull": ("pull", "docker.io/library/busybox:1.37.0"), "remove": ("remove", "app")},
     "restart-policies": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "logsJob": ("logs", "job"),
         "removeJob": ("remove", "job"),
         "stopApp": ("stop", "app"),
@@ -127,9 +138,12 @@ UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
         "remove": ("remove", "udp-server"),
     },
     "volume-persistence": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "create": ("create-volume", "training-data"),
         "removeWriter": ("remove", "app-a"),
         "removeReader": ("remove", "app-b"),
+        "inspect": ("inspect", "training-data"),
+        "delete": ("remove-volume", "training-data"),
     },
     "web-basics": {
         "pull": ("pull", "docker.io/library/busybox:1.37.0"),
@@ -137,13 +151,20 @@ UI_STEPS = {  # module → {step key: (action, name)}, the table of the plan
         "remove": ("remove", "lab-web"),
     },
     "web-service-lifecycle": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "create": ("create-volume", "site-data"),
+        "stop": ("stop", "site-v1"),
         "remove": ("remove", "site-v1"),
+        "stopReplacement": ("stop", "site-v2"),
         "removeReplacement": ("remove", "site-v2"),
+        "inspect": ("inspect", "site-data"),
+        "delete": ("remove-volume", "site-data"),
     },
     "web-service-recovery": {
+        "pull": ("pull", "docker.io/library/busybox:1.37.0"),
         "readRecoveryLogs": ("logs", "lab-web"),
         "removeFailed": ("remove", "lab-web"),
+        "stop": ("stop", "lab-web"),
         "remove": ("remove", "lab-web"),
     },
 }
@@ -506,7 +527,7 @@ class UiSteps(unittest.TestCase):
                 if "ui" in step:
                     found.setdefault(name, {})[step["key"]] = (step["ui"]["action"], step["ui"]["name"])
         self.assertEqual(found, UI_STEPS)
-        self.assertEqual(sum(len(v) for v in found.values()), 62)
+        self.assertEqual(sum(len(v) for v in found.values()), 86)
         self.assertEqual(found["pause-and-rename"]["unpause"], ("resume", "web"))
 
     def test_ui_keeps_the_format(self):
@@ -517,7 +538,7 @@ class UiSteps(unittest.TestCase):
             self.assertIn(module["format"], {*training.COURSES, *training.LEGACY}, name)
             formats[module["format"]] += 1
         # Exact counts, as on origin/main on 2026-11-27 (a new module changes them on purpose).
-        self.assertEqual(formats, {"podbag-course-v1": 4, "podbag-course-v2": 21,
+        self.assertEqual(formats, {"podbag-course-v2": 25,
                                    "podbag-container-basics-v1": 1, "podbag-cli-gui-volumes-v1": 1})
 
 

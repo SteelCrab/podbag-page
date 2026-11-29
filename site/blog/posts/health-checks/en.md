@@ -33,6 +33,19 @@ podbag lab start health-checks --tui
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Run a web server with a health check
 
 Run a web server named `web`. It serves the text `Hello from web` on port `8080`. Use the port shown in Training if the default `18100` is already in use.
@@ -74,6 +87,8 @@ Go to **Practice containers → web → View ports**. Select **Open in browser**
 - **In the TUI:** Select `web` in **Containers** and press `Enter`.
 - **In Podbag Desktop:** Select **Open in browser**.
 - **In the TUI:** Open `http://127.0.0.1:18100/` in a browser. When the page shows, press `o`.
+
+In a terminal, `podbag ps` shows the same mapping in its PORTS column: `127.0.0.1:18100->8080/tcp`. The step itself is done in Desktop or the TUI.
 
 ## Clean up and finish
 

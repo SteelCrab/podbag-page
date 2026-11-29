@@ -33,6 +33,19 @@ podbag lab start container-lifecycle --tui
 
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
 
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
 ## 创建容器但不启动
 
 `podbag create` 会创建容器，但不会启动其中的程序。这个程序是一个小型 shell 循环。它会一直运行，直到收到停止信号（`TERM`），然后以退出码 `0` 结束。
@@ -74,7 +87,7 @@ Podbag 会检查 `app` 是否正在运行。
 podbag stop app
 ```
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → app → 停止**。
+- **在 Podbag Desktop 中：** 选择**实验容器 → app → 停止**。停止按钮是 `app` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `app`，然后按 `x`。
 
 Podbag 会检查 `app` 是否处于 `exited` 状态。

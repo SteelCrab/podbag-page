@@ -17,21 +17,17 @@ Web サーバーは、起動スクリプトが必須の設定を確認した時�
 
 ![1 つ目の lab-web は SITE_TITLE がないので終了し、ログにその理由が出ます。2 つ目の lab-web は設定を受け取り、127.0.0.1:18082 で配信します](architecture-ja-light.svg)
 
-## モジュールをインストールして開始する
+## モジュールを開始する
 
 Podbag Desktop と CLI の 0.4.0 以降が必要です。
 
-[web-service-recovery.podbag をダウンロード](web-service-recovery.podbag)します。Desktop で **Training → モジュールをインストール**を開き、ファイルを指定して確認します。ダウンロード先のフォルダーからインストールすることもできます。
-
-```sh
-podbag lab install web-service-recovery.podbag
-```
-
-**Training** で**ログを使って Web サーバーを復旧する**を選びます。使っているターミナルで開始コマンドを実行します。`training $` プロンプトが表示されたら続けます。
+Podbag Desktop で **Training** を開き、**ログを使って Web サーバーを復旧する**を選びます。新しいモジュールは**更新**の後に表示されます。表示された開始コマンドをターミナルで実行します。
 
 ```sh
 podbag lab start web-service-recovery
 ```
+
+`training $` プロンプトが表示されたら続けます。実習環境には専用のイメージ保存場所があり、最初は空です。
 
 ![Training に復旧の手順と開始コマンドが表示されます](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start web-service-recovery --tui
 ```
 
 TUI では、コマンドの手順で `:` を押すと Training シェルが開きます。`exit` と入力すると TUI に戻ります。`q` を押すと実習を終了します。
+
+## イメージを取得する
+
+実習環境は空のイメージ保存場所で始まります。このモジュールのコンテナは `docker.io/library/busybox:1.37.0` から実行するので、先にイメージを取得します。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Podbag Desktop で:** **実習コンテナ → docker.io/library/busybox:1.37.0 を取得**を選びます。
+- **TUI で:** **イメージ**を開き、`p` を押して `docker.io/library/busybox:1.37.0` と入力し、`Enter` を押します。
+
+Podbag はイメージが保存されたことを確認します。
+
+![実習コンテナにある docker.io/library/busybox:1.37.0 を取得ボタン](gui-pull-en.png)
 
 ## サーバーを実行して失敗を調べる
 
@@ -55,6 +66,8 @@ podbag run -d --name lab-web --network none docker.io/library/busybox:1.37.0 sh 
 
 - **Podbag Desktop で:** **実習コンテナ → lab-web**を選びます。
 - **TUI で:** **コンテナ**で `lab-web` を選び、`Enter` を押します。
+
+ターミナルでは、`podbag ps -a` の STATUS 列に `Exited (1)` が表示されます。この手順は Desktop か TUI で完了します。
 
 ![実習コンテナの詳細に、コード 1 で終了した lab-web が表示されます](failed-en.png)
 
@@ -97,20 +110,23 @@ podbag run -d --name lab-web -p 127.0.0.1:18082:8080 -e 'SITE_TITLE=Recovered Po
 - **Podbag Desktop で:** **ブラウザーで開く**を選びます。
 - **TUI で:** ブラウザーで `http://127.0.0.1:18082/` を開きます。ページが表示されたら `o` を押します。
 
+ターミナルでは、`podbag ps` の PORTS 列に同じ対応 `127.0.0.1:18082->8080/tcp` が表示されます。この手順は Desktop か TUI で完了します。
+
 ![実行中のサーバーの詳細に、localhost のアドレスとブラウザーのボタンが表示されます](ports-en.png)
 
 ![復旧したページに Recovered Podbag site と表示されます](page-en.png)
 
 ## 片付けて終了する
 
-Desktop で**実習コンテナ → lab-web → 停止**を選びます。同じターミナルでコンテナを削除し、実習を終了します。
+`podbag stop lab-web`、または Desktop か TUI で `lab-web` を停止します。同じターミナルでコンテナを削除し、実習を終了します。
 
-- **Podbag Desktop で:** **実習コンテナ → lab-web → 停止**を選びます。
+- **Podbag Desktop で:** **実習コンテナ → lab-web → 停止**を選びます。停止ボタンは `lab-web` の行の右端にある □ アイコンです。
 - **TUI で:** **コンテナ**で `lab-web` を選び、`x` を押します。
 - **Podbag Desktop で:** **実習コンテナ → lab-web → 削除**を選び、確認します。
 - **TUI で:** **コンテナ**で `lab-web` を選び、`d` を押してから `y` を押します。
 
 ```sh
+podbag stop lab-web
 podbag rm lab-web
 exit
 ```

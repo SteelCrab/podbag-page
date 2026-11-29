@@ -1,5 +1,5 @@
 {
-  "format": "podbag-course-v1",
+  "format": "podbag-course-v2",
   "id": "container-network",
   "port": 18083,
   "translations": {
@@ -40,6 +40,27 @@
     }
   },
   "steps": [
+    {
+      "key": "pull",
+      "names": {
+        "en": "Pull the image",
+        "ko": "이미지 내려받기",
+        "ja": "イメージを取得する",
+        "zh-CN": "拉取镜像",
+        "fil": "I-pull ang image",
+        "es": "Descarga la imagen",
+        "vi": "Tải image về"
+      },
+      "command": "podbag pull docker.io/library/busybox:1.37.0",
+      "check": {
+        "kind": "image-exists",
+        "name": "docker.io/library/busybox:1.37.0"
+      },
+      "ui": {
+        "action": "pull",
+        "name": "docker.io/library/busybox:1.37.0"
+      }
+    },
     {
       "key": "createNetwork",
       "names": {
@@ -145,29 +166,34 @@
     {
       "key": "stop",
       "names": {
-        "en": "Stop the container in Desktop",
-        "ko": "Desktop에서 컨테이너 중지하기",
-        "ja": "Desktop でコンテナを停止する",
-        "zh-CN": "在 Desktop 中停止容器",
-        "fil": "Ihinto ang container sa Desktop",
-        "es": "Detén el contenedor en Desktop",
-        "vi": "Dừng container trong Desktop"
+        "en": "Stop the container",
+        "ko": "컨테이너 중지하기",
+        "ja": "コンテナを停止する",
+        "zh-CN": "停止容器",
+        "fil": "Ihinto ang container",
+        "es": "Detén el contenedor",
+        "vi": "Dừng container"
       },
       "check": {
-        "kind": "desktop-stop",
+        "kind": "container-stopped",
+        "name": "web"
+      },
+      "command": "podbag stop web",
+      "ui": {
+        "action": "stop",
         "name": "web"
       }
     },
     {
       "key": "remove",
       "names": {
-        "en": "Remove the container in the CLI",
-        "ko": "CLI에서 컨테이너 삭제하기",
-        "ja": "CLI でコンテナを削除する",
-        "zh-CN": "在 CLI 中删除容器",
-        "fil": "Burahin ang container sa CLI",
-        "es": "Elimina el contenedor en la CLI",
-        "vi": "Xóa container trong CLI"
+        "en": "Remove the container",
+        "ko": "컨테이너 삭제하기",
+        "ja": "コンテナを削除する",
+        "zh-CN": "删除容器",
+        "fil": "Burahin ang container",
+        "es": "Elimina el contenedor",
+        "vi": "Xóa container"
       },
       "command": "podbag rm web",
       "check": {
@@ -182,13 +208,13 @@
     {
       "key": "removeApi",
       "names": {
-        "en": "Remove the api server in the CLI",
-        "ko": "CLI에서 api 서버 삭제하기",
-        "ja": "CLI で api サーバーを削除する",
-        "zh-CN": "在 CLI 中删除 api 服务器",
-        "fil": "Burahin ang api server sa CLI",
-        "es": "Elimina el servidor api en la CLI",
-        "vi": "Xóa máy chủ api trong CLI"
+        "en": "Remove the api server",
+        "ko": "api 서버 삭제하기",
+        "ja": "api サーバーを削除する",
+        "zh-CN": "删除 api 服务器",
+        "fil": "Burahin ang api server",
+        "es": "Elimina el servidor api",
+        "vi": "Xóa máy chủ api"
       },
       "command": "podbag rm -f api",
       "check": {
@@ -203,13 +229,13 @@
     {
       "key": "deleteNetwork",
       "names": {
-        "en": "Delete the network in the CLI",
-        "ko": "CLI에서 네트워크 삭제하기",
-        "ja": "CLI でネットワークを削除する",
-        "zh-CN": "在 CLI 中删除网络",
-        "fil": "Burahin ang network sa CLI",
-        "es": "Elimina la red en la CLI",
-        "vi": "Xóa mạng trong CLI"
+        "en": "Delete the network",
+        "ko": "네트워크 삭제하기",
+        "ja": "ネットワークを削除する",
+        "zh-CN": "删除网络",
+        "fil": "Burahin ang network",
+        "es": "Elimina la red",
+        "vi": "Xóa mạng"
       },
       "command": "podbag network rm lab-net",
       "check": {

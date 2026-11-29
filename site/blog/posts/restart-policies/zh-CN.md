@@ -33,6 +33,19 @@ podbag lab start restart-policies --tui
 
 在 TUI 中，按 `:` 打开 Training 终端来执行命令步骤，输入 `exit` 返回 TUI，按 `q` 结束实验。
 
+## 拉取镜像
+
+实验环境开始时镜像存储是空的。本模块的容器都从 `docker.io/library/busybox:1.37.0` 运行，所以先拉取这个镜像。
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **在 Podbag Desktop 中：** 选择**实验容器 → 拉取 docker.io/library/busybox:1.37.0**。
+- **在 TUI 中：** 打开**镜像**，按 `p`，输入 `docker.io/library/busybox:1.37.0` 并按 `Enter`。
+
+Podbag 会检查镜像是否已保存。
+
 ## 运行会失败的任务
 
 运行一个名为 `job` 的容器。它打印 `try`，然后以错误码 `1` 结束。选项 `--restart on-failure:3` 会在出错后重新启动它，最多 3 次。
@@ -93,7 +106,7 @@ Podbag 会等到 `app` 至少重启一次。在 Podbag 中，`--restart unless-s
 podbag stop app
 ```
 
-- **在 Podbag Desktop 中：** 选择**实验容器 → app → 停止**。
+- **在 Podbag Desktop 中：** 选择**实验容器 → app → 停止**。停止按钮是 `app` 这一行最右侧的 □ 图标。
 - **在 TUI 中：** 在**容器**中选择 `app`，然后按 `x`。
 
 Podbag 会检查 `app` 是否已停止。列出所有容器，确认它保持停止状态。

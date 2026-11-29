@@ -33,6 +33,19 @@ podbag lab start container-lifecycle --tui
 
 In the TUI, press `:` to open the training shell for a command step, type `exit` to return to the TUI, and press `q` to end the session.
 
+## Pull the image
+
+A practice session starts with an empty image store. The containers in this module run from `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Create a container without starting it
 
 `podbag create` makes the container but does not start its program. The program is a small shell loop. It runs until it gets a stop signal (`TERM`), and then it ends with exit code `0`.
@@ -74,7 +87,7 @@ Podbag checks that `app` is running.
 podbag stop app
 ```
 
-- **In Podbag Desktop:** Select **Practice containers → app → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → app → Stop**. The Stop button is the □ icon at the right end of the `app` row.
 - **In the TUI:** Select `app` in **Containers** and press `x`.
 
 Podbag checks that `app` is in the state `exited`.

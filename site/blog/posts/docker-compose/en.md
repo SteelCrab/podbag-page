@@ -60,6 +60,19 @@ services:
 
 If `18107` is in use when the session starts, Training writes another port into the file and shows it in its commands.
 
+## Pull the image
+
+A practice session starts with an empty image store. Both services in `compose.yaml` use `docker.io/library/busybox:1.37.0`, so pull it first.
+
+```sh
+docker pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## List the services
 
 ```sh

@@ -33,6 +33,19 @@ podbag lab start network-connect --tui
 
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
 
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
 ## Crea dos redes
 
 Crea las redes `front-net` y `back-net`. Cada una es un bridge independiente con sus propias direcciones.
@@ -72,7 +85,7 @@ Podbag cambia las redes de un contenedor solo mientras está detenido. El cambio
 podbag stop api
 ```
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → api → Detener**.
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → api → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `api`.
 - **En la TUI:** Selecciona `api` en **Contenedores** y pulsa `x`.
 
 Podbag comprueba que `api` está en el estado `exited`.
@@ -112,7 +125,7 @@ La terminal muestra `Hello from api`. Podbag comprueba esta salida. Cada alias f
 
 Detén `api` otra vez. Luego quítale `back-net` con `podbag network disconnect`.
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → api → Detener**.
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → api → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `api`.
 - **En la TUI:** Selecciona `api` en **Contenedores** y pulsa `x`.
 
 ```sh

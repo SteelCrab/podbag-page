@@ -17,21 +17,17 @@ Un servidor web puede terminar en cuanto su script de inicio comprueba un ajuste
 
 ![El primer lab-web termina porque falta SITE_TITLE, y su registro lo indica; el segundo lab-web recibe el ajuste y sirve 127.0.0.1:18082](architecture-es-light.svg)
 
-## Instala e inicia el módulo
+## Inicia el módulo
 
 Necesitas Podbag Desktop y la CLI, versión 0.4.0 o posterior.
 
-[Descargar web-service-recovery.podbag](web-service-recovery.podbag). En Desktop, abre **Training → Instalar módulo**, elige el archivo y confirma. También puedes instalarlo desde la carpeta de descargas.
-
-```sh
-podbag lab install web-service-recovery.podbag
-```
-
-Selecciona **Recupera un servidor web con los registros** en **Training**. Ejecuta el comando de inicio en la terminal que ya tienes abierta. Continúa en el prompt `training $`.
+Abre **Training** en Podbag Desktop y selecciona **Recupera un servidor web con los registros**. Los módulos nuevos aparecen después de **Actualizar**. Ejecuta en tu terminal el comando de inicio que muestra.
 
 ```sh
 podbag lab start web-service-recovery
 ```
+
+Continúa cuando aparezca el prompt `training $`. La sesión de práctica tiene su propio almacén de imágenes, y empieza vacío.
 
 ![Training lista los pasos de la recuperación y muestra el comando de inicio](start-en.png)
 
@@ -42,6 +38,21 @@ podbag lab start web-service-recovery --tui
 ```
 
 En la TUI, pulsa `:` para abrir la shell de Training cuando un paso pida un comando, escribe `exit` para volver a la TUI y pulsa `q` para terminar la sesión.
+
+## Descarga la imagen
+
+Una sesión de práctica empieza con un almacén de imágenes vacío. Los contenedores de este módulo se ejecutan a partir de `docker.io/library/busybox:1.37.0`, así que descárgala primero.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → Descargar docker.io/library/busybox:1.37.0**.
+- **En la TUI:** Abre **Imágenes**, pulsa `p`, escribe `docker.io/library/busybox:1.37.0` y pulsa `Enter`.
+
+Podbag comprueba que la imagen está guardada.
+
+![El botón Descargar docker.io/library/busybox:1.37.0 en Contenedores de práctica](gui-pull-en.png)
 
 ## Ejecuta el servidor e investiga el fallo
 
@@ -55,6 +66,8 @@ Abre **Contenedores de práctica → lab-web**. Busca `Exited (1)` en los detall
 
 - **En Podbag Desktop:** Selecciona **Contenedores de práctica → lab-web**.
 - **En la TUI:** Selecciona `lab-web` en **Contenedores** y pulsa `Enter`.
+
+En una terminal, `podbag ps -a` muestra `Exited (1)` en la columna STATUS. El paso se completa en Desktop o en la TUI.
 
 ![Los detalles en Contenedores de práctica muestran lab-web terminado con el código 1](failed-en.png)
 
@@ -97,20 +110,23 @@ Ve a **Contenedores de práctica → lab-web → Ver puertos**. Selecciona **Abr
 - **En Podbag Desktop:** Selecciona **Abrir en el navegador**.
 - **En la TUI:** Abre `http://127.0.0.1:18082/` en un navegador. Cuando se vea la página, pulsa `o`.
 
+En una terminal, `podbag ps` muestra la misma asignación en la columna PORTS: `127.0.0.1:18082->8080/tcp`. El paso se completa en Desktop o en la TUI.
+
 ![Los detalles del servidor en ejecución muestran la dirección de localhost y el botón del navegador](ports-en.png)
 
 ![La página recuperada muestra Recovered Podbag site](page-en.png)
 
 ## Limpia y termina
 
-En Desktop, selecciona **Contenedores de práctica → lab-web → Detener**. Elimina el contenedor en la misma terminal y termina la sesión.
+Detén `lab-web` con `podbag stop lab-web`, o en Desktop o en la TUI. Elimina el contenedor en la misma terminal y termina la sesión.
 
-- **En Podbag Desktop:** Selecciona **Contenedores de práctica → lab-web → Detener**.
+- **En Podbag Desktop:** Selecciona **Contenedores de práctica → lab-web → Detener**. El botón Detener es el icono □ en el extremo derecho de la fila de `lab-web`.
 - **En la TUI:** Selecciona `lab-web` en **Contenedores** y pulsa `x`.
 - **En Podbag Desktop:** Selecciona **Contenedores de práctica → lab-web → Eliminar** y confirma.
 - **En la TUI:** Selecciona `lab-web` en **Contenedores**, pulsa `d` y luego `y`.
 
 ```sh
+podbag stop lab-web
 podbag rm lab-web
 exit
 ```

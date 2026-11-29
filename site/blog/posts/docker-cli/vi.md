@@ -93,7 +93,7 @@ podbag hiển thị cùng container đó. Chỉ có một engine, còn `docker` 
 
 Dừng và xóa container bằng `docker`. Podbag kiểm tra rằng `web` dừng, rồi kiểm tra rằng nó không còn.
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → web → Dừng**.
+- **Trong Podbag Desktop:** Chọn **Container thực hành → web → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `web`.
 - **Trong TUI:** Chọn `web` trong **Container** rồi nhấn `x`.
 - **Trong Podbag Desktop:** Chọn **Container thực hành → web → Xóa** và xác nhận.
 - **Trong TUI:** Chọn `web` trong **Container**, nhấn `d`, rồi nhấn `y`.

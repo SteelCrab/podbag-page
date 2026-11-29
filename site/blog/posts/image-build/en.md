@@ -52,13 +52,26 @@ CMD ["httpd", "-f", "-p", "8080", "-h", "/www"]
 
 `FROM` picks the base image. `COPY` puts the page into the image. `EXPOSE` notes the port. `CMD` is the command the container runs.
 
+## Pull the image
+
+A practice session starts with an empty image store. The Dockerfile in this module starts with `FROM docker.io/library/busybox:1.37.0`, so pull that base image first.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **In Podbag Desktop:** Select **Practice containers → Pull docker.io/library/busybox:1.37.0**.
+- **In the TUI:** Open **Images**, press `p`, type `docker.io/library/busybox:1.37.0` and press `Enter`.
+
+Podbag checks that the image is stored.
+
 ## Build the image
 
 ```sh
 podbag build -t my-site:1 my-site
 ```
 
-The last word, `my-site`, is the build context: the folder that `COPY` reads from. `-t` gives the image its name. podbag pulls the base image and prints each step. Podbag checks that the image `my-site:1` exists.
+The last word, `my-site`, is the build context: the folder that `COPY` reads from. `-t` gives the image its name. podbag uses the base image you pulled and prints each step. Podbag checks that the image `my-site:1` exists.
 
 ## Build again with the cache
 
@@ -89,11 +102,13 @@ Go to **Practice containers → web → View ports**. Select **Open in browser**
 - **In Podbag Desktop:** Select **Open in browser**.
 - **In the TUI:** Open `http://127.0.0.1:18095/` in a browser. When the page shows, press `o`.
 
+In a terminal, `podbag ps` shows the same mapping in its PORTS column: `127.0.0.1:18095->8080/tcp`. The step itself is done in Desktop or the TUI.
+
 ## Clean up and finish
 
-In Desktop, select **Practice containers → web → Stop**. Then remove the container and the image in the same terminal.
+Stop `web`, then remove the container and the image. Run the commands in the same terminal, or use Desktop or the TUI.
 
-- **In Podbag Desktop:** Select **Practice containers → web → Stop**.
+- **In Podbag Desktop:** Select **Practice containers → web → Stop**. The Stop button is the □ icon at the right end of the `web` row.
 - **In the TUI:** Select `web` in **Containers** and press `x`.
 - **In Podbag Desktop:** Select **Practice containers → web → Remove** and confirm.
 - **In the TUI:** Select `web` in **Containers**, press `d`, then `y`.
@@ -101,6 +116,7 @@ In Desktop, select **Practice containers → web → Stop**. Then remove the con
 - **In the TUI:** Select `my-site:1` in **Images**, press `d`, then `y`.
 
 ```sh
+podbag stop web
 podbag rm web
 podbag rmi my-site:1
 exit
