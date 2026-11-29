@@ -21,23 +21,17 @@ Máy chủ web nhận yêu cầu ở một cổng bên trong container. Khi côn
 
 [Chạy container đầu tiên](../container-basics/) → **Mở máy chủ web trong trình duyệt** → [Giữ tệp khi thay container](../volume-persistence/) → [Thay thế và dọn dẹp dịch vụ web](../web-service-lifecycle/)
 
-## Cài mô-đun
-
-[Tải web-basics.podbag](web-basics.podbag). Trong Desktop, chọn **Cài mô-đun** ở đầu mục **Training**. Chọn tệp đã tải và xác nhận.
-
-```sh
-podbag lab install web-basics.podbag
-```
-
-![Hộp thoại xác nhận cài đặt có tên mô-đun và tên tệp](install-en.png)
-
 ## Bắt đầu phiên thực hành
 
-Mở rộng **Training** ở thanh bên và chọn mô-đun. Sao chép lệnh bắt đầu vào terminal của bạn. Tiếp tục khi thấy dấu nhắc `training $`.
+Bạn cần Podbag Desktop và CLI phiên bản 0.4.0 trở lên.
+
+Mở **Training** trong Podbag Desktop và chọn **Mở máy chủ web trong trình duyệt**. Mô-đun mới xuất hiện sau khi chọn **Làm mới**. Chạy lệnh bắt đầu hiển thị ở đó trong terminal của bạn.
 
 ```sh
 podbag lab start web-basics
 ```
+
+Tiếp tục khi thấy dấu nhắc `training $`. Phiên thực hành có kho image riêng, và lúc đầu kho này trống.
 
 ![Bắt đầu phiên thực hành](start-en.png)
 
@@ -51,9 +45,24 @@ Trong TUI, nhấn `:` để mở shell Training cho bước chạy lệnh, gõ `
 
 Nếu cổng mặc định đang được dùng, hãy dùng cổng hiển thị trong Training. Lệnh và địa chỉ trình duyệt hiển thị cùng một cổng.
 
+## Tải image về
+
+Container chạy từ một image. Image chứa chương trình và các tệp của nó. Kho image của phiên thực hành đang trống, nên hãy tải image về trước khi chạy máy chủ web.
+
+```sh
+podbag pull docker.io/library/busybox:1.37.0
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → Tải docker.io/library/busybox:1.37.0**.
+- **Trong TUI:** Mở **Image**, nhấn `p`, gõ `docker.io/library/busybox:1.37.0` rồi nhấn `Enter`.
+
+`docker.io` là Docker Hub. Podbag kiểm tra rằng image `docker.io/library/busybox:1.37.0` đã được lưu.
+
+![Nút Tải docker.io/library/busybox:1.37.0 trong Container thực hành](gui-pull-en.png)
+
 ## Chạy máy chủ web
 
-Sao chép lệnh của bước hiện tại. Lệnh này chạy BusyBox và phục vụ tệp `/www/index.html`. Lần chạy đầu sẽ tải image về.
+Sao chép lệnh của bước hiện tại. Lệnh này chạy BusyBox và phục vụ tệp `/www/index.html`. Lệnh này dùng image từ bước trước, nên không tải lại.
 
 ```sh
 podbag run -d --name lab-web -p 127.0.0.1:18080:8080 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && printf "%s\n" "Podbag Training" > /www/index.html && exec httpd -f -p 8080 -h /www'
@@ -83,16 +92,22 @@ Chọn **Mở trong trình duyệt**. Trang hiển thị **Podbag Training**. De
 
 ![Mở trang trong trình duyệt](web-browser-en.png)
 
-## Dừng máy chủ trong Desktop
+## Dừng máy chủ web
 
-Quay lại **Container thực hành**. Tìm `lab-web` và chọn **Dừng** ở hàng của nó.
+`stop` dừng một container đang chạy. Container không bị xóa. Nó vẫn còn với trạng thái `exited`. Hãy chạy lệnh, hoặc dừng nó trong Desktop hay TUI.
 
-- **Trong Podbag Desktop:** Chọn **Container thực hành → lab-web → Dừng**.
+```sh
+podbag stop lab-web
+```
+
+- **Trong Podbag Desktop:** Chọn **Container thực hành → lab-web → Dừng**. Nút Dừng là biểu tượng □ ở đầu bên phải của hàng `lab-web`.
 - **Trong TUI:** Chọn `lab-web` trong **Container** rồi nhấn `x`.
 
-![Dừng máy chủ trong Desktop](stop-en.png)
+Podbag kiểm tra rằng `lab-web` đã dừng.
 
-![Dừng máy chủ trong Desktop](gui-stop-en.png)
+![Bước Dừng máy chủ web hiển thị đường dẫn trong Desktop và lệnh podbag stop lab-web](stop-en.png)
+
+![Nút Dừng ở đầu bên phải của hàng lab-web trong Container thực hành](gui-stop-en.png)
 
 ## Xóa container đã dừng
 
