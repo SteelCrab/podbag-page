@@ -164,7 +164,6 @@
   "guide_outline": "本页内容",
   "guide_practice": "在实训中练习",
   "guide_reference_lead": "技术参考与构建本网站时使用的源代码对应。",
-  "guide_languages": "用户指南提供英语和韩语版本。",
   "docs_title": "文档",
   "doc_training": "<a href=\"training/\">实训</a>：动手实训模块，以及 Podbag Desktop 和 TUI 的使用指南。",
   "doc_arch": "<a href=\"https://github.com/SteelCrab/podbag/blob/main/docs/architecture.md\">架构</a>：podbag 与 Docker 有何不同，以及还有哪些不足。",

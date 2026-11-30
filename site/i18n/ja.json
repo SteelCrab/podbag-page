@@ -164,7 +164,6 @@
   "guide_outline": "このページの内容",
   "guide_practice": "トレーニングで練習する",
   "guide_reference_lead": "技術リファレンスはサイトのビルドに使ったソースに対応しています。",
-  "guide_languages": "ユーザーガイドは英語と韓国語で提供しています。",
   "docs_title": "ドキュメント",
   "doc_training": "<a href=\"training/\">トレーニング</a>：実習モジュールと、Podbag Desktop と TUI の使い方。",
   "doc_arch": "<a href=\"https://github.com/SteelCrab/podbag/blob/main/docs/architecture.md\">しくみ</a>: podbag と Docker の違いと、まだ足りないところ。",
