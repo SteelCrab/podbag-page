@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Humihingi ng login ang container na registry sa 127.0.0.1:18112; sine-save ito ng podbag login, ipinapadala roon ng podbag push ang base image, at pini-pull ito ng podbag build gamit ang login para sa FROM',
     'es': 'El contenedor registry pide un inicio de sesión en 127.0.0.1:18112; podbag login lo guarda, podbag push envía allí la imagen base y podbag build la descarga con ese inicio de sesión para FROM',
     'vi': 'Container registry yêu cầu đăng nhập tại 127.0.0.1:18112; podbag login lưu thông tin đăng nhập, podbag push đẩy image nền lên đó, và podbag build dùng thông tin đó để kéo image trong FROM',
+    'ru': 'Контейнер registry требует вход на 127.0.0.1:18112; podbag login сохраняет данные входа, podbag push отправляет туда базовый образ, а podbag build загружает его с этими данными для FROM',
 }
 
 WORDS = {
@@ -29,6 +30,8 @@ WORDS = {
            'registry_note': 'registry:2.8.3 · htpasswd', 'push': 'push', 'pull': 'pull con login'},
     'vi': {'commands': 'login · push · build · logout', 'login': 'thông tin đăng nhập',
            'registry_note': 'registry:2.8.3 · htpasswd', 'push': 'push', 'pull': 'pull bằng đăng nhập'},
+    'ru': {'commands': 'login · push · build · logout', 'login': 'данные входа',
+           'registry_note': 'registry:2.8.3 · htpasswd', 'push': 'push', 'pull': 'pull со входом'},
 }
 
 

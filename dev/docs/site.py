@@ -38,9 +38,9 @@ SITE = PAGE / "site"
 REPO = Path(os.environ.get("PODBAG_REPO", PAGE.parent / "podbag")).resolve()
 URL = "https://podbag.dev/"
 LANGS = [("en", "English"), ("ko", "한국어"), ("ja", "日本語"), ("zh-CN", "简体中文"),
-         ("fil", "Filipino"), ("es", "Español"), ("vi", "Tiếng Việt")]
+         ("fil", "Filipino"), ("es", "Español"), ("vi", "Tiếng Việt"), ("ru", "Русский")]
 # Thousands and decimal separators; the rest use "," and ".".
-SEPARATORS = {"es": (".", ","), "vi": (".", ",")}
+SEPARATORS = {"es": (".", ","), "vi": (".", ","), "ru": ("\u00a0", ",")}
 ASSETS = ["style.css", "blog.css", "main.js", "theme.js", "favicon.png", "apple-touch-icon.png", "_headers"]
 
 
@@ -283,8 +283,9 @@ def main():
                 f'{" aria-current=\"page\"" if c == code else ""}>{n}</a>' for c, n in LANGS),
             "lang_links": " · ".join(
                 f'<a href="{root}{path_of(c)}" hreflang="{c}" lang="{c}">{n}</a>' for c, n in LANGS),
-            "storage": "storage" if code == "en" else f"storage-{code}",
-            "storage_alt": alts[code],
+            # A language the podbag repository has no storage picture for gets the English one.
+            "storage": f"storage-{code}" if code in alts and code != "en" else "storage",
+            "storage_alt": alts.get(code, alts["en"]),
             **{key: value for stem in ("intro", "perf")
                for key, value in zip((stem, f"{stem}_alt"), animation(stem, code))},
             "kind_block": animation_block("kind", code, root, words["kind_video"]),

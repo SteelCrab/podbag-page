@@ -8,6 +8,10 @@
     "ko": {
       "title": "Podbag Training · 웹 서비스 교체하고 정리하기",
       "guide": "podbag lab start web-service-lifecycle 명령으로 실습을 시작합니다."
+    },
+    "ru": {
+      "title": "Обучение Podbag · Замените и очистите веб-сервис",
+      "guide": "Запустите сессию командой podbag lab start web-service-lifecycle."
     }
   }
 }

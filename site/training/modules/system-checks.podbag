@@ -36,6 +36,11 @@
       "title": "Podbag Training · Kiểm tra hệ thống và các image",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start system-checks.",
       "url": "https://podbag.dev/vi/blog/system-checks/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Проверьте систему и образы",
+      "guide": "Начните сессию командой podbag lab start system-checks.",
+      "url": "https://podbag.dev/ru/blog/system-checks/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "用 check 检查系统",
         "fil": "Suriin ang system gamit ang check",
         "es": "Revisa el sistema con check",
-        "vi": "Kiểm tra hệ thống bằng check"
+        "vi": "Kiểm tra hệ thống bằng check",
+        "ru": "Проверьте систему командой check"
       },
       "command": "podbag check",
       "check": {
@@ -65,7 +71,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga una imagen",
-        "vi": "Kéo image về"
+        "vi": "Kéo image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -86,7 +93,8 @@
         "zh-CN": "检查镜像中的程序",
         "fil": "Suriin ang mga program sa image",
         "es": "Revisa los programas de la imagen",
-        "vi": "Kiểm tra chương trình trong image"
+        "vi": "Kiểm tra chương trình trong image",
+        "ru": "Проверьте программы в образе"
       },
       "command": "podbag check-image docker.io/library/busybox:1.37.0",
       "check": {
@@ -103,7 +111,8 @@
         "zh-CN": "用 system df 查看磁盘用量",
         "fil": "Tingnan ang gamit ng disk gamit ang system df",
         "es": "Mira el uso de disco con system df",
-        "vi": "Xem dung lượng đĩa bằng system df"
+        "vi": "Xem dung lượng đĩa bằng system df",
+        "ru": "Посмотрите использование диска командой system df"
       },
       "command": "podbag system df",
       "check": {
@@ -120,7 +129,8 @@
         "zh-CN": "校验已存储的文件",
         "fil": "I-verify ang mga naka-store na file",
         "es": "Verifica los archivos guardados",
-        "vi": "Xác minh các tệp đã lưu"
+        "vi": "Xác minh các tệp đã lưu",
+        "ru": "Проверьте сохранённые файлы"
       },
       "command": "podbag system verify",
       "check": {
@@ -137,7 +147,8 @@
         "zh-CN": "删除镜像",
         "fil": "Burahin ang image",
         "es": "Elimina la imagen",
-        "vi": "Xóa image"
+        "vi": "Xóa image",
+        "ru": "Удалите образ"
       },
       "command": "podbag rmi docker.io/library/busybox:1.37.0",
       "check": {
@@ -158,7 +169,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

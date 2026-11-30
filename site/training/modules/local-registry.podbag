@@ -37,6 +37,11 @@
       "title": "Podbag Training · Đẩy và kéo image với registry cục bộ",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start local-registry.",
       "url": "https://podbag.dev/vi/blog/local-registry/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Отправьте и загрузите образ через локальный реестр",
+      "guide": "Начните сессию командой podbag lab start local-registry.",
+      "url": "https://podbag.dev/ru/blog/local-registry/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取 busybox 镜像",
         "fil": "I-pull ang busybox image",
         "es": "Descarga la imagen busybox",
-        "vi": "Tải image busybox"
+        "vi": "Tải image busybox",
+        "ru": "Загрузите образ busybox"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "在容器中运行镜像仓库",
         "fil": "Patakbuhin ang registry sa isang container",
         "es": "Ejecuta un registro en un contenedor",
-        "vi": "Chạy registry trong container"
+        "vi": "Chạy registry trong container",
+        "ru": "Запустите реестр в контейнере"
       },
       "command": "podbag run -d --name registry -p 127.0.0.1:{port}:5000 docker.io/library/registry:2.8.3",
       "check": {
@@ -87,7 +94,8 @@
         "zh-CN": "用仓库地址给镜像打标签",
         "fil": "Lagyan ng tag ang image gamit ang address ng registry",
         "es": "Etiqueta la imagen con la dirección del registro",
-        "vi": "Gắn thẻ image bằng địa chỉ registry"
+        "vi": "Gắn thẻ image bằng địa chỉ registry",
+        "ru": "Пометьте образ тегом с адресом реестра"
       },
       "command": "podbag tag docker.io/library/busybox:1.37.0 127.0.0.1:{port}/training/busybox:1",
       "check": {
@@ -104,7 +112,8 @@
         "zh-CN": "把镜像推送到仓库",
         "fil": "I-push ang image sa registry",
         "es": "Sube la imagen al registro",
-        "vi": "Đẩy image lên registry"
+        "vi": "Đẩy image lên registry",
+        "ru": "Отправьте образ в реестр"
       },
       "command": "podbag push 127.0.0.1:{port}/training/busybox:1",
       "check": {
@@ -121,7 +130,8 @@
         "zh-CN": "删除本地标签",
         "fil": "Burahin ang lokal na tag",
         "es": "Elimina la etiqueta local",
-        "vi": "Xóa thẻ cục bộ"
+        "vi": "Xóa thẻ cục bộ",
+        "ru": "Удалите локальный тег"
       },
       "command": "podbag rmi 127.0.0.1:{port}/training/busybox:1",
       "check": {
@@ -142,7 +152,8 @@
         "zh-CN": "从仓库重新拉取镜像",
         "fil": "I-pull muli ang image mula sa registry",
         "es": "Descarga otra vez la imagen del registro",
-        "vi": "Tải lại image từ registry"
+        "vi": "Tải lại image từ registry",
+        "ru": "Снова загрузите образ из реестра"
       },
       "command": "podbag pull 127.0.0.1:{port}/training/busybox:1",
       "check": {
@@ -163,7 +174,8 @@
         "zh-CN": "用拉取的镜像运行容器",
         "fil": "Patakbuhin ang container mula sa na-pull na image",
         "es": "Ejecuta un contenedor con la imagen descargada",
-        "vi": "Chạy container từ image vừa tải"
+        "vi": "Chạy container từ image vừa tải",
+        "ru": "Запустите контейнер из загруженного образа"
       },
       "command": "podbag run --rm 127.0.0.1:{port}/training/busybox:1 echo \"Hello from the registry\"",
       "check": {
@@ -180,7 +192,8 @@
         "zh-CN": "删除镜像仓库",
         "fil": "Burahin ang registry",
         "es": "Elimina el registro",
-        "vi": "Xóa registry"
+        "vi": "Xóa registry",
+        "ru": "Удалите реестр"
       },
       "command": "podbag rm -f registry",
       "check": {
@@ -201,7 +214,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

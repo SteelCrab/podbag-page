@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Pinapatakbo ng terminal ang container na app na may variable na GREETING=hello, at saka nagpapatakbo ng mga command sa loob nito gamit ang podbag exec',
     'es': 'La terminal ejecuta el contenedor app con la variable GREETING=hello y luego ejecuta comandos dentro de él con podbag exec',
     'vi': 'Terminal chạy container app với biến GREETING=hello, rồi chạy các lệnh bên trong nó bằng podbag exec',
+    'ru': 'Терминал запускает контейнер app с переменной GREETING=hello, а затем выполняет в нём команды через podbag exec',
 }
 
 WORDS = {
@@ -49,6 +50,11 @@ WORDS = {
         'exec_note': 'tiến trình mới trong cùng container',
         'lists': 'liệt kê',
         'writes_reads': 'ghi, đọc',
+    },
+    'ru': {
+        'exec_note': 'новый процесс в том же контейнере',
+        'lists': 'выводит список',
+        'writes_reads': 'пишет, читает',
     },
 }
 

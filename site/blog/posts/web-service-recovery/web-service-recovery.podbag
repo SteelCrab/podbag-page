@@ -8,6 +8,10 @@
     "ko": {
       "title": "Podbag Training · 로그로 웹 서버 장애 해결하기",
       "guide": "podbag lab start web-service-recovery 명령으로 실습을 시작합니다."
+    },
+    "ru": {
+      "title": "Обучение Podbag · Восстановите веб-сервер по журналам",
+      "guide": "Начните сессию командой podbag lab start web-service-recovery."
     }
   }
 }

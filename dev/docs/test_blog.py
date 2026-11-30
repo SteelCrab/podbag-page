@@ -189,6 +189,7 @@ class Inline(unittest.TestCase):
         self.assertEqual(self.inline("{{n:2970}} MiB, {{n:4.1}} ms"), "2,970 MiB, 4.1 ms")
         self.assertEqual(self.inline("{{n:2970}} MiB, {{n:4.1}} ms", lang="es"), "2.970 MiB, 4,1 ms")
         self.assertEqual(self.inline("{{n:2970}}", lang="vi"), "2.970")
+        self.assertEqual(self.inline("{{n:2970}}, {{n:4.1}}", lang="ru"), "2\u00a0970, 4,1")
         self.assertEqual(self.inline("`{{n:1}}`"), "<code>&#123;&#123;n:1}}</code>")
 
 
@@ -259,6 +260,7 @@ class Helpers(unittest.TestCase):
         self.assertEqual(blog.format_date(day, "es"), "20 de noviembre de 2026")
         self.assertEqual(blog.format_date(day, "fil"), "Nobyembre 20, 2026")
         self.assertEqual(blog.format_date(day, "vi"), "20 tháng 11, 2026")
+        self.assertEqual(blog.format_date(day, "ru"), "20 ноября 2026 г.")
 
 
 class Built(unittest.TestCase):
@@ -404,7 +406,9 @@ class Built(unittest.TestCase):
                 path = post.parent / src
                 self.assertTrue(path.is_file() and alt)
                 self.assertEqual((int(width), int(height)), blog.image_size(path))
-                self.assertTrue(path.name.startswith(f"{index:02}-") and path.name.endswith(f"-{code}.png"))
+                # The Russian guide shows the English screenshots until they are taken in Russian.
+                shot = "en" if code == "ru" else code
+                self.assertTrue(path.name.startswith(f"{index:02}-") and path.name.endswith(f"-{shot}.png"))
 
     def test_release_dockerfile_matches_download(self):
         slug = "podbag-0-2-0"

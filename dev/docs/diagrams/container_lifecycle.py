@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Dinadala ng terminal ang container na app sa create, start, stop, restart, kill at rm, at ipinapakita ng podbag ps -a ang bawat status',
     'es': 'La terminal lleva el contenedor app por create, start, stop, restart, kill y rm, y podbag ps -a muestra cada estado',
     'vi': 'Terminal đưa container app qua các bước create, start, stop, restart, kill và rm; podbag ps -a hiển thị trạng thái sau mỗi bước',
+    'ru': 'Терминал проводит контейнер app через create, start, stop, restart, kill и rm, а podbag ps -a показывает каждый статус',
 }
 
 WORDS = {
@@ -49,6 +50,11 @@ WORDS = {
         'removed': 'đã xóa',
         'gone': 'không có trong ps -a',
         'ps_note': 'podbag ps -a hiển thị STATUS của app sau mỗi bước',
+    },
+    'ru': {
+        'removed': 'удалён',
+        'gone': 'нет в ps -a',
+        'ps_note': 'podbag ps -a показывает STATUS контейнера app после каждого шага',
     },
 }
 

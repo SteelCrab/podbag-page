@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Kinokopya ng docker cp ang note.txt papasok sa container na app at ang reply.txt palabas dito; inililipat ng podbag save at load ang image na busybox sa pamamagitan ng busybox.tar',
     'es': 'docker cp copia note.txt al contenedor app y reply.txt desde él; podbag save y load mueven la imagen busybox a través de busybox.tar',
     'vi': 'docker cp sao chép note.txt vào container app và sao chép reply.txt ra ngoài; podbag save và load chuyển image busybox qua busybox.tar',
+    'ru': 'docker cp копирует note.txt в контейнер app и reply.txt из него; podbag save и load переносят образ busybox через busybox.tar',
 }
 
 WORDS = {
@@ -47,6 +48,11 @@ WORDS = {
     },
     'vi': {
         'folder': 'thư mục thực hành',
+        'cp': 'docker cp',
+        'save_load': 'save / load',
+    },
+    'ru': {
+        'folder': 'учебная папка',
         'cp': 'docker cp',
         'save_load': 'save / load',
     },

@@ -175,7 +175,8 @@ TRACK_LINES = {"en": ("- **In Podbag Desktop:**", "- **In the TUI:**"),
                "zh-CN": ("- **在 Podbag Desktop 中：**", "- **在 TUI 中：**"),
                "fil": ("- **Sa Podbag Desktop:**", "- **Sa TUI:**"),
                "es": ("- **En Podbag Desktop:**", "- **En la TUI:**"),
-               "vi": ("- **Trong Podbag Desktop:**", "- **Trong TUI:**")}
+               "vi": ("- **Trong Podbag Desktop:**", "- **Trong TUI:**"),
+               "ru": ("- **В Podbag Desktop:**", "- **В TUI:**")}
 
 
 class Rules(unittest.TestCase):

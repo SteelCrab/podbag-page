@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Lumalabas ang unang lab-web dahil walang SITE_TITLE, at sinasabi iyon ng log nito; nakukuha ng pangalawang lab-web ang setting at naghahain ito sa 127.0.0.1:18082',
     'es': 'El primer lab-web termina porque falta SITE_TITLE, y su registro lo indica; el segundo lab-web recibe el ajuste y sirve 127.0.0.1:18082',
     'vi': 'lab-web đầu tiên thoát vì thiếu SITE_TITLE và nhật ký của nó báo điều đó; lab-web thứ hai có cài đặt này và phục vụ 127.0.0.1:18082',
+    'ru': 'Первый lab-web завершается, потому что нет SITE_TITLE, и его журнал говорит об этом; второй lab-web получает настройку и отдаёт страницу на 127.0.0.1:18082',
 }
 
 

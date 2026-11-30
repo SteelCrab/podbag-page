@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Ginagawa ng podbag build ang image na my-site:1 mula sa folder na my-site; pinapatakbo ito ng container na web at nagpa-publish ito ng 127.0.0.1:18095',
     'es': 'podbag build crea la imagen my-site:1 a partir de la carpeta my-site; el contenedor web la ejecuta y publica 127.0.0.1:18095',
     'vi': 'podbag build tạo image my-site:1 từ thư mục my-site; container web chạy image này và công bố 127.0.0.1:18095',
+    'ru': 'podbag build собирает образ my-site:1 из папки my-site; контейнер web запускает его и публикует 127.0.0.1:18095',
 }
 
 WORDS = {
@@ -41,6 +42,10 @@ WORDS = {
     },
     'vi': {
         'build': 'build',
+        'folder': 'Dockerfile · index.html',
+    },
+    'ru': {
+        'build': 'сборка',
         'folder': 'Dockerfile · index.html',
     },
 }

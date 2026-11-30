@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Pinapatakbo ng podbag __health ang wget sa web server tuwing 2 segundo; ipinapakita ng ps at inspect na healthy ito, at nasa 127.0.0.1:18100 ang page',
     'es': 'podbag __health ejecuta wget en el servidor web cada 2 segundos; ps e inspect lo muestran en buen estado, y la página está en 127.0.0.1:18100',
     'vi': 'podbag __health chạy wget trong máy chủ web mỗi 2 giây; ps và inspect cho thấy nó healthy, và trang web có tại 127.0.0.1:18100',
+    'ru': 'podbag __health запускает wget в веб-сервере каждые 2 секунды; ps и inspect показывают состояние healthy, а страница доступна на 127.0.0.1:18100',
 }
 
 WORDS = {
@@ -62,6 +63,13 @@ WORDS = {
         'healthy': 'healthy',
         'every': 'wget · mỗi 2 giây',
         'checks': 'kiểm tra',
+        'states': 'ps · inspect: starting → healthy',
+    },
+    'ru': {
+        'ports': 'порты, страница',
+        'healthy': 'healthy',
+        'every': 'wget · каждые 2 s',
+        'checks': 'проверяет',
         'states': 'ps · inspect: starting → healthy',
     },
 }

@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Pinapatakbo ng terminal ang web server na web na may port na 127.0.0.1:18090, ipina-pause at ina-unpause ito, at pinapalitan ang pangalan nito ng site; binubuksan ng browser ang page',
     'es': 'La terminal ejecuta el servidor web web con el puerto 127.0.0.1:18090, lo pausa, lo reanuda y le cambia el nombre a site; el navegador abre la página',
     'vi': 'Terminal chạy máy chủ web web với cổng 127.0.0.1:18090, tạm dừng rồi cho chạy tiếp, sau đó đổi tên thành site; trình duyệt mở trang',
+    'ru': 'Терминал запускает веб-сервер web с портом 127.0.0.1:18090, приостанавливает и возобновляет его и переименовывает в site; браузер открывает страницу',
 }
 
 WORDS = {
@@ -49,6 +50,11 @@ WORDS = {
         'paused': 'paused: đóng băng',
         'open_page': 'xem cổng, mở trang',
         'new_name': 'tên mới',
+    },
+    'ru': {
+        'paused': 'приостановлен: заморожен',
+        'open_page': 'посмотреть порты, открыть страницу',
+        'new_name': 'новое имя',
     },
 }
 

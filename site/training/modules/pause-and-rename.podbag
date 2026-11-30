@@ -37,6 +37,11 @@
       "title": "Podbag Training · Tạm dừng và đổi tên container",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start pause-and-rename.",
       "url": "https://podbag.dev/vi/blog/pause-and-rename/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Приостановите и переименуйте контейнер",
+      "guide": "Начните сессию командой podbag lab start pause-and-rename.",
+      "url": "https://podbag.dev/ru/blog/pause-and-rename/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "运行 Web 服务器",
         "fil": "Patakbuhin ang web server",
         "es": "Ejecuta un servidor web",
-        "vi": "Chạy máy chủ web"
+        "vi": "Chạy máy chủ web",
+        "ru": "Запустите веб-сервер"
       },
       "command": "podbag run -d --name web -p 127.0.0.1:{port}:8080 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && echo \"Hello from web\" > /www/index.html && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -88,7 +95,8 @@
         "zh-CN": "暂停容器",
         "fil": "I-pause ang container",
         "es": "Pausa el contenedor",
-        "vi": "Tạm dừng container"
+        "vi": "Tạm dừng container",
+        "ru": "Приостановите контейнер"
       },
       "command": "podbag pause web",
       "check": {
@@ -109,7 +117,8 @@
         "zh-CN": "在列表中查看 Paused",
         "fil": "Tingnan ang Paused sa listahan",
         "es": "Mira Paused en la lista",
-        "vi": "Xem Paused trong danh sách"
+        "vi": "Xem Paused trong danh sách",
+        "ru": "Найдите Paused в списке"
       },
       "command": "podbag ps",
       "check": {
@@ -126,7 +135,8 @@
         "zh-CN": "恢复容器",
         "fil": "Ituloy ang container",
         "es": "Reanuda el contenedor",
-        "vi": "Tiếp tục container"
+        "vi": "Tiếp tục container",
+        "ru": "Возобновите контейнер"
       },
       "command": "podbag unpause web",
       "check": {
@@ -148,7 +158,8 @@
         "zh-CN": "重命名容器",
         "fil": "Palitan ang pangalan ng container",
         "es": "Cambia el nombre del contenedor",
-        "vi": "Đổi tên container"
+        "vi": "Đổi tên container",
+        "ru": "Переименуйте контейнер"
       },
       "command": "podbag rename web site",
       "check": {
@@ -166,7 +177,8 @@
         "zh-CN": "确认旧名称已消失",
         "fil": "Tiyaking wala na ang lumang pangalan",
         "es": "Comprueba que el nombre antiguo ya no está",
-        "vi": "Kiểm tra tên cũ đã mất"
+        "vi": "Kiểm tra tên cũ đã mất",
+        "ru": "Убедитесь, что старого имени больше нет"
       },
       "command": "podbag ps -a",
       "check": {
@@ -183,7 +195,8 @@
         "zh-CN": "在浏览器中打开页面",
         "fil": "Buksan ang pahina sa browser",
         "es": "Abre la página en el navegador",
-        "vi": "Mở trang trong trình duyệt"
+        "vi": "Mở trang trong trình duyệt",
+        "ru": "Откройте страницу в браузере"
       },
       "check": {
         "kind": "desktop-browser",
@@ -200,7 +213,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm -f site",
       "check": {
@@ -221,7 +235,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

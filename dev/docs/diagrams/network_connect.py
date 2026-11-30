@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Nasa front-net ang server na api na may alias na backend, at nasa back-net na may alias na store; tinatawag ito ng mga isang beses na container sa bawat network gamit ang mga pangalang iyon',
     'es': 'El servidor api está en front-net con el alias backend y en back-net con el alias store; los contenedores de un solo uso de cada red lo llaman por esos nombres',
     'vi': 'Máy chủ api ở trong front-net với bí danh backend và trong back-net với bí danh store; các container dùng một lần trong mỗi mạng gọi nó bằng các tên đó',
+    'ru': 'Сервер api подключён к front-net с псевдонимом backend и к back-net с псевдонимом store; одноразовые контейнеры в каждой сети обращаются к нему по этим именам',
 }
 
 WORDS = {
@@ -42,6 +43,10 @@ WORDS = {
     'vi': {
         'first': 'mạng đầu tiên',
         'connected': 'kết nối khi đã dừng',
+    },
+    'ru': {
+        'first': 'первая сеть',
+        'connected': 'подключена, когда api остановлен',
     },
 }
 

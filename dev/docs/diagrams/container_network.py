@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Sa network na lab-net, naaabot ng isang beses na container at ng web server ang api gamit ang pangalan; web lang ang nagpa-publish ng port, 127.0.0.1:18083',
     'es': 'En la red lab-net, un contenedor de un solo uso y el servidor web llegan a api por su nombre; solo web publica un puerto, 127.0.0.1:18083',
     'vi': 'Trong mạng lab-net, một container dùng một lần và máy chủ web gọi api bằng tên; chỉ web công bố cổng 127.0.0.1:18083',
+    'ru': 'В сети lab-net одноразовый контейнер и веб-сервер обращаются к api по имени; порт публикует только web: 127.0.0.1:18083',
 }
 
 

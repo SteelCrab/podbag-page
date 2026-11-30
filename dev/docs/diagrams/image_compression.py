@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Iniimbak ng podbag system compress ang mga file ng busybox gamit ang zstd; dine-decompress muna ito ng container na gumagamit ng image, at sine-save ng system compression ang idle na setting',
     'es': 'podbag system compress guarda los archivos de busybox con zstd; un contenedor que usa la imagen la descomprime primero, y system compression guarda el ajuste idle',
     'vi': 'podbag system compress lưu các tệp của busybox bằng zstd; container dùng image này sẽ giải nén nó trước, còn system compression lưu cài đặt idle',
+    'ru': 'podbag system compress хранит файлы busybox в сжатом виде с zstd; контейнер, который использует этот образ, сначала распаковывает его, а system compression сохраняет настройку idle',
 }
 
 WORDS = {
@@ -82,6 +83,16 @@ WORDS = {
         'zstd': 'zstd, từng tệp',
         'compress': 'nén',
         'first': 'giải nén trước',
+        'container': 'run --rm',
+        'setting': 'image_compression = idle',
+    },
+    'ru': {
+        'commands': 'compress · df · decompress',
+        'files': 'образ · обычные файлы',
+        'compressed': 'Сжатое хранилище',
+        'zstd': 'zstd, по одному файлу',
+        'compress': 'сжатие',
+        'first': 'сначала распаковка',
         'container': 'run --rm',
         'setting': 'image_compression = idle',
     },

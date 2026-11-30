@@ -36,6 +36,11 @@
       "title": "Podbag Training · Đặt hosts và DNS cho container",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start hosts-and-dns.",
       "url": "https://podbag.dev/vi/blog/hosts-and-dns/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Настройте hosts и DNS для контейнера",
+      "guide": "Начните сессию командой podbag lab start hosts-and-dns.",
+      "url": "https://podbag.dev/ru/blog/hosts-and-dns/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取 busybox 镜像",
         "fil": "I-pull ang busybox image",
         "es": "Descarga la imagen busybox",
-        "vi": "Tải image busybox"
+        "vi": "Tải image busybox",
+        "ru": "Загрузите образ busybox"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "用 --add-host 添加主机名",
         "fil": "Magdagdag ng host name gamit ang --add-host",
         "es": "Añade un nombre de host con --add-host",
-        "vi": "Thêm tên máy bằng --add-host"
+        "vi": "Thêm tên máy bằng --add-host",
+        "ru": "Добавьте имя хоста с помощью --add-host"
       },
       "command": "podbag run --rm --add-host db.training:192.0.2.10 docker.io/library/busybox:1.37.0 cat /etc/hosts",
       "check": {
@@ -86,7 +93,8 @@
         "zh-CN": "带 DNS 设置运行容器",
         "fil": "Patakbuhin ang container na may DNS settings",
         "es": "Ejecuta un contenedor con ajustes de DNS",
-        "vi": "Chạy container với cài đặt DNS"
+        "vi": "Chạy container với cài đặt DNS",
+        "ru": "Запустите контейнер с настройками DNS"
       },
       "command": "podbag run -d --name dns-demo --dns 192.0.2.53 --dns-search training.example --dns-option ndots:2 docker.io/library/busybox:1.37.0 sleep 3600",
       "check": {
@@ -103,7 +111,8 @@
         "zh-CN": "查找 DNS 服务器",
         "fil": "Hanapin ang DNS server",
         "es": "Busca el servidor DNS",
-        "vi": "Tìm máy chủ DNS"
+        "vi": "Tìm máy chủ DNS",
+        "ru": "Найдите сервер DNS"
       },
       "command": "podbag exec dns-demo grep nameserver /etc/resolv.conf",
       "check": {
@@ -120,7 +129,8 @@
         "zh-CN": "查找搜索域",
         "fil": "Hanapin ang search domain",
         "es": "Busca el dominio de búsqueda",
-        "vi": "Tìm miền tìm kiếm"
+        "vi": "Tìm miền tìm kiếm",
+        "ru": "Найдите домен поиска"
       },
       "command": "podbag exec dns-demo grep search /etc/resolv.conf",
       "check": {
@@ -137,7 +147,8 @@
         "zh-CN": "查找 DNS 选项",
         "fil": "Hanapin ang DNS option",
         "es": "Busca la opción de DNS",
-        "vi": "Tìm tùy chọn DNS"
+        "vi": "Tìm tùy chọn DNS",
+        "ru": "Найдите параметр DNS"
       },
       "command": "podbag exec dns-demo grep options /etc/resolv.conf",
       "check": {
@@ -154,7 +165,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm -f dns-demo",
       "check": {
@@ -175,7 +187,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

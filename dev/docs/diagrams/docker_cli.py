@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Nakikipag-usap ang docker command sa Docker API na inihahain ng podbag; pinapatakbo nito ang container na web, na nagpa-publish ng 127.0.0.1:18106',
     'es': 'El comando docker habla con la API de Docker que sirve podbag; ejecuta el contenedor web, que publica 127.0.0.1:18106',
     'vi': 'Lệnh docker giao tiếp với Docker API do podbag phục vụ; nó chạy container web, container này công bố 127.0.0.1:18106',
+    'ru': 'Команда docker обращается к Docker API, который предоставляет podbag; она запускает контейнер web, который публикует 127.0.0.1:18106',
 }
 
 WORDS = {
@@ -56,6 +57,12 @@ WORDS = {
         'api_note': 'do podbag phục vụ',
         'sends': 'docker …',
         'desk': 'cổng, mở trang',
+    },
+    'ru': {
+        'api': 'Docker API',
+        'api_note': 'предоставляет podbag',
+        'sends': 'docker …',
+        'desk': 'порты, открыть страницу',
     },
 }
 

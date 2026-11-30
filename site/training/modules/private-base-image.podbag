@@ -37,6 +37,11 @@
       "title": "Podbag Training · Build từ image nền riêng tư",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start private-base-image.",
       "url": "https://podbag.dev/vi/blog/private-base-image/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Соберите образ на приватном базовом образе",
+      "guide": "Начните сессию командой podbag lab start private-base-image.",
+      "url": "https://podbag.dev/ru/blog/private-base-image/"
     }
   },
   "files": {
@@ -53,7 +58,8 @@
         "zh-CN": "拉取 busybox 镜像",
         "fil": "I-pull ang busybox image",
         "es": "Descarga la imagen busybox",
-        "vi": "Tải image busybox"
+        "vi": "Tải image busybox",
+        "ru": "Загрузите образ busybox"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -74,7 +80,8 @@
         "zh-CN": "运行需要登录的镜像仓库",
         "fil": "Patakbuhin ang registry na nangangailangan ng login",
         "es": "Ejecuta un registro que pide inicio de sesión",
-        "vi": "Chạy registry cần đăng nhập"
+        "vi": "Chạy registry cần đăng nhập",
+        "ru": "Запустите реестр, который требует входа"
       },
       "command": "podbag run -d --name registry -p 127.0.0.1:{port}:5000 -v ./auth:/auth:ro -e REGISTRY_AUTH=htpasswd -e REGISTRY_AUTH_HTPASSWD_REALM=Training -e REGISTRY_AUTH_HTPASSWD_PATH=/auth/htpasswd docker.io/library/registry:2.8.3",
       "check": {
@@ -91,7 +98,8 @@
         "zh-CN": "登录镜像仓库",
         "fil": "Mag-log in sa registry",
         "es": "Inicia sesión en el registro",
-        "vi": "Đăng nhập vào registry"
+        "vi": "Đăng nhập vào registry",
+        "ru": "Войдите в реестр"
       },
       "command": "podbag login 127.0.0.1:{port} -u training -p podbag-training",
       "check": {
@@ -108,7 +116,8 @@
         "zh-CN": "把 busybox 标记为基础镜像",
         "fil": "Lagyan ng tag ang busybox bilang base image",
         "es": "Etiqueta busybox como imagen base",
-        "vi": "Gắn tag image nền cho busybox"
+        "vi": "Gắn tag image nền cho busybox",
+        "ru": "Пометьте busybox тегом базового образа"
       },
       "command": "podbag tag docker.io/library/busybox:1.37.0 127.0.0.1:{port}/training/base:1",
       "check": {
@@ -125,7 +134,8 @@
         "zh-CN": "推送基础镜像",
         "fil": "I-push ang base image",
         "es": "Sube la imagen base",
-        "vi": "Đẩy image nền lên"
+        "vi": "Đẩy image nền lên",
+        "ru": "Отправьте базовый образ"
       },
       "command": "podbag push 127.0.0.1:{port}/training/base:1",
       "check": {
@@ -142,7 +152,8 @@
         "zh-CN": "删除本地基础镜像",
         "fil": "Burahin ang lokal na base image",
         "es": "Elimina la imagen base local",
-        "vi": "Xóa image nền cục bộ"
+        "vi": "Xóa image nền cục bộ",
+        "ru": "Удалите локальный базовый образ"
       },
       "command": "podbag rmi 127.0.0.1:{port}/training/base:1",
       "check": {
@@ -163,7 +174,8 @@
         "zh-CN": "基于私有基础镜像构建",
         "fil": "Mag-build sa pribadong base image",
         "es": "Construye sobre la imagen base privada",
-        "vi": "Build trên image nền riêng tư"
+        "vi": "Build trên image nền riêng tư",
+        "ru": "Соберите образ на приватном базовом образе"
       },
       "command": "podbag build --build-arg BASE=127.0.0.1:{port}/training/base:1 -t hello-app:1 app",
       "check": {
@@ -180,7 +192,8 @@
         "zh-CN": "运行新镜像",
         "fil": "Patakbuhin ang bagong image",
         "es": "Ejecuta la imagen nueva",
-        "vi": "Chạy image mới"
+        "vi": "Chạy image mới",
+        "ru": "Запустите новый образ"
       },
       "command": "podbag run --rm hello-app:1",
       "check": {
@@ -197,7 +210,8 @@
         "zh-CN": "退出镜像仓库",
         "fil": "Mag-log out sa registry",
         "es": "Cierra la sesión del registro",
-        "vi": "Đăng xuất khỏi registry"
+        "vi": "Đăng xuất khỏi registry",
+        "ru": "Выйдите из реестра"
       },
       "command": "podbag logout 127.0.0.1:{port}",
       "check": {
@@ -214,7 +228,8 @@
         "zh-CN": "删除镜像仓库",
         "fil": "Burahin ang registry",
         "es": "Elimina el registro",
-        "vi": "Xóa registry"
+        "vi": "Xóa registry",
+        "ru": "Удалите реестр"
       },
       "command": "podbag rm -f registry",
       "check": {
@@ -235,7 +250,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

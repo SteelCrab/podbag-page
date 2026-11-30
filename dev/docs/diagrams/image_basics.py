@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Kinukuha ng terminal ang busybox:1.37.0, binibigyan ito ng pangalawang pangalan na my-busybox:1 at nagpapatakbo ng container mula sa pangalang iyon; pagkatapos, inaalis nito ang dalawang pangalan',
     'es': 'La terminal descarga busybox:1.37.0, le da un segundo nombre my-busybox:1 y ejecuta un contenedor con ese nombre; después elimina los dos nombres',
     'vi': 'Terminal kéo busybox:1.37.0, đặt thêm tên my-busybox:1 và chạy container từ tên đó; sau đó xóa cả hai tên',
+    'ru': 'Терминал загружает busybox:1.37.0, даёт ему второе имя my-busybox:1 и запускает контейнер по этому имени; затем удаляет оба имени',
 }
 
 WORDS = {
@@ -63,6 +64,13 @@ WORDS = {
         'from_hub': 'image · từ docker.io',
         'same_image': 'tên khác, cùng image',
         'once': 'bị xóa khi kết thúc',
+    },
+    'ru': {
+        'pull': 'pull',
+        'tag': 'tag',
+        'from_hub': 'образ · из docker.io',
+        'same_image': 'другое имя, тот же образ',
+        'once': 'удаляется после завершения',
     },
 }
 

@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Gumagawa at naglilista ang terminal ng volume na my-api sa practice session; tinitingnan at binubura ito ng Podbag Desktop o ng TUI',
     'es': 'La terminal crea y lista el volumen my-api en la sesión de práctica; Podbag Desktop o la TUI lo revisa y lo elimina',
     'vi': 'Terminal tạo và liệt kê volume my-api trong phiên thực hành; Podbag Desktop hoặc TUI xem và xóa nó',
+    'ru': 'Терминал создаёт том my-api в учебной сессии и выводит его в списке; Podbag Desktop или TUI просматривает и удаляет его',
 }
 
 

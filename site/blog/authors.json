@@ -8,6 +8,7 @@
     "zh-CN": {"name": "podbag 团队", "bio": "开发 podbag 的人。我们写版本发布、podbag 的工作原理和实训。欢迎在 <a href=\"https://github.com/SteelCrab/podbag/issues\">GitHub</a> 上留言。"},
     "fil": {"name": "Ang podbag team", "bio": "Ang mga gumagawa ng podbag. Nagsusulat kami tungkol sa mga release, kung paano gumagana ang podbag, at mga pagsasanay. Kausapin kami sa <a href=\"https://github.com/SteelCrab/podbag/issues\">GitHub</a>."},
     "es": {"name": "El equipo de podbag", "bio": "Las personas que hacen podbag. Escribimos sobre versiones, cómo funciona podbag y formación práctica. Escríbenos en <a href=\"https://github.com/SteelCrab/podbag/issues\">GitHub</a>."},
-    "vi": {"name": "Nhóm podbag", "bio": "Những người làm ra podbag. Chúng tôi viết về các bản phát hành, cách podbag hoạt động và các bài thực hành. Trao đổi với chúng tôi trên <a href=\"https://github.com/SteelCrab/podbag/issues\">GitHub</a>."}
+    "vi": {"name": "Nhóm podbag", "bio": "Những người làm ra podbag. Chúng tôi viết về các bản phát hành, cách podbag hoạt động và các bài thực hành. Trao đổi với chúng tôi trên <a href=\"https://github.com/SteelCrab/podbag/issues\">GitHub</a>."},
+    "ru": {"name": "Команда podbag", "bio": "Люди, которые делают podbag. Мы пишем о релизах, о том, как работает podbag, и о практическом обучении. Пишите нам на <a href=\"https://github.com/SteelCrab/podbag/issues\">GitHub</a>."}
   }
 }

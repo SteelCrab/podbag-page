@@ -48,13 +48,16 @@ from comparisons import Metric, Reading, picker
 HERE = Path(__file__).resolve().parent
 CATEGORIES = ["announcements", "engineering", "benchmarks", "how-to"]
 LOCALES = {"en": "en_US", "ko": "ko_KR", "ja": "ja_JP", "zh-CN": "zh_CN", "fil": "fil_PH",
-           "es": "es_ES", "vi": "vi_VN"}
+           "es": "es_ES", "vi": "vi_VN", "ru": "ru_RU"}
 MONTHS = {
     "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
     "fil": ("Enero Pebrero Marso Abril Mayo Hunyo Hulyo Agosto Setyembre Oktubre Nobyembre "
             "Disyembre").split(),
     "es": ("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre "
            "diciembre").split(),
+    # Russian dates take the genitive: «20 ноября 2026 г.».
+    "ru": ("января февраля марта апреля мая июня июля августа сентября октября ноября "
+           "декабря").split(),
 }
 
 
@@ -71,6 +74,8 @@ def format_date(day, lang):
         return f"{d} de {MONTHS['es'][m - 1]} de {y}"
     if lang == "vi":
         return f"{d} tháng {m}, {y}"
+    if lang == "ru":
+        return f"{d} {MONTHS['ru'][m - 1]} {y} г."
     return f"{d} {MONTHS['en'][m - 1]} {y}"
 
 
@@ -88,7 +93,7 @@ IMAGE = re.compile(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)')
 LINK = re.compile(r'\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)')
 COMPARE = re.compile(r"^<!-- compare-(columns|rows): ([a-z ]+) -->$")
 NUMBER = re.compile(r"\{\{n:(\d+(?:\.\d+)?)\}\}")
-SEPARATORS = {"es": (".", ","), "vi": (".", ",")}
+SEPARATORS = {"es": (".", ","), "vi": (".", ","), "ru": ("\u00a0", ",")}
 # Lines of one paragraph join without a space in these languages.
 NO_SPACES = {"ja", "zh-CN"}
 
@@ -112,6 +117,7 @@ CODE_LABELS = {
     "fil": ("Terminal", "Code"),
     "es": ("Terminal", "Código"),
     "vi": ("Dòng lệnh", "Mã"),
+    "ru": ("Терминал", "Код"),
 }
 
 

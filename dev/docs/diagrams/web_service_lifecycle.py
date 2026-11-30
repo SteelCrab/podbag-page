@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Isinusulat ng site-v1 ang page sa volume na site-data at pinapalitan ito ng site-v2, na naghahain ng parehong page sa 127.0.0.1:18081',
     'es': 'site-v1 escribe la página en el volumen site-data y site-v2 lo sustituye y sirve la misma página en 127.0.0.1:18081',
     'vi': 'site-v1 ghi trang web vào volume site-data rồi được thay bằng site-v2; site-v2 phục vụ cùng trang đó tại 127.0.0.1:18081',
+    'ru': 'site-v1 записывает страницу в том site-data, затем его заменяет site-v2, который отдаёт ту же страницу на 127.0.0.1:18081',
 }
 
 

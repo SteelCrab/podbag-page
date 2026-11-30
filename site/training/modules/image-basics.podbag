@@ -36,6 +36,11 @@
       "title": "Podbag Training · Kéo, gắn tag và xóa image",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start image-basics.",
       "url": "https://podbag.dev/vi/blog/image-basics/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Загрузите образ, добавьте тег и удалите образ",
+      "guide": "Начните сессию командой podbag lab start image-basics.",
+      "url": "https://podbag.dev/ru/blog/image-basics/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga una imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "列出镜像",
         "fil": "Ilista ang mga image",
         "es": "Muestra la lista de imágenes",
-        "vi": "Xem danh sách image"
+        "vi": "Xem danh sách image",
+        "ru": "Выведите список образов"
       },
       "command": "podbag images",
       "check": {
@@ -86,7 +93,8 @@
         "zh-CN": "给镜像起一个新名称",
         "fil": "Bigyan ng bagong pangalan ang image",
         "es": "Da a la imagen un nombre nuevo",
-        "vi": "Đặt tên mới cho image"
+        "vi": "Đặt tên mới cho image",
+        "ru": "Дайте образу новое имя"
       },
       "command": "podbag tag docker.io/library/busybox:1.37.0 my-busybox:1",
       "check": {
@@ -103,7 +111,8 @@
         "zh-CN": "用新名称运行容器",
         "fil": "Magpatakbo ng container gamit ang bagong pangalan",
         "es": "Ejecuta un contenedor con el nombre nuevo",
-        "vi": "Chạy container bằng tên mới"
+        "vi": "Chạy container bằng tên mới",
+        "ru": "Запустите контейнер по новому имени"
       },
       "command": "podbag run --rm my-busybox:1 echo Hello from my-busybox",
       "check": {
@@ -120,7 +129,8 @@
         "zh-CN": "删除新名称",
         "fil": "Burahin ang bagong pangalan",
         "es": "Elimina el nombre nuevo",
-        "vi": "Xóa tên mới"
+        "vi": "Xóa tên mới",
+        "ru": "Удалите новое имя"
       },
       "command": "podbag rmi my-busybox:1",
       "check": {
@@ -141,7 +151,8 @@
         "zh-CN": "确认原来的镜像还在",
         "fil": "Tiyaking nandoon pa ang orihinal na image",
         "es": "Comprueba que la imagen original sigue ahí",
-        "vi": "Kiểm tra image gốc vẫn còn"
+        "vi": "Kiểm tra image gốc vẫn còn",
+        "ru": "Убедитесь, что исходный образ остался"
       },
       "command": "podbag images",
       "check": {
@@ -158,7 +169,8 @@
         "zh-CN": "删除镜像",
         "fil": "Burahin ang image",
         "es": "Elimina la imagen",
-        "vi": "Xóa image"
+        "vi": "Xóa image",
+        "ru": "Удалите образ"
       },
       "command": "podbag rmi docker.io/library/busybox:1.37.0",
       "check": {
@@ -179,7 +191,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

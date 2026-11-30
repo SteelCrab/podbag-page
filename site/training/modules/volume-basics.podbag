@@ -56,6 +56,14 @@
         "title": "Volume là gì?",
         "text": "Volume là nơi lưu tệp độc lập với container. Trong ví dụ này, app-a lưu note.txt vào volume my-api. Sau khi xóa app-a, container mới app-b gắn cùng volume và đọc lại tệp. Nếu xóa chính volume đó, các tệp bên trong cũng sẽ bị xóa."
       }
+    },
+    "ru": {
+      "title": "Практика · Управляйте томом в CLI и GUI",
+      "guide": "Введите эту команду в приглашении volume-lab. podbag volume create my-api\nВ разделе «Учебные тома» выберите my-api, чтобы посмотреть его имя и путь хранения.\nВыберите «Удалить» для my-api. Проверьте имя в диалоге и подтвердите.\nСнова выведите список томов в учебной оболочке. podbag volume ls\nВыйдите из учебной оболочки, чтобы очистить её временное хранилище. exit",
+      "intro": {
+        "title": "Что такое том?",
+        "text": "Том хранит файлы отдельно от контейнера. Здесь app-a сохраняет note.txt в томе my-api. После удаления app-a новый контейнер app-b подключает тот же том и читает файл. Удаление самого тома удаляет его файлы."
+      }
     }
   },
   "animation": {

@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Sinisimulan ulit ng podbag __restart ang job nang tatlong beses pagkatapos itong mabigo, at sinisimulan ulit ang app pagkatapos ng bawat paglabas hanggang sa podbag stop',
     'es': 'podbag __restart vuelve a iniciar job tres veces después de que falla, e inicia app de nuevo después de cada salida hasta podbag stop',
     'vi': 'podbag __restart chạy lại job ba lần sau khi nó lỗi, và chạy lại app sau mỗi lần thoát cho đến khi có podbag stop',
+    'ru': 'podbag __restart трижды перезапускает job после сбоя, а app перезапускает после каждого выхода до podbag stop',
 }
 
 WORDS = {
@@ -56,6 +57,12 @@ WORDS = {
         'until_stop': 'đến khi stop',
         'stopped': 'đã dừng',
         'starts_again': 'chạy lại',
+    },
+    'ru': {
+        'three': '3 раза',
+        'until_stop': 'до stop',
+        'stopped': 'остановлен',
+        'starts_again': 'запускает снова',
     },
 }
 

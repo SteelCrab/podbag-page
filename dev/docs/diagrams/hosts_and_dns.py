@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Isinusulat ng podbag run --add-host ang db.training sa /etc/hosts ng container; isinusulat ng --dns, --dns-search at --dns-option ang mga linyang nameserver, search at options sa /etc/resolv.conf ng dns-demo',
     'es': 'podbag run --add-host escribe db.training en el /etc/hosts del contenedor; --dns, --dns-search y --dns-option escriben las líneas nameserver, search y options del /etc/resolv.conf de dns-demo',
     'vi': 'podbag run --add-host ghi db.training vào /etc/hosts của container; --dns, --dns-search và --dns-option ghi các dòng nameserver, search và options trong /etc/resolv.conf của dns-demo',
+    'ru': 'podbag run --add-host записывает db.training в /etc/hosts контейнера; --dns, --dns-search и --dns-option записывают строки nameserver, search и options в /etc/resolv.conf контейнера dns-demo',
 }
 
 WORDS = {
@@ -22,6 +23,7 @@ WORDS = {
     'fil': {'commands': 'podbag run · exec · rm'},
     'es': {'commands': 'podbag run · exec · rm'},
     'vi': {'commands': 'podbag run · exec · rm'},
+    'ru': {'commands': 'podbag run · exec · rm'},
 }
 
 

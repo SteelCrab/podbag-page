@@ -8,6 +8,10 @@
     "ko": {
       "title": "Podbag Training · 이름으로 컨테이너 두 개 연결하기",
       "guide": "podbag lab start container-network 명령으로 실습을 시작합니다."
+    },
+    "ru": {
+      "title": "Обучение Podbag · Соедините два контейнера по имени",
+      "guide": "Начните сессию командой podbag lab start container-network."
     }
   }
 }

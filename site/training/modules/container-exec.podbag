@@ -36,6 +36,11 @@
       "title": "Podbag Training · Chạy lệnh bên trong container",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start container-exec.",
       "url": "https://podbag.dev/vi/blog/container-exec/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Выполните команды внутри контейнера",
+      "guide": "Начните сессию командой podbag lab start container-exec.",
+      "url": "https://podbag.dev/ru/blog/container-exec/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "带环境变量运行容器",
         "fil": "Patakbuhin ang container na may environment variable",
         "es": "Ejecuta un contenedor con una variable de entorno",
-        "vi": "Chạy container với một biến môi trường"
+        "vi": "Chạy container với một biến môi trường",
+        "ru": "Запустите контейнер с переменной окружения"
       },
       "command": "podbag run -d --name app -e GREETING=hello docker.io/library/busybox:1.37.0 sleep 3600",
       "check": {
@@ -86,7 +93,8 @@
         "zh-CN": "查看容器详情",
         "fil": "Tingnan ang detalye ng container",
         "es": "Consulta los detalles del contenedor",
-        "vi": "Xem chi tiết container"
+        "vi": "Xem chi tiết container",
+        "ru": "Изучите сведения о контейнере"
       },
       "command": "podbag inspect app",
       "check": {
@@ -103,7 +111,8 @@
         "zh-CN": "在容器内打印变量",
         "fil": "Ipakita ang variable sa loob ng container",
         "es": "Muestra la variable dentro del contenedor",
-        "vi": "In biến bên trong container"
+        "vi": "In biến bên trong container",
+        "ru": "Выведите переменную внутри контейнера"
       },
       "command": "podbag exec app printenv GREETING",
       "check": {
@@ -120,7 +129,8 @@
         "zh-CN": "只给一个命令设置变量",
         "fil": "Bigyan ng sariling variable ang isang command",
         "es": "Da una variable solo a un comando",
-        "vi": "Đặt biến riêng cho một lệnh"
+        "vi": "Đặt biến riêng cho một lệnh",
+        "ru": "Задайте отдельной команде свою переменную"
       },
       "command": "podbag exec -e MODE=debug app printenv MODE",
       "check": {
@@ -137,7 +147,8 @@
         "zh-CN": "列出容器中的文件",
         "fil": "Ilista ang mga file sa container",
         "es": "Lista los archivos del contenedor",
-        "vi": "Liệt kê tệp trong container"
+        "vi": "Liệt kê tệp trong container",
+        "ru": "Выведите список файлов в контейнере"
       },
       "command": "podbag exec app ls /etc",
       "check": {
@@ -154,7 +165,8 @@
         "zh-CN": "用 shell 命令写入文件",
         "fil": "Sumulat ng file gamit ang shell command",
         "es": "Escribe un archivo con un comando de shell",
-        "vi": "Ghi tệp bằng lệnh shell"
+        "vi": "Ghi tệp bằng lệnh shell",
+        "ru": "Запишите файл командой оболочки"
       },
       "command": "podbag exec app sh -c 'echo \"Written by exec\" > /tmp/note.txt && ls /tmp'",
       "check": {
@@ -171,7 +183,8 @@
         "zh-CN": "读回文件",
         "fil": "Basahin muli ang file",
         "es": "Vuelve a leer el archivo",
-        "vi": "Đọc lại tệp"
+        "vi": "Đọc lại tệp",
+        "ru": "Прочитайте файл обратно"
       },
       "command": "podbag exec app cat /tmp/note.txt",
       "check": {
@@ -188,7 +201,8 @@
         "zh-CN": "在另一个文件夹中运行命令",
         "fil": "Magpatakbo ng command sa ibang folder",
         "es": "Ejecuta un comando en otra carpeta",
-        "vi": "Chạy lệnh trong thư mục khác"
+        "vi": "Chạy lệnh trong thư mục khác",
+        "ru": "Выполните команду в другой папке"
       },
       "command": "podbag exec -w /tmp app ls",
       "check": {
@@ -205,7 +219,8 @@
         "zh-CN": "删除正在运行的容器",
         "fil": "Burahin ang tumatakbong container",
         "es": "Elimina el contenedor en ejecución",
-        "vi": "Xóa container đang chạy"
+        "vi": "Xóa container đang chạy",
+        "ru": "Удалите работающий контейнер"
       },
       "command": "podbag rm -f app",
       "check": {
@@ -226,7 +241,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

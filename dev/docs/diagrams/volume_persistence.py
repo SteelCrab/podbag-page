@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Isinusulat ng app-a ang note.txt sa volume na training-data at binabasa ito ng app-b; nananatili ang volume pagkatapos maalis ang dalawang container',
     'es': 'app-a escribe note.txt en el volumen training-data y app-b lo lee; el volumen sigue ahí después de eliminar los dos contenedores',
     'vi': 'app-a ghi note.txt vào volume training-data và app-b đọc tệp đó; volume vẫn còn sau khi cả hai container bị xóa',
+    'ru': 'app-a записывает note.txt в том training-data, а app-b читает его; том остаётся после удаления обоих контейнеров',
 }
 
 

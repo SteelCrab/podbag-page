@@ -36,6 +36,11 @@
       "title": "Podbag Training · Khởi động lại container khi nó dừng",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start restart-policies.",
       "url": "https://podbag.dev/vi/blog/restart-policies/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Перезапускайте остановившиеся контейнеры",
+      "guide": "Начните сессию командой podbag lab start restart-policies.",
+      "url": "https://podbag.dev/ru/blog/restart-policies/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "用 on-failure 运行会失败的任务",
         "fil": "Patakbuhin ang pumapalyang job gamit ang on-failure",
         "es": "Ejecuta una tarea que falla con on-failure",
-        "vi": "Chạy tác vụ bị lỗi với on-failure"
+        "vi": "Chạy tác vụ bị lỗi với on-failure",
+        "ru": "Запустите сбойное задание с политикой on-failure"
       },
       "command": "podbag run -d --name job --restart on-failure:3 docker.io/library/busybox:1.37.0 sh -c 'echo try; exit 1'",
       "check": {
@@ -87,7 +94,8 @@
         "zh-CN": "用 inspect 查看重启次数",
         "fil": "Bilangin ang mga restart gamit ang inspect",
         "es": "Cuenta los reinicios con inspect",
-        "vi": "Đếm số lần khởi động lại bằng inspect"
+        "vi": "Đếm số lần khởi động lại bằng inspect",
+        "ru": "Посчитайте перезапуски с помощью inspect"
       },
       "command": "podbag inspect job",
       "check": {
@@ -104,7 +112,8 @@
         "zh-CN": "在日志中查看每次尝试",
         "fil": "Tingnan ang bawat subok sa logs",
         "es": "Mira cada intento en los registros",
-        "vi": "Xem mọi lần thử trong nhật ký"
+        "vi": "Xem mọi lần thử trong nhật ký",
+        "ru": "Посмотрите каждую попытку в журналах"
       },
       "command": "podbag logs job",
       "check": {
@@ -125,7 +134,8 @@
         "zh-CN": "删除任务",
         "fil": "Burahin ang job",
         "es": "Elimina la tarea",
-        "vi": "Xóa tác vụ"
+        "vi": "Xóa tác vụ",
+        "ru": "Удалите задание"
       },
       "command": "podbag rm job",
       "check": {
@@ -146,7 +156,8 @@
         "zh-CN": "用 always 运行容器",
         "fil": "Patakbuhin ang container gamit ang always",
         "es": "Ejecuta un contenedor con always",
-        "vi": "Chạy container với always"
+        "vi": "Chạy container với always",
+        "ru": "Запустите контейнер с политикой always"
       },
       "command": "podbag run -d --name app --restart always docker.io/library/busybox:1.37.0 sh -c 'echo start; sleep 2'",
       "check": {
@@ -164,7 +175,8 @@
         "zh-CN": "停止容器",
         "fil": "Ihinto ang container",
         "es": "Detén el contenedor",
-        "vi": "Dừng container"
+        "vi": "Dừng container",
+        "ru": "Остановите контейнер"
       },
       "command": "podbag stop app",
       "check": {
@@ -185,7 +197,8 @@
         "zh-CN": "确认它保持停止",
         "fil": "Tingnan na nananatili itong nakahinto",
         "es": "Comprueba que sigue detenido",
-        "vi": "Xem container vẫn dừng"
+        "vi": "Xem container vẫn dừng",
+        "ru": "Убедитесь, что он остаётся остановленным"
       },
       "command": "podbag ps -a",
       "check": {
@@ -202,7 +215,8 @@
         "zh-CN": "再次启动容器",
         "fil": "Simulan muli ang container",
         "es": "Inicia el contenedor otra vez",
-        "vi": "Khởi động lại container"
+        "vi": "Khởi động lại container",
+        "ru": "Снова запустите контейнер"
       },
       "command": "podbag start app",
       "check": {
@@ -223,7 +237,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm -f app",
       "check": {
@@ -244,7 +259,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {
