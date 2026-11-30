@@ -882,6 +882,24 @@ class Built(unittest.TestCase):
                               f'href="https://podbag.dev/{self.site.path_of(other)}training/{kind}/">',
                               html)
 
+    def test_documentation_language_switch_stays_on_topic(self):
+        for topic, (code, _) in itertools.product(("", "start/", "gui/", "cli/", "tui/", "reference/"),
+                                                  self.site.LANGS):
+            with self.subTest(lang=code, topic=topic):
+                path = f"{self.site.path_of(code)}docs/{topic}"
+                page = self.out / path / "index.html"
+                html = page.read_text()
+                self.assertIn(f'<html lang="{code}"', html)
+                self.assertIn(f'<link rel="canonical" href="{self.site.URL}{path}">', html)
+                menu = html.split('<div id="langs" popover>', 1)[1].split("</div>", 1)[0]
+                for other, _ in self.site.LANGS:
+                    destination = f"{self.site.path_of(other)}docs/{topic}"
+                    self.assertIn(f'<link rel="alternate" hreflang="{other}" '
+                                  f'href="{self.site.URL}{destination}">', html)
+                    target = re.search(rf'<a href="([^"]+)" hreflang="{other}"', menu)
+                    self.assertIsNotNone(target)
+                    self.assertEqual((page.parent / target[1]).resolve(), (self.out / destination).resolve())
+
     def test_no_broken_links(self):
         problems, _ = check_links.check(self.out)
         self.assertEqual(problems, [])

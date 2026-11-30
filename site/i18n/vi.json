@@ -164,7 +164,6 @@
   "guide_outline": "Trên trang này",
   "guide_practice": "Thực hành với Training",
   "guide_reference_lead": "Tài liệu tham khảo theo mã nguồn dùng để tạo trang web này.",
-  "guide_languages": "Hướng dẫn có bản tiếng Anh và tiếng Hàn.",
   "docs_title": "Tài liệu",
   "doc_training": "<a href=\"training/\">Thực hành</a>: các mô-đun thực hành, và hướng dẫn cho Podbag Desktop và TUI.",
   "doc_arch": "<a href=\"https://github.com/SteelCrab/podbag/blob/main/docs/architecture.md\">Kiến trúc</a>: podbag khác Docker thế nào, và còn thiếu ở đâu.",

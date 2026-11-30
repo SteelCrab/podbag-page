@@ -164,7 +164,6 @@
   "guide_outline": "On this page",
   "guide_practice": "Practice what you learned",
   "guide_reference_lead": "The technical reference follows the source used to build this website.",
-  "guide_languages": "The user guides are available in English and Korean.",
   "docs_title": "Documentation",
   "doc_training": "<a href=\"training/\">Training</a>: hands-on modules, and guides for Podbag Desktop and the TUI.",
   "doc_arch": "<a href=\"https://github.com/SteelCrab/podbag/blob/main/docs/architecture.md\">Architecture</a>: how podbag differs from Docker, and where it is still behind.",

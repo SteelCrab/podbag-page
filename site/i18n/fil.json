@@ -164,7 +164,6 @@
   "guide_outline": "Sa pahinang ito",
   "guide_practice": "Magsanay sa Training",
   "guide_reference_lead": "Sinusundan ng sanggunian ang source na ginamit sa pagbuo ng site.",
-  "guide_languages": "May mga gabay sa English at Korean.",
   "docs_title": "Dokumentasyon",
   "doc_training": "<a href=\"training/\">Pagsasanay</a>: mga hands-on na module, at mga gabay para sa Podbag Desktop at sa TUI.",
   "doc_arch": "<a href=\"https://github.com/SteelCrab/podbag/blob/main/docs/architecture.md\">Arkitektura</a>: paano naiiba ang podbag sa Docker, at saan pa ito kulang.",

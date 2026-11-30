@@ -1,0 +1,58 @@
+本指南适用于 Podbag 0.4.0。先运行并停止一个容器。
+
+## 选择操作方式 {#choose}
+
+| 方式 | 在哪里操作 | 适合的任务 |
+|---|---|---|
+| [桌面应用 (GUI)](/docs/gui/) | Podbag 窗口 | 用按钮和表单管理容器。 |
+| [命令行 (CLI)](/docs/cli/) | 系统终端 | 执行命令，用脚本重复操作。 |
+| [终端界面 (TUI)](/docs/tui/) | `podbag tui` | 用键盘或鼠标浏览和管理资源。 |
+
+**镜像**包含运行应用所需的文件。**容器**是根据镜像创建的运行环境。删除容器后，**卷**继续保存文件。**网络**让容器之间可以通信。
+
+## 安装 Podbag {#install}
+
+- **Linux** 用户可以从[安装页面](/#install)下载与发行版匹配的软件包。引擎需要 Linux 5.12 或更高版本和 cgroup v2。安装后运行 `podbag check` 检查运行条件。
+- **macOS** 用户选择 Apple 芯片或 Intel 对应的 DMG。将应用移到「应用程序」文件夹。如果首次启动被阻止，请在「系统设置 → 隐私与安全性」中为 Podbag 选择「仍要打开」。容器在 Linux 虚拟机中运行。
+- **Windows** 支持处于实验阶段。以管理员身份打开 PowerShell，运行 `wsl --install` 后重启。选择与 CPU 对应的 MSI 或可执行文件。如果将文件改名为 `podbag.exe`，在文件所在目录运行 `.\podbag.exe --version`。
+
+在 Linux 或 macOS 上只安装 CLI 时，运行以下命令。安装桌面应用后，也可以在 **设置 → 终端命令** 中添加 `podbag`。
+
+```sh
+curl -fsSL https://podbag.dev/install.sh | sh
+podbag --version
+```
+
+## 运行第一个容器 {#first-container}
+
+在 **GUI** 中打开 **容器 → 运行容器**。镜像填写 `nginx:alpine`，名称填写 `podbag-web`。将主机端口 `8080` 映射到容器端口 `80`。运行后打开详情确认端口，然后在浏览器访问 [localhost:8080](http://localhost:8080/)。完成后停止并删除该容器。
+
+在 **CLI** 中运行以下命令。此示例的端口只允许从本机访问。
+
+```sh
+podbag run -d --name podbag-web -p 127.0.0.1:8080:80 nginx:alpine
+podbag ps
+curl -I http://localhost:8080/
+podbag logs podbag-web
+```
+
+检查页面和日志后，停止并删除示例容器。
+
+```sh
+podbag stop podbag-web
+podbag rm podbag-web
+```
+
+使用 **TUI** 时，先执行 CLI 示例的第一行，再运行 `podbag tui`。按 `1` 打开容器列表并选中 `podbag-web`。按 `Enter` 查看详情，按 `l` 查看日志，按 `x` 停止，按 `d` 删除。按 `?` 查看快捷键。
+
+## 在不同界面查看相同资源 {#engine}
+
+在 GUI 或 TUI 顶部确认选中的引擎。`podbag ps` 查询 Podbag 引擎。应用连接 Docker 等其他引擎时，会显示那个引擎的资源。用 `podbag engine status` 查看应用选中的引擎。
+
+`docker` 命令有独立的连接目标。用 `podbag system docker status` 查看。切换与恢复方法见 [CLI 指南](/docs/cli/#docker)。
+
+## 接下来 {#next}
+
+- 如果主机端口已被占用，换一个端口并打开新地址。
+- 如果容器立刻退出，用 `podbag ps -a` 查看状态，再用 `podbag logs <名称>` 查看输出。
+- 通过[容器基础](/blog/container-basics/)练习。实训使用独立的工作环境。

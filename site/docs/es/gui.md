@@ -1,0 +1,63 @@
+Podbag Desktop permite gestionar contenedores, imágenes, volúmenes, redes y Kubernetes. Esta guía corresponde a Podbag 0.4.0.
+
+![Lista de contenedores, motor y barra lateral de Podbag Desktop](/home/desktop-es-light.png)
+
+## Ventana y motor {#workspace}
+
+- Abre páginas desde la barra lateral. Cada lista tiene un campo de búsqueda y un botón para actualizar. Usa los botones Atrás y Adelante de la barra superior para recorrer el historial. Pulsa `Command+K` en macOS o `Ctrl+K` en Linux y Windows para ir a la búsqueda.
+- Arrastra el borde de la barra lateral para ajustar su ancho. Haz doble clic en el borde para restablecerlo. Usa el botón de la barra superior, `Control+Command+S` en macOS o `Ctrl+B` en Linux y Windows para plegar o desplegar la barra.
+- En **Ajustes → Motor**, elige Podbag, Docker, Podman, Kiri, un contexto de Docker o un socket. La TUI usa el mismo motor guardado. Las acciones disponibles dependen de ese motor.
+- Abre la ventana desde la bandeja o la barra de menús de macOS. Allí ves el estado del motor y cuántos contenedores están en ejecución. Cuando cierras la ventana, la aplicación deja de consultar el motor. Elige Salir para cerrarla por completo. La barra de estado muestra la versión del motor, las novedades y el comando de terminal. Abre Ajustes con `Command+,` o `Ctrl+,`.
+
+## Ejecuta y gestiona contenedores {#containers}
+
+1. Abre **Contenedores → Ejecutar un contenedor**. También puedes pulsar **Ejecutar** en una imagen.
+2. Introduce una referencia como `nginx:alpine`. Añade un nombre y puertos TCP o UDP si hacen falta. Deja vacío el puerto local para que el motor escoja uno.
+3. En **Más opciones**, define variables de entorno, el comando, la política de reinicio o la eliminación al salir. Monta un volumen con nombre o una ruta absoluta del equipo en una ruta del contenedor. Marca solo lectura si procede.
+4. Inicia el contenedor. Si falta la imagen, la aplicación la descarga y después abre los detalles y los registros.
+
+Usa la lista para iniciar, detener, reiniciar o eliminar contenedores. En motores compatibles también puedes pausar, reanudar, cambiar el nombre y consultar el uso de recursos o los procesos. Abre los detalles para ver registros en directo, configuración y puertos publicados. Desde la vista de puertos puedes abrir la página web. **Abrir shell** ejecuta `sh` dentro del contenedor. Antes de borrar recursos en bloque, revisa el motor y la selección.
+
+## Imágenes y registros de imágenes {#images}
+
+- Abre **Imágenes → Descargar imagen**. Usa `Command+Shift+P` en macOS o `Ctrl+Shift+P` en Linux y Windows. Si el motor permite buscar en Docker Hub, elige un resultado y una etiqueta. También puedes introducir una referencia como `ghcr.io/owner/app:1` o elegir un registro predefinido.
+- Pulsa **Iniciar sesión** e introduce un usuario y una contraseña o un token. En ECR, Google Artifact Registry y ACR, usa el comando de acceso indicado. Para un registro privado, indica servidor y puerto si hace falta.
+- Con Podbag seleccionado, abre **Importar de Docker** para copiar imágenes con etiqueta desde Docker local.
+- Abre una imagen para ver sus detalles, tamaño y estado de compresión. Puedes ejecutarla o eliminarla. Configura la compresión automática en **Ajustes → Motor**.
+- Instala Trivy y abre **Seguridad → Analizar imagen** para consultar paquetes y vulnerabilidades. El primer análisis y las actualizaciones de la base de datos necesitan red. [Detalles del análisis](/docs/reference/#image-security-analysis)
+
+## Volúmenes y redes {#storage}
+
+- Abre **Volúmenes → Crear volumen** y asígnale un nombre. Desde la lista puedes inspeccionarlo o eliminarlo. Antes de borrarlo, comprueba qué contenedores lo usan.
+- En **Redes**, consulta los nombres, los controladores y las conexiones. Puedes eliminar las redes sin uso.
+- En **Ajustes → Red**, configura el puente predeterminado y el DNS integrado del motor Podbag. [Detalles de red](/docs/reference/#desktop-network-settings)
+
+## Kubernetes y migración {#kubernetes}
+
+Instala `kubectl` en el equipo. En **Kubernetes**, elige un contexto y un espacio de nombres. Consulta Pods, Services, Deployments y PVC. Abre un recurso para ver su JSON. En OpenShift también aparecen las Routes.
+
+Instala `kind`, `kubectl` y la CLI de Docker para crear un **Clúster local**. Restablecer o quitar el clúster elimina sus cargas y datos. [Requisitos por plataforma](/docs/reference/#local-development-cluster)
+
+En **Migrar**, elige motor o Kubernetes. Selecciona el origen, el recurso y el destino. Al terminar, comprueba la verificación del destino. Entre motores puedes copiar imágenes, volúmenes y contenedores detenidos. Entre clústeres puedes copiar Pods independientes, Services, Deployments y PVC de sistema de archivos. Antes de copiar, comprueba si el destino ya tiene un recurso con ese nombre. [Límites de migración](/docs/reference/#migrate-between-engines-or-kubernetes-clusters)
+
+## Training, modelos y extensiones {#tools}
+
+- En **Training**, elige un ejercicio. Los contenedores y volúmenes del ejercicio están en un espacio separado. Sigue los pasos y verifica cada resultado. [Prácticas de escritorio](/training/gui/)
+- Para usar **Modelos**, instala Ollama y pulsa **Iniciar el motor**. Escribe el nombre de un modelo, descárgalo y genera texto con el formulario. Descarga el modelo de la memoria para liberar recursos. Detener el motor termina las tareas en curso. [Modelos locales](/docs/reference/#local-models)
+- En **Extensiones → Instalar manifiesto**, selecciona un JSON de Podbag. Puedes activar, desactivar o eliminar la extensión instalada. Para mostrar el número de recursos del motor, la extensión necesita un permiso independiente. [Ejemplo de manifiesto](/docs/reference/#desktop-extensions)
+
+## Ajustes, actualizaciones y CLI de Docker {#settings}
+
+| Ajustes | Acción |
+|---|---|
+| Apariencia e idioma | Elige tema claro, oscuro o del sistema. Cambia el idioma de la interfaz. |
+| Inicio y notificaciones | Inicia la aplicación al entrar en la sesión. Elige si quieres ver notificaciones habituales. Los errores se muestran siempre. |
+| Configuración del motor | Lee y modifica el `config.toml` local. Valida los cambios o aplícalos tras validarlos. |
+| Proxy del registro | Configura el reenvío de solicitudes. [Detalles del proxy](/docs/reference/#registry-proxies) |
+| VM Linux | En macOS, inicia, detén o reinicia la VM y configura CPU, memoria, tiempo de inactividad, carpetas y disco. En Windows, consulta, inicia o detén WSL. [Detalles de la VM](/docs/reference/#macos) |
+| Carpetas sincronizadas | En macOS, sincroniza carpetas del equipo con carpetas de la VM. Añade una carpeta o sincronízala en el momento. [Detalles de sincronización](/docs/reference/#synchronized-shares) |
+| Acerca de y actualizaciones | Consulta las versiones de la aplicación y de la CLI. Si instalaste un paquete publicado, puedes actualizar la aplicación desde Ajustes. |
+| Comando de terminal | Habilita el `podbag` incluido para la terminal. Consulta la ruta de una CLI instalada por separado. |
+| Comando Docker | Desde la barra de estado o Ajustes, cambia el contexto de `docker` a Podbag o restaura el anterior. Si `DOCKER_HOST` está definido, la terminal sigue usando esa dirección. |
+
+Busca ajustes por nombre o por una palabra relacionada. Si una acción falla, lee el error y comprueba el estado del motor activo.

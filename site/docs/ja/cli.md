@@ -1,0 +1,144 @@
+Podbag 0.4.0 の公開コマンドを作業別に説明します。表のコマンドの前に `podbag` を付けます。`<名前>` などは実際の値に置き換えます。引数とオプションの全一覧は、インストール済みのバージョンのヘルプで確認します。
+
+```sh
+podbag --help
+podbag run --help
+podbag engine list --help
+podbag vm --help
+```
+
+## コンテナを実行・管理する {#containers}
+
+| コマンド | 操作 |
+|---|---|
+| `run`, `create` | コンテナを実行するか、起動せずに作成します。 |
+| `start`, `stop`, `restart` | コンテナを開始、停止、再起動します。`start -a` は出力に接続します。`stop -t` と `restart -t` は待機時間を指定します。 |
+| `ps`, `inspect`, `logs` | 一覧、構成 JSON、出力を表示します。`ps -a` は停止済みも表示し、`ps -q` は ID だけを出力します。`logs -f` は新しい出力に追従します。 |
+| `exec` | 実行中のコンテナでコマンドを実行します。`-it` で対話型シェルを開きます。`-u`、`-w`、`-e` でユーザー、作業ディレクトリ、環境変数を指定します。 |
+| `stats`, `top` | CPU、メモリ、ネットワーク、ディスクの使用量やプロセスを表示します。`stats --no-stream` は一度だけ出力します。 |
+| `pause`, `unpause`, `rename` | プロセスを一時停止または再開するか、コンテナの名前を変えます。 |
+| `update` | CPU、メモリ、スワップ、プロセス制限、ブロック I/O の重み、再起動ポリシーを変更します。 |
+| `kill`, `rm` | `kill -s <signal>` でシグナルを送り、`rm` でコンテナを削除します。`rm -v` は接続された匿名ボリュームも削除します。 |
+
+`run` と `create` のオプションはイメージ名の前に置きます。
+
+| 作業 | オプション |
+|---|---|
+| 名前と実行方法 | `--name`、`-d`、`-i`、`-t`、`--rm`、`--rootfs`。 |
+| コマンドの環境 | `--entrypoint`、`-e`、`-w`、`-u`、`--hostname`。 |
+| ファイル | `-v` でボリュームやホストパスをマウントします。`--tmpfs` でメモリ上のファイルシステムを使います。`--read-only` でルートファイルシステムを読み取り専用にします。 |
+| リソースと権限 | `-m`、`--cpus`、`--pids-limit`、`--cap-add`、`--cap-drop`、`--security-opt`、`--privileged`、`--device`、`--gpus`。デバイスと GPU には Linux の root 権限とドライバーが必要です。 |
+| ネットワーク | `-p`、`--network`、`--network-alias`、`--ip`、`--ip6`、`--add-host`、`--dns`、`--dns-search`、`--dns-option`。 |
+| 再起動とヘルスチェック | `--restart`、`--health-cmd`、`--health-interval`、`--health-timeout`、`--health-retries`、`--health-start-period`、`--health-start-interval`、`--no-healthcheck`。 |
+| ログ | `--log-driver` で `json-file`、`syslog`、`journald` を選びます。`--log-opt` でドライバーの設定やタグを指定します。 |
+
+```sh
+podbag run --rm alpine echo hello
+podbag run -d --name podbag-worker -m 128m --cpus 0.5 alpine sleep 300
+podbag exec podbag-worker uname -a
+podbag stats --no-stream podbag-worker
+podbag stop podbag-worker
+podbag rm podbag-worker
+```
+
+[再起動とヘルスチェック](/docs/reference/#how-containers-run) · [リソース制限とセキュリティ](/docs/reference/#limits-and-security)
+
+## イメージ、レジストリ、ビルド {#images}
+
+| コマンド | 操作 |
+|---|---|
+| `search`, `pull`, `images`, `rmi` | イメージを検索、取得し、ローカルのイメージを一覧表示または削除します。 |
+| `login`, `logout`, `tag`, `push` | レジストリにログインまたはログアウトし、名前とタグを付けてアップロードします。パスワードは入力画面か `--password-stdin` で渡します。 |
+| `save`, `load` | イメージとレイヤーを保存または復元します。`save -o` または `load -i` でファイルを指定します。 |
+| `image import`, `image history` | ルートファイルシステムの tar を取り込むか、イメージの履歴を表示します。`history --no-trunc` は完全な ID とコマンドを表示します。 |
+| `build` | Dockerfile からビルドします。`-t`、`-f`、`--build-arg`、`--target`、`--no-cache`、`--pull`、`--label`、`--network`、`--quiet` などを指定できます。 |
+| `commit`, `diff`, `export` | コンテナの変更をイメージに保存するか、変更ファイルを表示します。`export -o` でファイルシステムを tar に保存します。マウントしたボリュームは別管理です。 |
+
+Dockerfile があるディレクトリで実行します。ローカルや OCI への出力、複数プラットフォーム、シークレット、SSH 転送、外部キャッシュは Linux の `build --buildkit` のオプションを確認します。
+
+```sh
+podbag build -t my-app:1 .
+podbag save -o my-app.tar my-app:1
+podbag load -i my-app.tar
+podbag image history my-app:1
+```
+
+[ビルドと BuildKit](/docs/reference/#builds) · [レジストリ](/docs/reference/#registries)
+
+## ボリュームとネットワーク {#storage}
+
+- `volume create`、`volume ls`、`volume inspect`、`volume rm` で作成、一覧表示、詳細確認、削除を行います。NFS または設定済みのドライバーには `create --driver` と `--opt` を使います。
+- `network create`、`network ls`、`network inspect`、`network rm` でブリッジを管理します。`--subnet`、`--ipv6`、`--subnet6`、`--label` で設定します。
+- `network connect` と `network disconnect` で追加ブリッジに接続または切断します。必要ならエイリアスや固定 IP を指定します。作成時に複数接続するには `run --network` を繰り返します。
+- `-v podbag-data:/data` で名前付きボリューム、`-v ./src:/work:ro` で読み取り専用のホストディレクトリをマウントします。`-p 127.0.0.1:8080:80/tcp` でこのコンピューターだけに TCP ポートを公開します。UDP では `/udp` を使います。
+
+[ボリュームドライバー](/docs/reference/#volumes) · [ネットワークと DNS](/docs/reference/#networks)
+
+## Docker CLI、Compose、buildx {#docker}
+
+`system service` は Unix ソケットで Docker Engine API を提供します。`--socket` でパス、`--timeout` で待機時間を設定します。`--print-units` で systemd のソケット起動用ユニットを出力します。Linux では `--buildkit` で BuildKit を有効にします。`system dial-stdio` は標準入出力をソケットに接続します。
+
+```sh
+podbag system docker status
+podbag system docker use
+docker ps
+# Compose コマンドは compose.yaml のあるプロジェクトで実行します。
+docker compose up -d
+docker compose down
+podbag system docker restore
+```
+
+`system docker use` は `docker` のコンテキストを Podbag に切り替えます。`restore` で元に戻します。`DOCKER_HOST` が設定されたシェルではそのアドレスが優先されます。一度だけ接続先を変えるには `docker --host <socket>` を使います。
+
+ファイルのコピーには `docker cp` を使います。アーカイブ、Compose、Docker CLI ビルド、buildx は API の対応範囲とドライバー要件を確認します。[Docker 互換性](/docs/reference/#docker-api) · [buildx の設定](/docs/reference/#buildx)
+
+## エンジン切り替えと移行 {#engines}
+
+| コマンド | 操作 |
+|---|---|
+| `engine choices`, `engine local`, `engine status`, `engine use` | エンジン候補とローカル接続先を一覧表示します。GUI と TUI が共有するエンジンを確認または変更します。 |
+| `engine list`, `engine inspect`, `engine events` | 一覧、詳細、イベントを JSON で読み取ります。`--target docker` などで一度だけ接続先を指定します。 |
+| `engine action`, `engine rename`, `engine remove`, `engine prune` | コンテナの開始、停止、再起動、一時停止、再開、名前変更を行います。リソースを削除できます。一括整理には `--force` が必要です。 |
+| `engine create-volume`, `engine exec`, `engine logs`, `engine stats`, `engine top` | ボリュームを作成し、コンテナでコマンドを実行します。ログ、使用量、プロセスを参照します。 |
+| `engine pull`, `engine search` | 選んだエンジンで取得または検索します。`pull --registry` で短い名前をレジストリプリセットで補完します。 |
+| `import list`, `import images` | ソースエンジンのタグ付きイメージを表示し、選んだタグをコピーします。 |
+| `migrate` | `--from` と `--to` でコピー元と先のエンジンを指定します。イメージ、ボリューム、停止したコンテナをコピーします。 |
+
+```sh
+podbag engine --target docker list container
+podbag migrate --from docker --to podbag image alpine:latest
+```
+
+## Kubernetes、Swarm、Training、設定 {#tools}
+
+| コマンド | 操作 |
+|---|---|
+| `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | `kubectl` でコンテキストとリソースを確認します。単独の Pod、Service、Deployment、ファイルシステムの PVC をコピーします。対応コマンドで `--context`、`--namespace`、`-A` を指定できます。 |
+| `cri serve` | Linux で root として kubelet 用の CRI Unix ソケットを提供します。ソケット、CNI の設定と実行ファイルのパス、cgroup ドライバーを指定できます。 |
+| `swarm worker-add` | 信頼できる SSH 鍵とホスト鍵で Linux ワーカーを登録します。Docker CLI を Podbag API に接続して Swarm サービスを管理します。 |
+| `lab list`, `lab install`, `lab start`, `lab remove` | Training の一覧を同期し、モジュールを導入し、別環境で開始するか進捗ごと削除します。対応課題では `start --tui` で TUI を開きます。 |
+| `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | ボリュームと HTTP のチュートリアルを導入、確認、実行、自動化、削除します。`run --input` は JSON ファイルまたは標準入力を読みます。`session` は行ごとの JSON 操作を受け付けます。 |
+| `settings show`, `settings language`, `settings theme`, `settings sidebar` | ダッシュボードの設定を表示し、言語、テーマ、TUI のサイドバーを変更します。 |
+| `settings startup status`, `settings startup enable`, `settings startup disable` | ログイン時に Desktop を起動する設定を確認または変更します。 |
+| `settings registry list`, `settings registry show`, `settings registry host` | レジストリのプリセットとアカウントを一覧表示するか、変更可能なプリセットのホストを設定します。 |
+| `tui` | ターミナルのダッシュボードを開きます。`--engine` と `--no-mouse` を指定できます。 |
+
+[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [TUI のショートカット](/docs/tui/#keys)
+
+## 診断、ストレージ、更新、仮想マシン {#system}
+
+| コマンド | 操作 |
+|---|---|
+| `check`, `check-image` | ホストの動作条件やイメージ内プログラムの CPU と C ライブラリの互換性を確認します。Linux で `check --apparmor-profile` を使うとプロファイルが出力されます。 |
+| `system df`, `system prune`, `system verify` | ディスク使用量を表示し、未使用イメージを削除し、保存ファイルのハッシュを検査します。`verify --fix` は破損ファイルを使う未使用イメージを削除します。その後、再取得または再読み込みします。 |
+| `system compression`, `system compress`, `system decompress` | 自動圧縮の読み取りと変更、圧縮と事前展開を行います。`compression --after` で未使用期間を指定します。 |
+| `system config show`, `system config check`, `system config apply` | `config.toml` を JSON で表示し、標準入力から設定を検証するか、検証済みの編集を保存します。 |
+| `system registry-proxy`, `system network-settings` | レジストリプロキシ、既定ブリッジ、組み込み DNS を確認または変更します。 |
+| `upgrade` | CLI をリリースから更新します。`--check` で確認し、`--version` でバージョンを選びます。 |
+| `vm start`, `vm stop`, `vm restart`, `vm status` | macOS と Windows の Linux 環境を操作します。`status --json` は JSON で出力します。 |
+| `vm logs`, `vm resources`, `vm set` (macOS) | コンソールログを見たり、CPU、メモリ、待機時の終了、共有パスを確認・設定したりします。 |
+| `vm sync list`, `vm sync add`, `vm sync now`, `vm sync remove` (macOS) | 同期フォルダーを一覧表示、追加、即時同期、削除します。 |
+| `vm storage`, `vm storage grow`, `vm storage move` (macOS) | 仮想ディスクを確認、拡張、移動します。 |
+| `vm rm` (Windows) | Podbag の WSL ディストリビューションとそのデータを削除します。 |
+
+[ストレージと圧縮](/docs/reference/#images) · [macOS VM](/docs/reference/#macos) · [Windows WSL](/docs/reference/#windows-experimental) · [更新](/docs/reference/#update-podbag)
