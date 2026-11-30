@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Naghahain ang container na registry ng registry sa 127.0.0.1:18105; tina-tag ng podbag ang busybox gamit ang address na iyon, ipinu-push ito roon at ipinu-pull ulit',
     'es': 'El contenedor registry sirve un registro en 127.0.0.1:18105; podbag etiqueta busybox con esa dirección, la sube allí y la vuelve a descargar',
     'vi': 'Container registry phục vụ một registry tại 127.0.0.1:18105; podbag gắn tag địa chỉ đó cho busybox, đẩy image lên đó và kéo về lại',
+    'ru': 'Контейнер registry предоставляет реестр на 127.0.0.1:18105; podbag ставит на busybox тег с этим адресом, отправляет образ туда и загружает обратно',
 }
 
 WORDS = {
@@ -63,6 +64,13 @@ WORDS = {
         'push_pull': 'push · pull',
         'registry_note': 'registry:2.8.3 · :5000',
         'tagged': '127.0.0.1:18105/… · image',
+    },
+    'ru': {
+        'commands': 'tag · push · rmi · pull',
+        'tag': 'тег',
+        'push_pull': 'push · pull',
+        'registry_note': 'registry:2.8.3 · :5000',
+        'tagged': '127.0.0.1:18105/… · образ',
     },
 }
 

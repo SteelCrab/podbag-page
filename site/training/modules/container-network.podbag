@@ -37,6 +37,11 @@
       "title": "Podbag Training · Kết nối hai container bằng tên",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start container-network.",
       "url": "https://podbag.dev/vi/blog/container-network/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Соедините два контейнера по имени",
+      "guide": "Начните сессию командой podbag lab start container-network.",
+      "url": "https://podbag.dev/ru/blog/container-network/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "在 CLI 中创建网络",
         "fil": "Gumawa ng network sa CLI",
         "es": "Crea una red en la CLI",
-        "vi": "Tạo mạng trong CLI"
+        "vi": "Tạo mạng trong CLI",
+        "ru": "Создайте сеть в CLI"
       },
       "command": "podbag network create lab-net",
       "check": {
@@ -87,7 +94,8 @@
         "zh-CN": "在网络中运行 api 服务器",
         "fil": "Patakbuhin ang api server sa network",
         "es": "Ejecuta el servidor api en la red",
-        "vi": "Chạy máy chủ api trên mạng"
+        "vi": "Chạy máy chủ api trên mạng",
+        "ru": "Запустите сервер api в сети"
       },
       "command": "podbag run -d --name api --network lab-net docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && printf \"%s\\n\" \"Hello from api\" > /www/index.html && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -104,7 +112,8 @@
         "zh-CN": "按名称调用 api 服务器",
         "fil": "Tawagin ang api server gamit ang pangalan nito",
         "es": "Llama al servidor api por su nombre",
-        "vi": "Gọi máy chủ api bằng tên"
+        "vi": "Gọi máy chủ api bằng tên",
+        "ru": "Обратитесь к серверу api по имени"
       },
       "command": "podbag run --rm --network lab-net docker.io/library/busybox:1.37.0 wget -qO- http://api:8080/",
       "check": {
@@ -121,7 +130,8 @@
         "zh-CN": "运行从 api 读取内容的 Web 服务器",
         "fil": "Patakbuhin ang web server na kumukuha mula sa api",
         "es": "Ejecuta el servidor web que lee de api",
-        "vi": "Chạy máy chủ web lấy nội dung từ api"
+        "vi": "Chạy máy chủ web lấy nội dung từ api",
+        "ru": "Запустите веб-сервер, который читает данные из api"
       },
       "command": "podbag run -d --name web --network lab-net -p 127.0.0.1:{port}:8080 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && wget -qO /www/index.html http://api:8080/ && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -139,7 +149,8 @@
         "zh-CN": "在实验容器中查看端口",
         "fil": "Tingnan ang mga port sa Mga practice container",
         "es": "Consulta los puertos en Contenedores de práctica",
-        "vi": "Kiểm tra cổng trong Container thực hành"
+        "vi": "Kiểm tra cổng trong Container thực hành",
+        "ru": "Проверьте порты в разделе «Учебные контейнеры»"
       },
       "check": {
         "kind": "desktop-ports",
@@ -155,7 +166,8 @@
         "zh-CN": "在浏览器中打开页面",
         "fil": "Buksan ang pahina sa browser",
         "es": "Abre la página en el navegador",
-        "vi": "Mở trang trong trình duyệt"
+        "vi": "Mở trang trong trình duyệt",
+        "ru": "Откройте страницу в браузере"
       },
       "check": {
         "kind": "desktop-browser",
@@ -172,7 +184,8 @@
         "zh-CN": "停止容器",
         "fil": "Ihinto ang container",
         "es": "Detén el contenedor",
-        "vi": "Dừng container"
+        "vi": "Dừng container",
+        "ru": "Остановите контейнер"
       },
       "check": {
         "kind": "container-stopped",
@@ -193,7 +206,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm web",
       "check": {
@@ -214,7 +228,8 @@
         "zh-CN": "删除 api 服务器",
         "fil": "Burahin ang api server",
         "es": "Elimina el servidor api",
-        "vi": "Xóa máy chủ api"
+        "vi": "Xóa máy chủ api",
+        "ru": "Удалите сервер api"
       },
       "command": "podbag rm -f api",
       "check": {
@@ -235,7 +250,8 @@
         "zh-CN": "删除网络",
         "fil": "Burahin ang network",
         "es": "Elimina la red",
-        "vi": "Xóa mạng"
+        "vi": "Xóa mạng",
+        "ru": "Удалите сеть"
       },
       "command": "podbag network rm lab-net",
       "check": {
@@ -256,7 +272,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

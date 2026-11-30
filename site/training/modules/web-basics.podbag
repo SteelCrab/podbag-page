@@ -37,6 +37,11 @@
       "title": "Podbag Training · Mở máy chủ web trong trình duyệt",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start web-basics.",
       "url": "https://podbag.dev/vi/blog/web-basics/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Откройте веб-сервер в браузере",
+      "guide": "Начните сессию командой podbag lab start web-basics.",
+      "url": "https://podbag.dev/ru/blog/web-basics/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "运行 Web 服务器",
         "fil": "Patakbuhin ang web server",
         "es": "Ejecuta el servidor web",
-        "vi": "Chạy máy chủ web"
+        "vi": "Chạy máy chủ web",
+        "ru": "Запустите веб-сервер"
       },
       "command": "podbag run -d --name lab-web -p 127.0.0.1:{port}:8080 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && printf \"%s\\n\" \"Podbag Training\" > /www/index.html && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -87,7 +94,8 @@
         "zh-CN": "在实验容器中查看端口",
         "fil": "Tingnan ang mga port sa Mga practice container",
         "es": "Consulta los puertos en Contenedores de práctica",
-        "vi": "Kiểm tra cổng trong Container thực hành"
+        "vi": "Kiểm tra cổng trong Container thực hành",
+        "ru": "Проверьте порты в разделе «Учебные контейнеры»"
       },
       "check": {
         "kind": "desktop-ports",
@@ -103,7 +111,8 @@
         "zh-CN": "在浏览器中打开页面",
         "fil": "Buksan ang pahina sa browser",
         "es": "Abre la página en el navegador",
-        "vi": "Mở trang trong trình duyệt"
+        "vi": "Mở trang trong trình duyệt",
+        "ru": "Откройте страницу в браузере"
       },
       "check": {
         "kind": "desktop-browser",
@@ -120,7 +129,8 @@
         "zh-CN": "停止 Web 服务器",
         "fil": "Ihinto ang web server",
         "es": "Detén el servidor web",
-        "vi": "Dừng máy chủ web"
+        "vi": "Dừng máy chủ web",
+        "ru": "Остановите веб-сервер"
       },
       "command": "podbag stop lab-web",
       "check": {
@@ -141,7 +151,8 @@
         "zh-CN": "删除已停止的容器",
         "fil": "Alisin ang nakahintong container",
         "es": "Elimina el contenedor detenido",
-        "vi": "Xóa container đã dừng"
+        "vi": "Xóa container đã dừng",
+        "ru": "Удалите остановленный контейнер"
       },
       "command": "podbag rm lab-web",
       "check": {
@@ -162,7 +173,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

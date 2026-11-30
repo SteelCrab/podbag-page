@@ -37,6 +37,11 @@
       "title": "Podbag Training · Chạy hai dịch vụ bằng Docker Compose",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start docker-compose.",
       "url": "https://podbag.dev/vi/blog/docker-compose/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Запустите два сервиса с Docker Compose",
+      "guide": "Начните сессию командой podbag lab start docker-compose.",
+      "url": "https://podbag.dev/ru/blog/docker-compose/"
     }
   },
   "files": {
@@ -52,7 +57,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "docker pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -73,7 +79,8 @@
         "zh-CN": "列出 compose.yaml 中的服务",
         "fil": "Ilista ang mga service sa compose.yaml",
         "es": "Lista los servicios de compose.yaml",
-        "vi": "Liệt kê các service trong compose.yaml"
+        "vi": "Liệt kê các service trong compose.yaml",
+        "ru": "Выведите список сервисов в compose.yaml"
       },
       "command": "docker compose config --services",
       "check": {
@@ -90,7 +97,8 @@
         "zh-CN": "用 Compose 启动服务",
         "fil": "Simulan ang mga service gamit ang Compose",
         "es": "Inicia los servicios con Compose",
-        "vi": "Khởi động các service bằng Compose"
+        "vi": "Khởi động các service bằng Compose",
+        "ru": "Запустите сервисы с помощью Compose"
       },
       "command": "docker compose up -d",
       "check": {
@@ -108,7 +116,8 @@
         "zh-CN": "查看正在运行的服务",
         "fil": "Ilista ang mga service na tumatakbo",
         "es": "Lista los servicios en ejecución",
-        "vi": "Liệt kê các service đang chạy"
+        "vi": "Liệt kê các service đang chạy",
+        "ru": "Выведите список работающих сервисов"
       },
       "command": "docker compose ps",
       "check": {
@@ -125,7 +134,8 @@
         "zh-CN": "从 web 按名称调用 api",
         "fil": "Tawagin ang api gamit ang pangalan mula sa web",
         "es": "Llama a api por su nombre desde web",
-        "vi": "Gọi api bằng tên từ web"
+        "vi": "Gọi api bằng tên từ web",
+        "ru": "Обратитесь к api по имени из web"
       },
       "command": "docker compose exec web wget -qO- http://api:8080/",
       "check": {
@@ -142,7 +152,8 @@
         "zh-CN": "在实验容器中查看端口",
         "fil": "Tingnan ang mga port sa Mga practice container",
         "es": "Consulta los puertos en Contenedores de práctica",
-        "vi": "Kiểm tra cổng trong Container thực hành"
+        "vi": "Kiểm tra cổng trong Container thực hành",
+        "ru": "Проверьте порты в разделе «Учебные контейнеры»"
       },
       "check": {
         "kind": "desktop-ports",
@@ -158,7 +169,8 @@
         "zh-CN": "在浏览器中打开页面",
         "fil": "Buksan ang pahina sa browser",
         "es": "Abre la página en el navegador",
-        "vi": "Mở trang trong trình duyệt"
+        "vi": "Mở trang trong trình duyệt",
+        "ru": "Откройте страницу в браузере"
       },
       "check": {
         "kind": "desktop-browser",
@@ -175,7 +187,8 @@
         "zh-CN": "停止并删除服务",
         "fil": "Ihinto at burahin ang mga service",
         "es": "Detén y elimina los servicios",
-        "vi": "Dừng và xóa các service"
+        "vi": "Dừng và xóa các service",
+        "ru": "Остановите и удалите сервисы"
       },
       "command": "docker compose down",
       "check": {
@@ -191,7 +204,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

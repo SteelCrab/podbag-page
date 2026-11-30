@@ -8,6 +8,10 @@
     "ko": {
       "title": "Podbag Training · 브라우저에서 웹 서버 열기",
       "guide": "podbag lab start web-basics 명령으로 실습을 시작합니다."
+    },
+    "ru": {
+      "title": "Обучение Podbag · Откройте веб-сервер в браузере",
+      "guide": "Запустите сессию командой podbag lab start web-basics."
     }
   }
 }

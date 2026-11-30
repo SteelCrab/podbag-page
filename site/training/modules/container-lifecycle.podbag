@@ -36,6 +36,11 @@
       "title": "Podbag Training · Theo dõi container từ lúc tạo đến lúc xóa",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start container-lifecycle.",
       "url": "https://podbag.dev/vi/blog/container-lifecycle/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Проследите путь контейнера от создания до удаления",
+      "guide": "Начните сессию командой podbag lab start container-lifecycle.",
+      "url": "https://podbag.dev/ru/blog/container-lifecycle/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "创建容器但不启动",
         "fil": "Gumawa ng container nang hindi ito pinapatakbo",
         "es": "Crea un contenedor sin iniciarlo",
-        "vi": "Tạo container mà không khởi động"
+        "vi": "Tạo container mà không khởi động",
+        "ru": "Создайте контейнер, не запуская его"
       },
       "command": "podbag create --name app docker.io/library/busybox:1.37.0 sh -c 'trap \"exit 0\" TERM; while sleep 1; do :; done'",
       "check": {
@@ -86,7 +93,8 @@
         "zh-CN": "列出所有容器",
         "fil": "Ilista ang lahat ng container",
         "es": "Lista todos los contenedores",
-        "vi": "Liệt kê tất cả container"
+        "vi": "Liệt kê tất cả container",
+        "ru": "Выведите список всех контейнеров"
       },
       "command": "podbag ps -a",
       "check": {
@@ -103,7 +111,8 @@
         "zh-CN": "启动容器",
         "fil": "Simulan ang container",
         "es": "Inicia el contenedor",
-        "vi": "Khởi động container"
+        "vi": "Khởi động container",
+        "ru": "Запустите контейнер"
       },
       "command": "podbag start app",
       "check": {
@@ -124,7 +133,8 @@
         "zh-CN": "停止容器",
         "fil": "Ihinto ang container",
         "es": "Detén el contenedor",
-        "vi": "Dừng container"
+        "vi": "Dừng container",
+        "ru": "Остановите контейнер"
       },
       "command": "podbag stop app",
       "check": {
@@ -145,7 +155,8 @@
         "zh-CN": "查看退出码 0",
         "fil": "Tingnan ang exit code 0",
         "es": "Mira el código de salida 0",
-        "vi": "Xem mã thoát 0"
+        "vi": "Xem mã thoát 0",
+        "ru": "Найдите код выхода 0"
       },
       "command": "podbag ps -a",
       "check": {
@@ -162,7 +173,8 @@
         "zh-CN": "重启容器",
         "fil": "I-restart ang container",
         "es": "Reinicia el contenedor",
-        "vi": "Khởi động lại container"
+        "vi": "Khởi động lại container",
+        "ru": "Перезапустите контейнер"
       },
       "command": "podbag restart app",
       "check": {
@@ -183,7 +195,8 @@
         "zh-CN": "强制终止容器",
         "fil": "Patayin agad ang container",
         "es": "Mata el contenedor",
-        "vi": "Buộc dừng container"
+        "vi": "Buộc dừng container",
+        "ru": "Принудительно завершите контейнер"
       },
       "command": "podbag kill app",
       "check": {
@@ -201,7 +214,8 @@
         "zh-CN": "查看退出码 137",
         "fil": "Tingnan ang exit code 137",
         "es": "Mira el código de salida 137",
-        "vi": "Xem mã thoát 137"
+        "vi": "Xem mã thoát 137",
+        "ru": "Найдите код выхода 137"
       },
       "command": "podbag ps -a",
       "check": {
@@ -218,7 +232,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm app",
       "check": {
@@ -239,7 +254,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

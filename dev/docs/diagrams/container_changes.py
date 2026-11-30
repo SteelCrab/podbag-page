@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Isinusulat ng container na app ang /hello.txt; ginagawang image na app-snapshot:1 ng podbag commit ang mga pagbabago nito, at isinusulat ng podbag export ang mga file nito sa app.tar',
     'es': 'El contenedor app escribe /hello.txt; podbag commit convierte sus cambios en la imagen app-snapshot:1, y podbag export escribe sus archivos en app.tar',
     'vi': 'Container app ghi /hello.txt; podbag commit biến các thay đổi của nó thành image app-snapshot:1, còn podbag export ghi các tệp của nó vào app.tar',
+    'ru': 'Контейнер app записывает /hello.txt; podbag commit превращает его изменения в образ app-snapshot:1, а podbag export записывает его файлы в app.tar',
 }
 
 WORDS = {
@@ -56,6 +57,12 @@ WORDS = {
         'export': 'export',
         'changed': 'A /hello.txt · exited (0)',
         'tar': 'mọi tệp của app',
+    },
+    'ru': {
+        'commit': 'commit',
+        'export': 'export',
+        'changed': 'A /hello.txt · завершён (0)',
+        'tar': 'все файлы app',
     },
 }
 

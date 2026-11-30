@@ -37,6 +37,11 @@
       "title": "Podbag Training · Thay thế và dọn dẹp dịch vụ web",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start web-service-lifecycle.",
       "url": "https://podbag.dev/vi/blog/web-service-lifecycle/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Замените и очистите веб-сервис",
+      "guide": "Начните сессию командой podbag lab start web-service-lifecycle.",
+      "url": "https://podbag.dev/ru/blog/web-service-lifecycle/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "创建卷",
         "fil": "Gumawa ng volume",
         "es": "Crea el volumen",
-        "vi": "Tạo volume"
+        "vi": "Tạo volume",
+        "ru": "Создайте том"
       },
       "command": "podbag volume create site-data",
       "check": {
@@ -91,7 +98,8 @@
         "zh-CN": "启动第一台服务器",
         "fil": "Simulan ang unang server",
         "es": "Inicia el primer servidor",
-        "vi": "Khởi động máy chủ đầu tiên"
+        "vi": "Khởi động máy chủ đầu tiên",
+        "ru": "Запустите первый сервер"
       },
       "command": "podbag run -d --name site-v1 -p 127.0.0.1:{port}:8080 -v site-data:/site docker.io/library/busybox:1.37.0 sh -c 'printf \"%s\\n\" \"My Podbag site\" > /site/index.html && exec httpd -f -p 8080 -h /site'",
       "check": {
@@ -108,7 +116,8 @@
         "zh-CN": "在实验容器中查看端口",
         "fil": "Tingnan ang mga port sa Mga practice container",
         "es": "Consulta los puertos en Contenedores de práctica",
-        "vi": "Kiểm tra cổng trong Container thực hành"
+        "vi": "Kiểm tra cổng trong Container thực hành",
+        "ru": "Проверьте порты в разделе «Учебные контейнеры»"
       },
       "check": {
         "kind": "desktop-ports",
@@ -124,7 +133,8 @@
         "zh-CN": "在浏览器中打开页面",
         "fil": "Buksan ang pahina sa browser",
         "es": "Abre la página en el navegador",
-        "vi": "Mở trang trong trình duyệt"
+        "vi": "Mở trang trong trình duyệt",
+        "ru": "Откройте страницу в браузере"
       },
       "check": {
         "kind": "desktop-browser",
@@ -141,7 +151,8 @@
         "zh-CN": "停止容器",
         "fil": "Ihinto ang container",
         "es": "Detén el contenedor",
-        "vi": "Dừng container"
+        "vi": "Dừng container",
+        "ru": "Остановите контейнер"
       },
       "check": {
         "kind": "container-stopped",
@@ -162,7 +173,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm site-v1",
       "check": {
@@ -183,7 +195,8 @@
         "zh-CN": "启动替换服务器",
         "fil": "Simulan ang kapalit na server",
         "es": "Inicia el servidor de reemplazo",
-        "vi": "Khởi động máy chủ thay thế"
+        "vi": "Khởi động máy chủ thay thế",
+        "ru": "Запустите сервер на замену"
       },
       "command": "podbag run -d --name site-v2 -p 127.0.0.1:{port}:8080 -v site-data:/site:ro docker.io/library/busybox:1.37.0 httpd -f -p 8080 -h /site",
       "check": {
@@ -200,7 +213,8 @@
         "zh-CN": "查看替换服务器的端口",
         "fil": "Tingnan ang mga port ng kapalit na server",
         "es": "Consulta los puertos del servidor de reemplazo",
-        "vi": "Kiểm tra cổng máy chủ thay thế"
+        "vi": "Kiểm tra cổng máy chủ thay thế",
+        "ru": "Проверьте порты сервера на замену"
       },
       "check": {
         "kind": "desktop-ports",
@@ -216,7 +230,8 @@
         "zh-CN": "打开替换服务器的页面",
         "fil": "Buksan ang pahina ng kapalit na server",
         "es": "Abre la página del servidor de reemplazo",
-        "vi": "Mở trang của máy chủ thay thế"
+        "vi": "Mở trang của máy chủ thay thế",
+        "ru": "Откройте страницу сервера на замену"
       },
       "check": {
         "kind": "desktop-browser",
@@ -233,7 +248,8 @@
         "zh-CN": "停止替换服务器",
         "fil": "Ihinto ang kapalit na server",
         "es": "Detén el servidor de reemplazo",
-        "vi": "Dừng máy chủ thay thế"
+        "vi": "Dừng máy chủ thay thế",
+        "ru": "Остановите сервер на замену"
       },
       "check": {
         "kind": "container-stopped",
@@ -254,7 +270,8 @@
         "zh-CN": "删除替换服务器",
         "fil": "Burahin ang kapalit na server",
         "es": "Elimina el servidor de reemplazo",
-        "vi": "Xóa máy chủ thay thế"
+        "vi": "Xóa máy chủ thay thế",
+        "ru": "Удалите сервер на замену"
       },
       "command": "podbag rm site-v2",
       "check": {
@@ -275,7 +292,8 @@
         "zh-CN": "查看卷的详细信息",
         "fil": "Tingnan ang mga detalye ng volume",
         "es": "Consulta los detalles del volumen",
-        "vi": "Xem chi tiết volume"
+        "vi": "Xem chi tiết volume",
+        "ru": "Изучите том"
       },
       "check": {
         "kind": "output-contains",
@@ -296,7 +314,8 @@
         "zh-CN": "删除卷",
         "fil": "Burahin ang volume",
         "es": "Elimina el volumen",
-        "vi": "Xóa volume"
+        "vi": "Xóa volume",
+        "ru": "Удалите том"
       },
       "check": {
         "kind": "volume-absent",
@@ -317,7 +336,8 @@
         "zh-CN": "在 CLI 中检查容器列表",
         "fil": "Tingnan ang listahan ng container sa CLI",
         "es": "Consulta los contenedores en la CLI",
-        "vi": "Kiểm tra danh sách container trong CLI"
+        "vi": "Kiểm tra danh sách container trong CLI",
+        "ru": "Проверьте список контейнеров в CLI"
       },
       "command": "podbag ps -a",
       "check": {
@@ -333,7 +353,8 @@
         "zh-CN": "在 CLI 中检查卷列表",
         "fil": "Tingnan ang listahan ng volume sa CLI",
         "es": "Consulta los volúmenes en la CLI",
-        "vi": "Kiểm tra danh sách volume trong CLI"
+        "vi": "Kiểm tra danh sách volume trong CLI",
+        "ru": "Проверьте список томов в CLI"
       },
       "command": "podbag volume ls",
       "check": {
@@ -349,7 +370,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

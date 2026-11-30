@@ -36,6 +36,11 @@
       "title": "Podbag Training · Sao chép tệp và chuyển image bằng tệp lưu trữ",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start copy-and-archive.",
       "url": "https://podbag.dev/vi/blog/copy-and-archive/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Скопируйте файлы и перенесите образ в архиве",
+      "guide": "Начните сессию командой podbag lab start copy-and-archive.",
+      "url": "https://podbag.dev/ru/blog/copy-and-archive/"
     }
   },
   "files": {
@@ -51,7 +56,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -72,7 +78,8 @@
         "zh-CN": "在后台运行容器",
         "fil": "Patakbuhin ang container sa background",
         "es": "Ejecuta un contenedor en segundo plano",
-        "vi": "Chạy container ở chế độ nền"
+        "vi": "Chạy container ở chế độ nền",
+        "ru": "Запустите контейнер в фоне"
       },
       "command": "podbag run -d --name app docker.io/library/busybox:1.37.0 sh -c 'echo \"Hello from app\" > /reply.txt && exec sleep 3600'",
       "check": {
@@ -89,7 +96,8 @@
         "zh-CN": "将笔记复制到容器中",
         "fil": "Kopyahin ang note papasok sa container",
         "es": "Copia la nota al contenedor",
-        "vi": "Sao chép ghi chú vào container"
+        "vi": "Sao chép ghi chú vào container",
+        "ru": "Скопируйте заметку в контейнер"
       },
       "command": "docker cp note.txt app:/tmp/",
       "check": {
@@ -106,7 +114,8 @@
         "zh-CN": "在容器中读取笔记",
         "fil": "Basahin ang note sa container",
         "es": "Lee la nota en el contenedor",
-        "vi": "Đọc ghi chú trong container"
+        "vi": "Đọc ghi chú trong container",
+        "ru": "Прочитайте заметку в контейнере"
       },
       "command": "podbag exec app cat /tmp/note.txt",
       "check": {
@@ -123,7 +132,8 @@
         "zh-CN": "从容器中复制文件出来",
         "fil": "Kopyahin ang file palabas ng container",
         "es": "Copia un archivo fuera del contenedor",
-        "vi": "Sao chép tệp ra khỏi container"
+        "vi": "Sao chép tệp ra khỏi container",
+        "ru": "Скопируйте файл из контейнера"
       },
       "command": "docker cp app:/reply.txt reply.txt",
       "check": {
@@ -140,7 +150,8 @@
         "zh-CN": "将镜像保存为归档",
         "fil": "I-save ang image sa archive",
         "es": "Guarda la imagen en un archivo",
-        "vi": "Lưu image vào tệp lưu trữ"
+        "vi": "Lưu image vào tệp lưu trữ",
+        "ru": "Сохраните образ в архив"
       },
       "command": "podbag save -o busybox.tar docker.io/library/busybox:1.37.0",
       "check": {
@@ -157,7 +168,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm -f app",
       "check": {
@@ -178,7 +190,8 @@
         "zh-CN": "删除镜像",
         "fil": "Burahin ang image",
         "es": "Elimina la imagen",
-        "vi": "Xóa image"
+        "vi": "Xóa image",
+        "ru": "Удалите образ"
       },
       "command": "podbag rmi docker.io/library/busybox:1.37.0",
       "check": {
@@ -199,7 +212,8 @@
         "zh-CN": "从归档加载镜像",
         "fil": "I-load ang image mula sa archive",
         "es": "Carga la imagen desde el archivo",
-        "vi": "Tải image từ tệp lưu trữ"
+        "vi": "Tải image từ tệp lưu trữ",
+        "ru": "Загрузите образ из архива"
       },
       "command": "podbag load -i busybox.tar",
       "check": {
@@ -216,7 +230,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

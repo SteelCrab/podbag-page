@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Binabasa ng docker compose ang compose.yaml at sinisimulan ang api at web sa network na lab_default; naaabot ng web ang api gamit ang pangalan at nagpa-publish ito ng 127.0.0.1:18107',
     'es': 'docker compose lee compose.yaml e inicia api y web en la red lab_default; web llega a api por su nombre y publica 127.0.0.1:18107',
     'vi': 'docker compose đọc compose.yaml và chạy api cùng web trong mạng lab_default; web gọi api bằng tên và công bố 127.0.0.1:18107',
+    'ru': 'docker compose читает compose.yaml и запускает api и web в сети lab_default; web обращается к api по имени и публикует 127.0.0.1:18107',
 }
 
 WORDS = {
@@ -56,6 +57,12 @@ WORDS = {
         'starts': 'up -d',
         'file_note': 'name: lab · 2 dịch vụ',
         'desk': 'cổng, mở trang',
+    },
+    'ru': {
+        'commands': 'up · ps · exec · down',
+        'starts': 'up -d',
+        'file_note': 'name: lab · 2 сервиса',
+        'desk': 'порты, открыть страницу',
     },
 }
 

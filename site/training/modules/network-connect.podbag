@@ -36,6 +36,11 @@
       "title": "Podbag Training · Kết nối container với mạng thứ hai",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start network-connect.",
       "url": "https://podbag.dev/vi/blog/network-connect/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Подключите контейнер ко второй сети",
+      "guide": "Начните сессию командой podbag lab start network-connect.",
+      "url": "https://podbag.dev/ru/blog/network-connect/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "创建 front-net 网络",
         "fil": "Gumawa ng network na front-net",
         "es": "Crea la red front-net",
-        "vi": "Tạo mạng front-net"
+        "vi": "Tạo mạng front-net",
+        "ru": "Создайте сеть front-net"
       },
       "command": "podbag network create front-net",
       "check": {
@@ -86,7 +93,8 @@
         "zh-CN": "创建 back-net 网络",
         "fil": "Gumawa ng network na back-net",
         "es": "Crea la red back-net",
-        "vi": "Tạo mạng back-net"
+        "vi": "Tạo mạng back-net",
+        "ru": "Создайте сеть back-net"
       },
       "command": "podbag network create back-net",
       "check": {
@@ -103,7 +111,8 @@
         "zh-CN": "使用网络别名运行 api",
         "fil": "Patakbuhin ang api na may network alias",
         "es": "Ejecuta api con un alias de red",
-        "vi": "Chạy api với bí danh mạng"
+        "vi": "Chạy api với bí danh mạng",
+        "ru": "Запустите api с сетевым псевдонимом"
       },
       "command": "podbag run -d --name api --network front-net --network-alias backend docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && echo \"Hello from api\" > /www/index.html && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -120,7 +129,8 @@
         "zh-CN": "通过别名调用 api",
         "fil": "Tawagin ang api gamit ang alias",
         "es": "Llama a api por su alias",
-        "vi": "Gọi api bằng bí danh"
+        "vi": "Gọi api bằng bí danh",
+        "ru": "Обратитесь к api по его псевдониму"
       },
       "command": "podbag run --rm --network front-net docker.io/library/busybox:1.37.0 wget -qO- http://backend:8080/",
       "check": {
@@ -137,7 +147,8 @@
         "zh-CN": "更改网络前停止 api",
         "fil": "Ihinto ang api bago palitan ang network nito",
         "es": "Detén api antes de cambiar sus redes",
-        "vi": "Dừng api trước khi đổi mạng"
+        "vi": "Dừng api trước khi đổi mạng",
+        "ru": "Остановите api, прежде чем менять его сети"
       },
       "command": "podbag stop api",
       "check": {
@@ -158,7 +169,8 @@
         "zh-CN": "将 api 连接到 back-net",
         "fil": "Ikonekta ang api sa back-net",
         "es": "Conecta api a back-net",
-        "vi": "Kết nối api vào back-net"
+        "vi": "Kết nối api vào back-net",
+        "ru": "Подключите api к back-net"
       },
       "command": "podbag network connect --alias store back-net api",
       "check": {
@@ -176,7 +188,8 @@
         "zh-CN": "再次启动 api",
         "fil": "Simulan muli ang api",
         "es": "Inicia api de nuevo",
-        "vi": "Khởi động lại api"
+        "vi": "Khởi động lại api",
+        "ru": "Снова запустите api"
       },
       "command": "podbag start api",
       "check": {
@@ -197,7 +210,8 @@
         "zh-CN": "从 back-net 调用 api",
         "fil": "Tawagin ang api mula sa back-net",
         "es": "Llama a api desde back-net",
-        "vi": "Gọi api từ back-net"
+        "vi": "Gọi api từ back-net",
+        "ru": "Обратитесь к api из back-net"
       },
       "command": "podbag run --rm --network back-net docker.io/library/busybox:1.37.0 wget -qO- http://store:8080/",
       "check": {
@@ -214,7 +228,8 @@
         "zh-CN": "再次停止 api",
         "fil": "Ihinto muli ang api",
         "es": "Detén api otra vez",
-        "vi": "Dừng api lần nữa"
+        "vi": "Dừng api lần nữa",
+        "ru": "Снова остановите api"
       },
       "command": "podbag stop api",
       "check": {
@@ -235,7 +250,8 @@
         "zh-CN": "将 api 从 back-net 断开",
         "fil": "Idiskonekta ang api sa back-net",
         "es": "Desconecta api de back-net",
-        "vi": "Ngắt api khỏi back-net"
+        "vi": "Ngắt api khỏi back-net",
+        "ru": "Отключите api от back-net"
       },
       "command": "podbag network disconnect back-net api",
       "check": {
@@ -253,7 +269,8 @@
         "zh-CN": "删除 api 容器",
         "fil": "Burahin ang api container",
         "es": "Elimina el contenedor api",
-        "vi": "Xóa container api"
+        "vi": "Xóa container api",
+        "ru": "Удалите контейнер api"
       },
       "command": "podbag rm api",
       "check": {
@@ -274,7 +291,8 @@
         "zh-CN": "删除两个网络",
         "fil": "Burahin ang dalawang network",
         "es": "Elimina las dos redes",
-        "vi": "Xóa cả hai mạng"
+        "vi": "Xóa cả hai mạng",
+        "ru": "Удалите обе сети"
       },
       "command": "podbag network rm front-net back-net",
       "check": {
@@ -295,7 +313,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

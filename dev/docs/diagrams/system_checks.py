@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Binabasa ng podbag check ang system, binabasa ng podbag check-image ang mga program sa busybox, at binabasa ng podbag system df at verify ang mga naka-imbak na file',
     'es': 'podbag check lee el sistema, podbag check-image lee los programas de busybox, y podbag system df y verify leen los archivos guardados',
     'vi': 'podbag check đọc hệ thống, podbag check-image đọc các chương trình trong busybox, còn podbag system df và verify đọc các tệp đã lưu',
+    'ru': 'podbag check читает систему, podbag check-image читает программы в busybox, а podbag system df и verify читают сохранённые файлы',
 }
 
 WORDS = {
@@ -63,6 +64,13 @@ WORDS = {
         'programs': 'chương trình và thư viện',
         'store': 'Tệp đã lưu',
         'store_note': 'dung lượng và hash',
+    },
+    'ru': {
+        'system': 'Система',
+        'system_note': 'ядро · cgroup v2 · keeper',
+        'programs': 'программы и библиотеки',
+        'store': 'Сохранённые файлы',
+        'store_note': 'размеры и хеши',
     },
 }
 

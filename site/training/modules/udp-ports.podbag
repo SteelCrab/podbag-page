@@ -37,6 +37,11 @@
       "title": "Podbag Training · Công bố cổng UDP",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start udp-ports.",
       "url": "https://podbag.dev/vi/blog/udp-ports/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Опубликуйте UDP-порт",
+      "guide": "Начните сессию командой podbag lab start udp-ports.",
+      "url": "https://podbag.dev/ru/blog/udp-ports/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取 busybox 镜像",
         "fil": "I-pull ang busybox image",
         "es": "Descarga la imagen busybox",
-        "vi": "Tải image busybox"
+        "vi": "Tải image busybox",
+        "ru": "Загрузите образ busybox"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "运行发布端口的 UDP 服务器",
         "fil": "Patakbuhin ang UDP server na may na-publish na port",
         "es": "Ejecuta un servidor UDP con un puerto publicado",
-        "vi": "Chạy máy chủ UDP với cổng đã công bố"
+        "vi": "Chạy máy chủ UDP với cổng đã công bố",
+        "ru": "Запустите сервер UDP с опубликованным портом"
       },
       "command": "podbag run -d --name udp-server -p 127.0.0.1:{port}:9999/udp docker.io/library/busybox:1.37.0 nc -u -l -p 9999",
       "check": {
@@ -87,7 +94,8 @@
         "zh-CN": "在 ps 中查看 UDP 端口",
         "fil": "Tingnan ang UDP port sa ps",
         "es": "Mira el puerto UDP en ps",
-        "vi": "Xem cổng UDP trong ps"
+        "vi": "Xem cổng UDP trong ps",
+        "ru": "Найдите порт UDP в выводе ps"
       },
       "command": "podbag ps",
       "check": {
@@ -104,7 +112,8 @@
         "zh-CN": "向发布的端口发送数据报",
         "fil": "Magpadala ng datagram sa na-publish na port",
         "es": "Envía un datagrama al puerto publicado",
-        "vi": "Gửi một datagram tới cổng đã công bố"
+        "vi": "Gửi một datagram tới cổng đã công bố",
+        "ru": "Отправьте датаграмму на опубликованный порт"
       },
       "command": "podbag run --rm --network host docker.io/library/busybox:1.37.0 sh -c 'echo \"Hello over UDP\" | nc -u -w 1 127.0.0.1 {port}'",
       "check": {
@@ -121,7 +130,8 @@
         "zh-CN": "在服务器日志中读取数据报",
         "fil": "Basahin ang datagram sa mga log ng server",
         "es": "Lee el datagrama en los registros del servidor",
-        "vi": "Đọc datagram trong nhật ký máy chủ"
+        "vi": "Đọc datagram trong nhật ký máy chủ",
+        "ru": "Прочитайте датаграмму в журналах сервера"
       },
       "command": "podbag logs udp-server",
       "check": {
@@ -142,7 +152,8 @@
         "zh-CN": "删除服务器",
         "fil": "Burahin ang server",
         "es": "Elimina el servidor",
-        "vi": "Xóa máy chủ"
+        "vi": "Xóa máy chủ",
+        "ru": "Удалите сервер"
       },
       "command": "podbag rm -f udp-server",
       "check": {
@@ -163,7 +174,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

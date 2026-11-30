@@ -36,6 +36,11 @@
       "title": "Podbag Training · Giữ tệp khi thay container",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start volume-persistence.",
       "url": "https://podbag.dev/vi/blog/volume-persistence/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Сохраните файлы при смене контейнеров",
+      "guide": "Начните сессию командой podbag lab start volume-persistence.",
+      "url": "https://podbag.dev/ru/blog/volume-persistence/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "创建卷",
         "fil": "Gumawa ng volume",
         "es": "Crea el volumen",
-        "vi": "Tạo volume"
+        "vi": "Tạo volume",
+        "ru": "Создайте том"
       },
       "command": "podbag volume create training-data",
       "check": {
@@ -90,7 +97,8 @@
         "zh-CN": "用 app-a 写入文件",
         "fil": "Sumulat ng file mula sa app-a",
         "es": "Escribe un archivo desde app-a",
-        "vi": "Ghi tệp từ app-a"
+        "vi": "Ghi tệp từ app-a",
+        "ru": "Запишите файл из app-a"
       },
       "command": "podbag run --name app-a --network none -v training-data:/data docker.io/library/busybox:1.37.0 sh -c 'printf \"%s\\n\" \"hello from app-a\" > /data/note.txt'",
       "check": {
@@ -108,7 +116,8 @@
         "zh-CN": "删除 app-a",
         "fil": "Burahin ang app-a",
         "es": "Elimina app-a",
-        "vi": "Xóa app-a"
+        "vi": "Xóa app-a",
+        "ru": "Удалите app-a"
       },
       "command": "podbag rm app-a",
       "check": {
@@ -129,7 +138,8 @@
         "zh-CN": "用 app-b 读取同一文件",
         "fil": "Basahin ang parehong file mula sa app-b",
         "es": "Lee el mismo archivo desde app-b",
-        "vi": "Đọc cùng tệp từ app-b"
+        "vi": "Đọc cùng tệp từ app-b",
+        "ru": "Прочитайте тот же файл из app-b"
       },
       "command": "podbag run --name app-b --network none -v training-data:/data:ro docker.io/library/busybox:1.37.0 cat /data/note.txt",
       "check": {
@@ -146,7 +156,8 @@
         "zh-CN": "删除 app-b",
         "fil": "Burahin ang app-b",
         "es": "Elimina app-b",
-        "vi": "Xóa app-b"
+        "vi": "Xóa app-b",
+        "ru": "Удалите app-b"
       },
       "command": "podbag rm app-b",
       "check": {
@@ -167,7 +178,8 @@
         "zh-CN": "查看卷的详细信息",
         "fil": "Tingnan ang mga detalye ng volume",
         "es": "Consulta los detalles del volumen",
-        "vi": "Xem chi tiết volume"
+        "vi": "Xem chi tiết volume",
+        "ru": "Изучите том"
       },
       "check": {
         "kind": "output-contains",
@@ -188,7 +200,8 @@
         "zh-CN": "删除卷",
         "fil": "Burahin ang volume",
         "es": "Elimina el volumen",
-        "vi": "Xóa volume"
+        "vi": "Xóa volume",
+        "ru": "Удалите том"
       },
       "check": {
         "kind": "volume-absent",
@@ -209,7 +222,8 @@
         "zh-CN": "在 CLI 中检查卷列表",
         "fil": "Tingnan ang listahan ng volume sa CLI",
         "es": "Consulta los volúmenes en la CLI",
-        "vi": "Kiểm tra danh sách volume trong CLI"
+        "vi": "Kiểm tra danh sách volume trong CLI",
+        "ru": "Проверьте список томов в CLI"
       },
       "command": "podbag volume ls",
       "check": {
@@ -225,7 +239,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

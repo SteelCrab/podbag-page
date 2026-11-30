@@ -36,6 +36,11 @@
       "title": "Podbag Training · Chạy dịch vụ ở chế độ Swarm",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start swarm-service.",
       "url": "https://podbag.dev/vi/blog/swarm-service/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Запустите сервис в режиме Swarm",
+      "guide": "Начните сессию командой podbag lab start swarm-service.",
+      "url": "https://podbag.dev/ru/blog/swarm-service/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "启动 swarm",
         "fil": "Simulan ang swarm",
         "es": "Inicia un swarm",
-        "vi": "Khởi tạo swarm"
+        "vi": "Khởi tạo swarm",
+        "ru": "Запустите swarm"
       },
       "command": "docker swarm init",
       "check": {
@@ -65,7 +71,8 @@
         "zh-CN": "创建有两个副本的服务",
         "fil": "Gumawa ng service na may dalawang replica",
         "es": "Crea un servicio con dos réplicas",
-        "vi": "Tạo service có hai bản sao"
+        "vi": "Tạo service có hai bản sao",
+        "ru": "Создайте сервис с двумя репликами"
       },
       "command": "docker service create --name web --replicas 2 docker.io/library/busybox:1.37.0 httpd -f -p 8080",
       "check": {
@@ -82,7 +89,8 @@
         "zh-CN": "列出服务",
         "fil": "Ilista ang mga service",
         "es": "Lista los servicios",
-        "vi": "Liệt kê các service"
+        "vi": "Liệt kê các service",
+        "ru": "Выведите список сервисов"
       },
       "command": "docker service ls",
       "check": {
@@ -99,7 +107,8 @@
         "zh-CN": "查看服务的任务",
         "fil": "Ilista ang mga task ng service",
         "es": "Lista las tareas del servicio",
-        "vi": "Liệt kê các tác vụ của service"
+        "vi": "Liệt kê các tác vụ của service",
+        "ru": "Выведите список задач сервиса"
       },
       "command": "docker service ps web",
       "check": {
@@ -116,7 +125,8 @@
         "zh-CN": "把服务扩展到三个副本",
         "fil": "Palakihin ang service sa tatlong replica",
         "es": "Escala el servicio a tres réplicas",
-        "vi": "Tăng service lên ba bản sao"
+        "vi": "Tăng service lên ba bản sao",
+        "ru": "Увеличьте сервис до трёх реплик"
       },
       "command": "docker service scale web=3",
       "check": {
@@ -133,7 +143,8 @@
         "zh-CN": "以 podbag 容器查看任务",
         "fil": "Tingnan ang mga task bilang podbag container",
         "es": "Mira las tareas como contenedores de podbag",
-        "vi": "Xem các tác vụ như container podbag"
+        "vi": "Xem các tác vụ như container podbag",
+        "ru": "Найдите задачи среди контейнеров podbag"
       },
       "command": "podbag ps",
       "check": {
@@ -150,7 +161,8 @@
         "zh-CN": "删除服务",
         "fil": "Burahin ang service",
         "es": "Elimina el servicio",
-        "vi": "Xóa service"
+        "vi": "Xóa service",
+        "ru": "Удалите сервис"
       },
       "command": "docker service rm web",
       "check": {
@@ -166,7 +178,8 @@
         "zh-CN": "退出 swarm",
         "fil": "Umalis sa swarm",
         "es": "Sal del swarm",
-        "vi": "Rời khỏi swarm"
+        "vi": "Rời khỏi swarm",
+        "ru": "Выйдите из swarm"
       },
       "command": "docker swarm leave --force",
       "check": {
@@ -183,7 +196,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

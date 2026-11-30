@@ -37,6 +37,11 @@
       "title": "Podbag Training · Khôi phục máy chủ web bằng nhật ký",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start web-service-recovery.",
       "url": "https://podbag.dev/vi/blog/web-service-recovery/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Восстановите веб-сервер по журналам",
+      "guide": "Начните сессию командой podbag lab start web-service-recovery.",
+      "url": "https://podbag.dev/ru/blog/web-service-recovery/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "在缺少设置时启动服务器",
         "fil": "Patakbuhin ang server na may kulang na setting",
         "es": "Inicia el servidor con un ajuste faltante",
-        "vi": "Chạy máy chủ khi thiếu cấu hình"
+        "vi": "Chạy máy chủ khi thiếu cấu hình",
+        "ru": "Запустите сервер без нужной настройки"
       },
       "command": "podbag run -d --name lab-web --network none docker.io/library/busybox:1.37.0 sh -c 'if [ -z \"$SITE_TITLE\" ]; then echo \"SITE_TITLE is required\" >&2; exit 1; fi; mkdir -p /www && printf \"%s\\n\" \"$SITE_TITLE\" > /www/index.html && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -88,7 +95,8 @@
         "zh-CN": "在 Desktop 中查看已退出的容器",
         "fil": "Tingnan ang humintong container sa Desktop",
         "es": "Inspecciona el contenedor detenido en Desktop",
-        "vi": "Kiểm tra container đã thoát trong Desktop"
+        "vi": "Kiểm tra container đã thoát trong Desktop",
+        "ru": "Изучите завершившийся контейнер в Desktop"
       },
       "check": {
         "kind": "desktop-inspect-exited",
@@ -104,7 +112,8 @@
         "zh-CN": "读取启动错误日志",
         "fil": "Basahin ang error sa pagsisimula",
         "es": "Lee el error de inicio",
-        "vi": "Đọc lỗi khởi động"
+        "vi": "Đọc lỗi khởi động",
+        "ru": "Прочитайте ошибку запуска"
       },
       "command": "podbag logs lab-web",
       "check": {
@@ -125,7 +134,8 @@
         "zh-CN": "删除失败的容器",
         "fil": "Burahin ang pumalyang container",
         "es": "Elimina el contenedor que falló",
-        "vi": "Xóa container gặp lỗi"
+        "vi": "Xóa container gặp lỗi",
+        "ru": "Удалите сбойный контейнер"
       },
       "command": "podbag rm lab-web",
       "check": {
@@ -146,7 +156,8 @@
         "zh-CN": "补上缺少的设置并启动服务器",
         "fil": "Patakbuhin ang server gamit ang kailangang setting",
         "es": "Inicia el servidor con el ajuste requerido",
-        "vi": "Bổ sung cấu hình và chạy lại máy chủ"
+        "vi": "Bổ sung cấu hình và chạy lại máy chủ",
+        "ru": "Запустите сервер с недостающей настройкой"
       },
       "command": "podbag run -d --name lab-web -p 127.0.0.1:{port}:8080 -e 'SITE_TITLE=Recovered Podbag site' docker.io/library/busybox:1.37.0 sh -c 'if [ -z \"$SITE_TITLE\" ]; then echo \"SITE_TITLE is required\" >&2; exit 1; fi; mkdir -p /www && printf \"%s\\n\" \"$SITE_TITLE\" > /www/index.html && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -163,7 +174,8 @@
         "zh-CN": "在实验容器中查看端口",
         "fil": "Tingnan ang mga port sa Mga practice container",
         "es": "Consulta los puertos en Contenedores de práctica",
-        "vi": "Kiểm tra cổng trong Container thực hành"
+        "vi": "Kiểm tra cổng trong Container thực hành",
+        "ru": "Проверьте порты в разделе «Учебные контейнеры»"
       },
       "check": {
         "kind": "desktop-ports",
@@ -179,7 +191,8 @@
         "zh-CN": "在浏览器中打开页面",
         "fil": "Buksan ang pahina sa browser",
         "es": "Abre la página en el navegador",
-        "vi": "Mở trang trong trình duyệt"
+        "vi": "Mở trang trong trình duyệt",
+        "ru": "Откройте страницу в браузере"
       },
       "check": {
         "kind": "desktop-browser",
@@ -196,7 +209,8 @@
         "zh-CN": "停止容器",
         "fil": "Ihinto ang container",
         "es": "Detén el contenedor",
-        "vi": "Dừng container"
+        "vi": "Dừng container",
+        "ru": "Остановите контейнер"
       },
       "check": {
         "kind": "container-stopped",
@@ -217,7 +231,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm lab-web",
       "check": {
@@ -238,7 +253,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

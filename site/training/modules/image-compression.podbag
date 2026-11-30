@@ -36,6 +36,11 @@
       "title": "Podbag Training · Nén các image không dùng",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start image-compression.",
       "url": "https://podbag.dev/vi/blog/image-compression/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Сожмите неиспользуемые образы",
+      "guide": "Начните сессию командой podbag lab start image-compression.",
+      "url": "https://podbag.dev/ru/blog/image-compression/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取 busybox 镜像",
         "fil": "I-pull ang busybox image",
         "es": "Descarga la imagen busybox",
-        "vi": "Tải image busybox"
+        "vi": "Tải image busybox",
+        "ru": "Загрузите образ busybox"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "压缩镜像",
         "fil": "I-compress ang image",
         "es": "Comprime la imagen",
-        "vi": "Nén image"
+        "vi": "Nén image",
+        "ru": "Сожмите образ"
       },
       "command": "podbag system compress docker.io/library/busybox:1.37.0",
       "check": {
@@ -86,7 +93,8 @@
         "zh-CN": "查看 system df 的 Compressed 行",
         "fil": "Basahin ang Compressed na row ng system df",
         "es": "Lee la fila Compressed de system df",
-        "vi": "Đọc dòng Compressed của system df"
+        "vi": "Đọc dòng Compressed của system df",
+        "ru": "Прочитайте строку Compressed в выводе system df"
       },
       "command": "podbag system df",
       "check": {
@@ -103,7 +111,8 @@
         "zh-CN": "用压缩的镜像运行容器",
         "fil": "Patakbuhin ang container mula sa naka-compress na image",
         "es": "Ejecuta un contenedor con la imagen comprimida",
-        "vi": "Chạy container từ image đã nén"
+        "vi": "Chạy container từ image đã nén",
+        "ru": "Запустите контейнер из сжатого образа"
       },
       "command": "podbag run --rm docker.io/library/busybox:1.37.0 echo \"Hello from a compressed image\"",
       "check": {
@@ -120,7 +129,8 @@
         "zh-CN": "确认镜像已解压",
         "fil": "Tingnan na na-decompress na ang image",
         "es": "Comprueba que la imagen ya no está comprimida",
-        "vi": "Xem image đã được giải nén"
+        "vi": "Xem image đã được giải nén",
+        "ru": "Убедитесь, что образ распакован"
       },
       "command": "podbag system df",
       "check": {
@@ -137,7 +147,8 @@
         "zh-CN": "再次压缩镜像",
         "fil": "I-compress ulit ang image",
         "es": "Vuelve a comprimir la imagen",
-        "vi": "Nén image lần nữa"
+        "vi": "Nén image lần nữa",
+        "ru": "Снова сожмите образ"
       },
       "command": "podbag system compress docker.io/library/busybox:1.37.0",
       "check": {
@@ -154,7 +165,8 @@
         "zh-CN": "立即解压镜像",
         "fil": "I-decompress ngayon ang image",
         "es": "Descomprime la imagen ahora",
-        "vi": "Giải nén image ngay"
+        "vi": "Giải nén image ngay",
+        "ru": "Распакуйте образ сейчас"
       },
       "command": "podbag system decompress docker.io/library/busybox:1.37.0",
       "check": {
@@ -171,7 +183,8 @@
         "zh-CN": "查看压缩设置",
         "fil": "Ipakita ang setting ng compression",
         "es": "Muestra el ajuste de compresión",
-        "vi": "Xem cài đặt nén"
+        "vi": "Xem cài đặt nén",
+        "ru": "Покажите настройку сжатия"
       },
       "command": "podbag system compression",
       "check": {
@@ -188,7 +201,8 @@
         "zh-CN": "开启 idle 压缩",
         "fil": "I-on ang idle compression",
         "es": "Activa la compresión idle",
-        "vi": "Bật nén idle"
+        "vi": "Bật nén idle",
+        "ru": "Включите сжатие при простое"
       },
       "command": "podbag system compression idle --after 3d",
       "check": {
@@ -205,7 +219,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

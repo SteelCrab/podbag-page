@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Nakikinig ang container na udp-server sa UDP port 9999 at nagpa-publish ito ng 127.0.0.1:18111/udp; nagpapadala roon ng datagram ang client sa host network, at ipinapakita ito ng podbag logs',
     'es': 'El contenedor udp-server escucha en el puerto UDP 9999 y publica 127.0.0.1:18111/udp; un cliente en la red del host envía allí un datagrama, y podbag logs lo muestra',
     'vi': 'Container udp-server lắng nghe trên cổng UDP 9999 và công bố 127.0.0.1:18111/udp; một client trên mạng host gửi datagram tới đó, và podbag logs hiển thị nó',
+    'ru': 'Контейнер udp-server слушает UDP-порт 9999 и публикует 127.0.0.1:18111/udp; клиент в сети хоста отправляет туда датаграмму, а podbag logs показывает её',
 }
 
 WORDS = {
@@ -22,6 +23,7 @@ WORDS = {
     'fil': {'commands': 'podbag run · ps · logs', 'host': 'host network', 'datagram': 'datagram'},
     'es': {'commands': 'podbag run · ps · logs', 'host': 'red del host', 'datagram': 'datagrama'},
     'vi': {'commands': 'podbag run · ps · logs', 'host': 'mạng host', 'datagram': 'datagram'},
+    'ru': {'commands': 'podbag run · ps · logs', 'host': 'сеть хоста', 'datagram': 'датаграмма'},
 }
 
 

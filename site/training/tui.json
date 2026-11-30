@@ -28,7 +28,8 @@
         "zh-CN": "打开容器、镜像、卷或网络列表",
         "fil": "Buksan ang listahan ng Mga container, Mga image, Mga volume o Mga network",
         "es": "Abre la lista Contenedores, Imágenes, Volúmenes o Redes",
-        "vi": "Mở danh sách Container, Image, Volume hoặc Mạng"
+        "vi": "Mở danh sách Container, Image, Volume hoặc Mạng",
+        "ru": "Открыть список Контейнеры, Образы, Тома или Сети"
       }
     },
     {
@@ -43,7 +44,8 @@
         "zh-CN": "在列表中移动",
         "fil": "Lumipat sa listahan",
         "es": "Muévete por la lista",
-        "vi": "Di chuyển trong danh sách"
+        "vi": "Di chuyển trong danh sách",
+        "ru": "Перемещаться по списку"
       }
     },
     {
@@ -58,7 +60,8 @@
         "zh-CN": "显示全部详情",
         "fil": "Ipakita ang lahat ng detalye",
         "es": "Muestra todos los detalles",
-        "vi": "Hiện tất cả chi tiết"
+        "vi": "Hiện tất cả chi tiết",
+        "ru": "Показать все сведения"
       }
     },
     {
@@ -72,7 +75,8 @@
         "zh-CN": "搜索列表",
         "fil": "Maghanap sa listahan",
         "es": "Busca en la lista",
-        "vi": "Tìm trong danh sách"
+        "vi": "Tìm trong danh sách",
+        "ru": "Искать в списке"
       }
     },
     {
@@ -87,7 +91,8 @@
         "zh-CN": "打开操作菜单",
         "fil": "Buksan ang menu ng Mga aksyon",
         "es": "Abre el menú Acciones",
-        "vi": "Mở menu Thao tác"
+        "vi": "Mở menu Thao tác",
+        "ru": "Открыть меню действий"
       }
     },
     {
@@ -103,7 +108,8 @@
         "zh-CN": "启动、停止或重启容器",
         "fil": "Simulan, ihinto o i-restart ang container",
         "es": "Inicia, detén o reinicia un contenedor",
-        "vi": "Chạy, dừng hoặc khởi động lại container"
+        "vi": "Chạy, dừng hoặc khởi động lại container",
+        "ru": "Запустить, остановить или перезапустить контейнер"
       }
     },
     {
@@ -117,7 +123,8 @@
         "zh-CN": "显示容器的日志",
         "fil": "Ipakita ang mga log ng container",
         "es": "Muestra los registros de un contenedor",
-        "vi": "Xem nhật ký của container"
+        "vi": "Xem nhật ký của container",
+        "ru": "Показать журналы контейнера"
       }
     },
     {
@@ -131,7 +138,8 @@
         "zh-CN": "在容器中打开 shell",
         "fil": "Magbukas ng shell sa loob ng container",
         "es": "Abre un shell en un contenedor",
-        "vi": "Mở shell trong container"
+        "vi": "Mở shell trong container",
+        "ru": "Открыть оболочку в контейнере"
       }
     },
     {
@@ -145,7 +153,8 @@
         "zh-CN": "拉取镜像（在镜像列表中）",
         "fil": "Kumuha ng image (sa Mga image)",
         "es": "Descarga una imagen (en Imágenes)",
-        "vi": "Tải image (trong danh sách Image)"
+        "vi": "Tải image (trong danh sách Image)",
+        "ru": "Загрузить образ (в Образах)"
       }
     },
     {
@@ -159,7 +168,8 @@
         "zh-CN": "创建卷（在卷列表中）",
         "fil": "Gumawa ng volume (sa Mga volume)",
         "es": "Crea un volumen (en Volúmenes)",
-        "vi": "Tạo volume (trong danh sách Volume)"
+        "vi": "Tạo volume (trong danh sách Volume)",
+        "ru": "Создать том (в Томах)"
       }
     },
     {
@@ -173,7 +183,8 @@
         "zh-CN": "删除选中的项目（会先询问）",
         "fil": "Alisin ang napiling item (nagtatanong muna)",
         "es": "Elimina el elemento seleccionado (pregunta antes)",
-        "vi": "Xóa mục đang chọn (hỏi trước)"
+        "vi": "Xóa mục đang chọn (hỏi trước)",
+        "ru": "Удалить выбранный элемент (сначала спросит)"
       }
     },
     {
@@ -187,7 +198,8 @@
         "zh-CN": "删除所有未使用的项目（会先询问）",
         "fil": "Alisin ang lahat ng hindi ginagamit (nagtatanong muna)",
         "es": "Elimina todo lo que no se usa (pregunta antes)",
-        "vi": "Xóa mọi mục không dùng đến (hỏi trước)"
+        "vi": "Xóa mọi mục không dùng đến (hỏi trước)",
+        "ru": "Удалить всё неиспользуемое (сначала спросит)"
       }
     },
     {
@@ -201,7 +213,8 @@
         "zh-CN": "在 podbag 和 Docker 之间切换",
         "fil": "Magpalit sa pagitan ng podbag at Docker",
         "es": "Cambia entre podbag y Docker",
-        "vi": "Đổi giữa podbag và Docker"
+        "vi": "Đổi giữa podbag và Docker",
+        "ru": "Переключиться между podbag и Docker"
       }
     },
     {
@@ -217,7 +230,8 @@
         "zh-CN": "打开 Kubernetes、迁移或设置",
         "fil": "Buksan ang Kubernetes, Ilipat o Mga setting",
         "es": "Abre Kubernetes, Migrar o Ajustes",
-        "vi": "Mở Kubernetes, Di chuyển hoặc Cài đặt"
+        "vi": "Mở Kubernetes, Di chuyển hoặc Cài đặt",
+        "ru": "Открыть Kubernetes, миграцию или настройки"
       }
     },
     {
@@ -231,7 +245,8 @@
         "zh-CN": "显示所有快捷键",
         "fil": "Ipakita ang lahat ng key",
         "es": "Muestra todas las teclas",
-        "vi": "Hiện tất cả phím tắt"
+        "vi": "Hiện tất cả phím tắt",
+        "ru": "Показать все клавиши"
       }
     },
     {
@@ -245,7 +260,8 @@
         "zh-CN": "退出",
         "fil": "Umalis",
         "es": "Sale de la TUI",
-        "vi": "Thoát"
+        "vi": "Thoát",
+        "ru": "Выйти"
       }
     }
   ]

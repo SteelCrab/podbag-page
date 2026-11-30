@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Tumatakbo ang container na app sa isang cgroup na may memory.max at cpu.max; itinataas ng podbag update ang limitasyon sa memory mula 64 MiB hanggang 128 MiB habang tumatakbo ito',
     'es': 'El contenedor app se ejecuta en un cgroup con memory.max y cpu.max; podbag update sube el límite de memoria de 64 MiB a 128 MiB mientras se ejecuta',
     'vi': 'Container app chạy trong một cgroup có memory.max và cpu.max; podbag update nâng giới hạn bộ nhớ từ 64 MiB lên 128 MiB khi container đang chạy',
+    'ru': 'Контейнер app работает в cgroup с memory.max и cpu.max; podbag update поднимает лимит памяти с 64 MiB до 128 MiB, пока контейнер работает',
 }
 
 WORDS = {
@@ -42,6 +43,10 @@ WORDS = {
     'vi': {
         'limits': 'giới hạn',
         'half_cpu': '50000 100000 · nửa CPU',
+    },
+    'ru': {
+        'limits': 'лимиты',
+        'half_cpu': '50000 100000 · половина CPU',
     },
 }
 

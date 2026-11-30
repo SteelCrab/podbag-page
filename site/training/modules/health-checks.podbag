@@ -37,6 +37,11 @@
       "title": "Podbag Training · Kiểm tra máy chủ web có hoạt động tốt không",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start health-checks.",
       "url": "https://podbag.dev/vi/blog/health-checks/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Проверьте, что веб-сервер исправен",
+      "guide": "Начните сессию командой podbag lab start health-checks.",
+      "url": "https://podbag.dev/ru/blog/health-checks/"
     }
   },
   "steps": [
@@ -49,7 +54,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -70,7 +76,8 @@
         "zh-CN": "运行带健康检查的 Web 服务器",
         "fil": "Patakbuhin ang web server na may health check",
         "es": "Ejecuta un servidor web con una comprobación de salud",
-        "vi": "Chạy máy chủ web có kiểm tra sức khỏe"
+        "vi": "Chạy máy chủ web có kiểm tra sức khỏe",
+        "ru": "Запустите веб-сервер с проверкой работоспособности"
       },
       "command": "podbag run -d --name web -p 127.0.0.1:{port}:8080 --health-cmd 'wget -q -O /dev/null http://127.0.0.1:8080/' --health-interval 2s --health-timeout 1s --health-retries 3 docker.io/library/busybox:1.37.0 sh -c 'mkdir -p /www && printf \"%s\\n\" \"Hello from web\" > /www/index.html && exec httpd -f -p 8080 -h /www'",
       "check": {
@@ -87,7 +94,8 @@
         "zh-CN": "在 ps 中查看健康状态",
         "fil": "Tingnan ang health sa ps",
         "es": "Mira la salud en ps",
-        "vi": "Xem sức khỏe trong ps"
+        "vi": "Xem sức khỏe trong ps",
+        "ru": "Посмотрите состояние работоспособности в выводе ps"
       },
       "command": "podbag ps",
       "check": {
@@ -104,7 +112,8 @@
         "zh-CN": "用 inspect 读取检查结果",
         "fil": "Basahin ang mga resulta gamit ang inspect",
         "es": "Lee los resultados con inspect",
-        "vi": "Đọc kết quả kiểm tra bằng inspect"
+        "vi": "Đọc kết quả kiểm tra bằng inspect",
+        "ru": "Прочитайте результаты проверок с помощью inspect"
       },
       "command": "podbag inspect web",
       "check": {
@@ -121,7 +130,8 @@
         "zh-CN": "在实验容器中查看端口",
         "fil": "Tingnan ang mga port sa Mga practice container",
         "es": "Consulta los puertos en Contenedores de práctica",
-        "vi": "Kiểm tra cổng trong Container thực hành"
+        "vi": "Kiểm tra cổng trong Container thực hành",
+        "ru": "Проверьте порты в разделе «Учебные контейнеры»"
       },
       "check": {
         "kind": "desktop-ports",
@@ -137,7 +147,8 @@
         "zh-CN": "在浏览器中打开页面",
         "fil": "Buksan ang pahina sa browser",
         "es": "Abre la página en el navegador",
-        "vi": "Mở trang trong trình duyệt"
+        "vi": "Mở trang trong trình duyệt",
+        "ru": "Откройте страницу в браузере"
       },
       "check": {
         "kind": "desktop-browser",
@@ -154,7 +165,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm -f web",
       "check": {
@@ -175,7 +187,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

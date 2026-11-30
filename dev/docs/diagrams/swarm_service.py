@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Sa swarm na may iisang node, pinapatakbo ng service na web ang mga replica nito bilang mga container na web.1, web.2 at web.3 sa network na ingress',
     'es': 'En un swarm de un nodo, el servicio web ejecuta sus réplicas como los contenedores web.1, web.2 y web.3 en la red ingress',
     'vi': 'Trong swarm một nút, dịch vụ web chạy các bản sao dưới dạng container web.1, web.2 và web.3 trong mạng ingress',
+    'ru': 'В swarm из одного узла сервис web запускает свои реплики как контейнеры web.1, web.2 и web.3 в сети ingress',
 }
 
 WORDS = {
@@ -77,6 +78,15 @@ WORDS = {
         'task': 'task · httpd :8080',
         'added': 'thêm bằng scale',
         'runs_tasks': 'chạy các task',
+    },
+    'ru': {
+        'commands': 'swarm · service · podbag ps',
+        'service': 'сервис web',
+        'replicas': 'реплики: 2, затем 3',
+        'swarm_note': 'один узел: эта сессия',
+        'task': 'задача · httpd :8080',
+        'added': 'добавлен через scale',
+        'runs_tasks': 'запускает задачи',
     },
 }
 

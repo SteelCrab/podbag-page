@@ -36,6 +36,11 @@
       "title": "Podbag Training · Lưu thay đổi của container thành image",
       "guide": "Bắt đầu phiên thực hành bằng podbag lab start container-changes.",
       "url": "https://podbag.dev/vi/blog/container-changes/"
+    },
+    "ru": {
+      "title": "Обучение Podbag · Сохраните изменения контейнера как образ",
+      "guide": "Начните сессию командой podbag lab start container-changes.",
+      "url": "https://podbag.dev/ru/blog/container-changes/"
     }
   },
   "steps": [
@@ -48,7 +53,8 @@
         "zh-CN": "拉取镜像",
         "fil": "I-pull ang image",
         "es": "Descarga la imagen",
-        "vi": "Tải image về"
+        "vi": "Tải image về",
+        "ru": "Загрузите образ"
       },
       "command": "podbag pull docker.io/library/busybox:1.37.0",
       "check": {
@@ -69,7 +75,8 @@
         "zh-CN": "运行写入文件的容器",
         "fil": "Patakbuhin ang container na sumusulat ng file",
         "es": "Ejecuta un contenedor que escribe un archivo",
-        "vi": "Chạy container ghi một tệp"
+        "vi": "Chạy container ghi một tệp",
+        "ru": "Запустите контейнер, который записывает файл"
       },
       "command": "podbag run --name app docker.io/library/busybox:1.37.0 sh -c 'echo \"Hello from app\" > /hello.txt'",
       "check": {
@@ -87,7 +94,8 @@
         "zh-CN": "列出容器更改的文件",
         "fil": "Ilista ang mga file na binago ng container",
         "es": "Muestra los archivos que cambió el contenedor",
-        "vi": "Xem các tệp container đã thay đổi"
+        "vi": "Xem các tệp container đã thay đổi",
+        "ru": "Выведите список файлов, которые изменил контейнер"
       },
       "command": "podbag diff app",
       "check": {
@@ -104,7 +112,8 @@
         "zh-CN": "将更改保存为镜像",
         "fil": "I-save ang mga pagbabago bilang image",
         "es": "Guarda los cambios como imagen",
-        "vi": "Lưu thay đổi thành image"
+        "vi": "Lưu thay đổi thành image",
+        "ru": "Сохраните изменения как образ"
       },
       "command": "podbag commit app app-snapshot:1",
       "check": {
@@ -121,7 +130,8 @@
         "zh-CN": "从新镜像读取文件",
         "fil": "Basahin ang file mula sa bagong image",
         "es": "Lee el archivo desde la imagen nueva",
-        "vi": "Đọc tệp từ image mới"
+        "vi": "Đọc tệp từ image mới",
+        "ru": "Прочитайте файл из нового образа"
       },
       "command": "podbag run --rm app-snapshot:1 cat /hello.txt",
       "check": {
@@ -138,7 +148,8 @@
         "zh-CN": "将容器文件导出为 tar",
         "fil": "I-export ang mga file ng container bilang tar",
         "es": "Exporta los archivos del contenedor como tar",
-        "vi": "Xuất các tệp của container thành tar"
+        "vi": "Xuất các tệp của container thành tar",
+        "ru": "Экспортируйте файлы контейнера в tar"
       },
       "command": "podbag export -o app.tar app",
       "check": {
@@ -155,7 +166,8 @@
         "zh-CN": "删除容器",
         "fil": "Burahin ang container",
         "es": "Elimina el contenedor",
-        "vi": "Xóa container"
+        "vi": "Xóa container",
+        "ru": "Удалите контейнер"
       },
       "command": "podbag rm app",
       "check": {
@@ -176,7 +188,8 @@
         "zh-CN": "删除新镜像",
         "fil": "Burahin ang bagong image",
         "es": "Elimina la imagen nueva",
-        "vi": "Xóa image mới"
+        "vi": "Xóa image mới",
+        "ru": "Удалите новый образ"
       },
       "command": "podbag rmi app-snapshot:1",
       "check": {
@@ -197,7 +210,8 @@
         "zh-CN": "结束实验",
         "fil": "Tapusin ang session",
         "es": "Termina la sesión",
-        "vi": "Kết thúc phiên thực hành"
+        "vi": "Kết thúc phiên thực hành",
+        "ru": "Завершите учебную сессию"
       },
       "command": "exit",
       "check": {

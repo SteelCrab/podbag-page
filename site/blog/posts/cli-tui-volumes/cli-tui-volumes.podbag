@@ -28,6 +28,10 @@
     "fil": {
       "title": "Lab · Pamahalaan ang volume gamit ang CLI at TUI",
       "guide": "Sa prompt na volume-lab, patakbuhin ang podbag volume create my-api at pagkatapos ang podbag volume ls.\nPatakbuhin ang podbag tui. Gamitin ang Tab para buksan ang Volumes. Piliin ang my-api at pindutin ang Enter para siyasatin ito. Bumalik gamit ang Esc, at pindutin ang d at y para burahin ito. Pindutin ang q para bumalik sa terminal.\nPatakbuhin ang podbag volume ls para tingnan ang resulta. I-type ang exit para linisin ang lab."
+    },
+    "ru": {
+      "title": "Практика · Управляйте томом в CLI и TUI",
+      "guide": "В приглашении volume-lab введите podbag volume create my-api, затем podbag volume ls.\nЗапустите podbag tui. Клавишей Tab откройте «Тома». Выберите my-api и нажмите Enter, чтобы посмотреть сведения. Нажмите Esc, затем d и y, чтобы удалить том. Нажмите q, чтобы вернуться в оболочку.\nВыполните podbag volume ls, чтобы проверить удаление. Введите exit, чтобы очистить сессию и выйти."
     }
   }
 }

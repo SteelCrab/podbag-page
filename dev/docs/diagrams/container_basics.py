@@ -12,6 +12,7 @@ ALT = {
     'fil': 'Pinapatakbo ng terminal ang container na hello-web mula sa image na busybox sa practice session; inihihinto ito ng Podbag Desktop',
     'es': 'La terminal ejecuta el contenedor hello-web desde la imagen busybox en la sesión de práctica; Podbag Desktop lo detiene',
     'vi': 'Terminal chạy container hello-web từ image busybox trong phiên thực hành; Podbag Desktop dừng container này',
+    'ru': 'Терминал запускает контейнер hello-web из образа busybox в учебной сессии; Podbag Desktop останавливает его',
 }
 
 

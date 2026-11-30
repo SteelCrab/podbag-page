@@ -8,6 +8,10 @@
     "ko": {
       "title": "Podbag Training · 컨테이너를 바꿔도 파일 남기기",
       "guide": "podbag lab start volume-persistence 명령으로 실습을 시작합니다."
+    },
+    "ru": {
+      "title": "Обучение Podbag · Сохраните файлы при смене контейнеров",
+      "guide": "Начните сессию командой podbag lab start volume-persistence."
     }
   }
 }
