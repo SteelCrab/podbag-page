@@ -8,6 +8,7 @@ The website of [podbag](https://github.com/SteelCrab/podbag): [podbag.dev](https
 
 - [What is here](#what-is-here)
 - [Build it](#build-it)
+- [Edit the user guides](#edit-the-user-guides)
 - [Write a blog post](#write-a-blog-post)
 - [Add a Training module](#add-a-training-module)
 - [Deploy it](#deploy-it)
@@ -19,6 +20,8 @@ The website of [podbag](https://github.com/SteelCrab/podbag): [podbag.dev](https
   (en, ko, ja, zh-CN, fil, es, vi).
 - `site/style.css`, `site/main.js`, `site/404.html`, `site/_headers`: the rest of the site.
 - `dev/docs/site.py`: builds every language into one folder.
+- `site/docs/` contains the English and Korean user guides. The site also builds the technical
+  reference from the engine repository's `docs/usage.md`.
 - `site/training/`: the Training modules and their list. See [Add a Training module](#add-a-training-module).
 - `site/cloudflare.config.ts`: the Cloudflare Worker that serves the folder.
 
@@ -38,6 +41,13 @@ python3 -m http.server -d _site 8000                     # look at it
 
 - `PODBAG_REPO=/path/to/podbag` uses another clone.
 - Every language must have every English string. The build stops if one is missing.
+
+## Edit the user guides
+
+- Edit the matching Markdown files in `site/docs/en/` and `site/docs/ko/`.
+- Use the same section IDs in both files, for example `## Run a container {#containers}`.
+- The docs index is available in every site language. Untranslated guides link to the English pages.
+- Build the site and run `python3 dev/docs/check_links.py _site` to check guide links and section IDs.
 
 ## Write a blog post
 

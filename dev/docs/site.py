@@ -8,6 +8,7 @@ The pictures, videos, install.sh and version come from the podbag repository: a 
 this folder (../podbag), or the folder in PODBAG_REPO.
 
 The blog (dev/docs/blog.py, posts in site/blog/posts) is at /blog/ and /<lang>/blog/.
+Documentation (dev/docs/guide.py, guides in site/docs) is at /docs/ and /<lang>/docs/.
 Training (dev/docs/training.py, modules in site/training) is at /training/ and /<lang>/training/.
 
 usage: python3 dev/docs/site.py OUT
@@ -27,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blog  # noqa: E402
+import guide  # noqa: E402
 import training  # noqa: E402
 from comparisons import Metric, Reading, picker, series  # noqa: E402
 
@@ -272,9 +274,11 @@ def main():
         (SITE / "404.html").read_text(),
         {"lang_links": " · ".join(f'<a href="/{path_of(c)}" hreflang="{c}" lang="{c}">{n}</a>'
                                   for c, n in LANGS)}, "en"))
-    posts = blog.build(out, sys.modules[__name__], words_of)
+    pages = blog.Builder(out, sys.modules[__name__], words_of)
+    posts = pages.build()
+    docs_pages = guide.build(pages)
     modules = training.build(out, sys.modules[__name__], words_of)
-    print(f"built {len(LANGS)} languages, {posts} blog posts and {modules} training modules into {out}")
+    print(f"built {len(LANGS)} languages, {posts} blog posts, {docs_pages} documentation pages and {modules} training modules into {out}")
 
 
 if __name__ == "__main__":

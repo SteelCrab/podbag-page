@@ -178,6 +178,9 @@ class Markdown:
              (media, src) pairs for a <picture>.
     """
 
+    heading_slug = staticmethod(slug)
+    first_duplicate = 2
+
     def __init__(self, lang="en", root="", base="", code_button="", picture=None, table_label="", *, outline=""):
         self.lang, self.root, self.base = lang, root, base
         self.code_button, self.picture = code_button, picture
@@ -258,8 +261,8 @@ class Markdown:
         level = max(level, 2)  # the page's title is the only <h1>
         explicit = re.match(r"^(.*?)\s*\{#([\w-]+)\}$", text)
         label = self.inline(explicit[1] if explicit else text)
-        ident = explicit[2] if explicit else slug(label)
-        base, n = ident, 2
+        ident = explicit[2] if explicit else self.heading_slug(label)
+        base, n = ident, self.first_duplicate
         while ident in self.ids:
             ident, n = f"{base}-{n}", n + 1
         self.ids.add(ident)
@@ -716,7 +719,7 @@ class Builder:
         gh = "https://github.com/SteelCrab/podbag"
         resources = [
             (root + self.training_path(lang), w["nav_training"]),
-            (f"{gh}/blob/main/docs/usage.md", w["blog_res_docs"]),
+            (root + self.site.path_of(lang) + "docs/", w["blog_res_docs"]),
             (gh, "GitHub"),
             (f"{gh}/releases", w["footer_releases"]),
             (feed, w["blog_res_rss"]),
@@ -779,6 +782,7 @@ class Builder:
             "blog": root + self.blog_path(lang), "feed": root + self.blog_path(lang) + "feed.xml",
             "training": root + self.site.path_of(lang) + "training/",
             "blog_current": ' aria-current="true"', "training_current": "",
+            "docs": root + self.site.path_of(lang) + "docs/", "docs_current": "", "body_class": "blog",
             "canonical": self.url + path, "lang_menu": menu, "lang_links": line,
             "jsonld": "", "social": "",
         })
