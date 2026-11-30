@@ -68,13 +68,13 @@ def path_of(code):
     return "" if code == "en" else f"{code}/"
 
 
-# Values in the Linux benchmarks. Keep root and rootless results separate.
+# Values in the Linux benchmarks (podbag 0.4.1). The charts show podbag's better mode.
 LINUX = {
-    "start": ("ms", {"podbag-rootless": 4.1, "podbag-root": 4.4, "kiri": 9.1, "podman": 46.4, "docker": 73.8}),
-    "mem": ("MiB", {"podbag-root": 105, "kiri": 109, "podbag-rootless": 117, "podman": 203, "docker": 562}),
-    "disk": ("MiB", {"podbag-root": 902, "podbag-rootless": 944, "podman": 1783, "kiri": 2960, "docker": 2970}),
-    "cache": ("MiB", {"podbag-rootless": 324, "podbag-root": 333, "kiri": 960, "podman": 975, "docker": 982}),
-    "idle": ("", {"podbag-rootless": 0, "podbag-root": 0, "kiri": 1, "podman": 1, "docker": 4}),
+    "start": ("ms", {"podbag-root": 5.9, "kiri": 9.8, "podman": 56.9, "docker": 73.7}),
+    "mem": ("MiB", {"podbag-root": 109, "kiri": 120, "podman": 217, "docker": 576}),
+    "disk": ("MiB", {"podbag-root": 903, "podman": 1783, "kiri": 2960, "docker": 2970}),
+    "cache": ("MiB", {"podbag-root": 342, "kiri": 964, "podman": 971, "docker": 983}),
+    "idle": ("", {"podbag-rootless": 0, "podbag-root": 0, "kiri": 1, "podman": 2, "docker": 4}),
 }
 
 
@@ -97,8 +97,8 @@ def homepage_comparisons(template, words, lang, root):
         linux[key] = Metric(title, [reading(k, v, unit, lang) for k, v in values.items()], caption)
 
     panels = []
-    for key, metric, engine in (("start", "start", "podbag-rootless"), ("idle", "idle", "podbag-rootless"),
-                                ("memory", "cache", "podbag-rootless"), ("disk", "disk", "podbag-root")):
+    for key, metric, engine in (("start", "start", "podbag-root"), ("idle", "idle", "podbag-rootless"),
+                                ("memory", "cache", "podbag-root"), ("disk", "disk", "podbag-root")):
         unit, values = LINUX[metric]
         value, baseline = values[engine], values["docker"]
         reduction = key in ("memory", "disk")
@@ -115,7 +115,7 @@ def homepage_comparisons(template, words, lang, root):
         }, lang))
 
     storage = []
-    for key, label, engine in (("cache", "fact_memory", "podbag-rootless"), ("disk", "fact_disk", "podbag-root")):
+    for key, label, engine in (("cache", "fact_memory", "podbag-root"), ("disk", "fact_disk", "podbag-root")):
         unit, values = LINUX[key]
         rows = [reading(k, values[k], unit, lang) for k in (engine, "docker")]
         storage.append(Metric(words[label], rows, f'{linux[key].name} · {linux[key].caption}'))
@@ -197,6 +197,30 @@ def moved(out):
     print(f"wrote pages that point to {URL} into {out}")
 
 
+def animation(stem, code):
+    """The name of an animated picture and its video (intro, perf) in this language, and the
+    picture's description: its aria-label, which dev/docs/<stem>.py writes with the numbers.
+    A language without its own picture and video gets the English ones."""
+    name = f"{stem}-{code}"
+    if code == "en" or not ((REPO / f"docs/images/{name}.svg").is_file()
+                            and (REPO / f"docs/media/{name}.mp4").is_file()):
+        name = stem
+    svg = (REPO / f"docs/images/{name}.svg").read_text()
+    label = re.search(r'<svg[^>]*\saria-label="([^"]*)"', svg).group(1)
+    return name, html.unescape(label)
+
+
+def animation_block(stem, code, root, note):
+    """The picture and the video link of an animation that the home page shows only when the
+    podbag repository has it (kind.svg came with podbag 0.4.1's benchmarks)."""
+    if not (REPO / f"docs/images/{stem}.svg").is_file():
+        return ""
+    name, alt = animation(stem, code)
+    return (f'<div class="intro reveal"><img src="{root}images/{name}.svg" '
+            f'alt="{html.escape(alt, quote=True)}" width="800" height="450" loading="lazy"></div>\n'
+            f'      <p class="note reveal">{note}: <a href="{root}media/{name}.mp4">{name}.mp4</a></p>')
+
+
 def need_repo():
     if not (REPO / "Cargo.toml").is_file() or not (REPO / "install.sh").is_file():
         raise SystemExit(
@@ -261,6 +285,9 @@ def main():
                 f'<a href="{root}{path_of(c)}" hreflang="{c}" lang="{c}">{n}</a>' for c, n in LANGS),
             "storage": "storage" if code == "en" else f"storage-{code}",
             "storage_alt": alts[code],
+            **{key: value for stem in ("intro", "perf")
+               for key, value in zip((stem, f"{stem}_alt"), animation(stem, code))},
+            "kind_block": animation_block("kind", code, root, words["kind_video"]),
             **homepage_comparisons(fact_template, words, code, root),
             "session_html": session_html(lines),
             "session_json": json.dumps(lines, ensure_ascii=False).replace("</", "<\\/"),
