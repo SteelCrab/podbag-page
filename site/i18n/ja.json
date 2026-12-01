@@ -146,7 +146,7 @@
   "compare_note": "¹ 試験的。² Mac 1台で測定。Docker は Docker Desktop で測定。",
   "logos_note": "ロゴと製品名は、それぞれの所有者に帰属します。",
   "arch_alt": "Docker Engine: docker CLI が dockerd に頼み、dockerd が containerd に頼み、containerd がコンテナごとに shim を起動します。イメージはレイヤーです。podbag: コマンドがコンテナを自分で作り、ユーザーごとに keeper が1つ、動いているコンテナを見守ります。イメージはファイルで、それぞれ1回だけ保存します。",
-  "intro_title": "35秒の紹介動画",
+  "intro_title": "66秒の紹介動画",
   "nav_docs": "文書",
   "guide_title": "Podbag の文書",
   "guide_lead": "インストールから、必要なコマンド、メニュー、ショートカットまで確認できます。",

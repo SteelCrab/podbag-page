@@ -146,7 +146,7 @@
   "compare_note": "¹ Experimental. ² Sinukat sa isang Mac, gamit ang Docker Desktop para sa Docker.",
   "logos_note": "Ang mga logo at pangalan ng produkto ay pag-aari ng kanilang mga may-ari.",
   "arch_alt": "Docker Engine: kinakausap ng docker CLI ang dockerd, na kumakausap sa containerd, na nagsisimula ng shim bawat container; mga layer ang mga image. podbag: ang command mismo ang gumagawa ng bawat container, at isang keeper bawat user ang nagbabantay habang tumatakbo ang mga ito; mga file ang mga image, bawat isa iniimbak nang isang beses.",
-  "intro_title": "Ang intro, sa loob ng 35 segundo",
+  "intro_title": "Ang intro, sa loob ng 66 segundo",
   "nav_docs": "Dokumentasyon",
   "guide_title": "Dokumentasyon ng Podbag",
   "guide_lead": "Matutong gumamit ng Podbag o hanapin ang kailangan mong command, menu, o shortcut.",
