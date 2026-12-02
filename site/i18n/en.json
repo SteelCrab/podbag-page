@@ -249,6 +249,8 @@
   "brand_title": "podbag logo",
   "brand_lead": "Logo files for talks, videos, posters and articles. SVG for print and any size, PNG (2048 px, transparent) for slides and video.",
   "brand_download_all": "Download all (ZIP)",
+  "brand_copy_image": "Copy image",
+  "brand_copy_fail": "Copy failed",
   "brand_icon": "App icon",
   "brand_icon_desc": "The lilac icon of Podbag Desktop. Use it for avatars, app lists and thumbnails.",
   "brand_mark": "Mark",

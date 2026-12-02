@@ -263,6 +263,16 @@ kbd {
 .tile { display: grid; place-items: center; min-height: 168px; padding: 28px 24px; overflow: hidden; }
 .tile-light { background: #ffffff; }
 .tile-dark { background: #0d0d0d; }
+.brand-card .tile { position: relative; padding-top: 44px; }
+.copy-image {
+  position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border: 1px solid #e1e0d9; border-radius: 7px; background: #ffffff; color: #52514e;
+  font: 600 13px/1.5 var(--sans); cursor: pointer;
+}
+.copy-image[hidden] { display: none; }
+.copy-image:hover { border-color: #8b65bf; color: #0b0b0b; }
+.tile-dark .copy-image { border-color: #2c2c2a; background: #1a1a19; color: #c3c2b7; }
+.tile-dark .copy-image:hover { border-color: #b88ae0; color: #f0efec; }
 .tile img, .tile svg { display: block; max-width: 100%; height: auto; max-height: 96px; }
 .brand-card figcaption {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

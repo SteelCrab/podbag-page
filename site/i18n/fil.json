@@ -249,6 +249,8 @@
   "brand_title": "Logo ng podbag",
   "brand_lead": "Mga file ng logo para sa mga presentasyon, video, poster at artikulo. SVG para sa print at anumang laki, PNG (2048 px, transparent) para sa slides at video.",
   "brand_download_all": "I-download lahat (ZIP)",
+  "brand_copy_image": "Kopyahin ang larawan",
+  "brand_copy_fail": "Hindi nakopya",
   "brand_icon": "App icon",
   "brand_icon_desc": "Ang lilac na icon ng Podbag Desktop. Gamitin ito sa avatar, listahan ng app at thumbnail.",
   "brand_mark": "Marka",

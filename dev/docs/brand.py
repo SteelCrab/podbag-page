@@ -282,13 +282,26 @@ def write_files(out, words):
                 add(f"{kind}/{variant}.{kind}", data)
 
 
-def card(variant, label, files):
-    _, _, w, h = view_box(variant)
+COPY_ICON = ('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" '
+             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>')
+
+
+def copy_image(w, png):
+    """Puts the PNG on the clipboard, to paste into slides. Hidden until main.js knows the browser can."""
+    return (f'<button type="button" class="copy-image" data-copy-image="{png}" '
+            f'data-copied="{blog.attr(w["copied"])}" data-fail="{blog.attr(w["brand_copy_fail"])}" hidden>'
+            f'{COPY_ICON}{w["brand_copy_image"]}</button>')
+
+
+def card(variant, label, files, w):
+    _, _, width, height = view_box(variant)
     tile = "tile-dark" if variant.endswith("-white") else "tile-light"
-    height = 96
+    shown = 96
     return (f'<figure class="brand-card"><div class="tile {tile}">'
             f'<img src="{files}svg/{variant}.svg" alt="{html.escape(html.unescape(label), quote=True)}" '
-            f'width="{round(height * w / h)}" height="{height}" loading="lazy"></div>'
+            f'width="{round(shown * width / height)}" height="{shown}" loading="lazy">'
+            f'{copy_image(w, f"{files}png/{variant}.png")}</div>'
             f'<figcaption><span>{label}</span><span class="brand-files">'
             f'<a href="{files}svg/{variant}.svg" download>SVG</a>'
             f'<a href="{files}png/{variant}.png" download>PNG</a></span></figcaption></figure>')
@@ -309,7 +322,7 @@ def rearranged():
 def content(w, english, files, copy):
     parts = []
     for title, desc, variants in SECTIONS:
-        cards = "".join(card(v, w[label], files) for v, label in variants)
+        cards = "".join(card(v, w[label], files, w) for v, label in variants)
         parts.append(f'<section class="brand-section"><h2>{w[title]}</h2><p>{w[desc]}</p>'
                      f'<div class="brand-cards">{cards}</div></section>')
 

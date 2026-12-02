@@ -249,6 +249,8 @@
   "brand_title": "podbag 로고",
   "brand_lead": "발표, 영상, 포스터, 기사에 쓸 로고 파일입니다. 인쇄와 큰 크기에는 SVG를, 슬라이드와 영상에는 PNG(2048px, 투명 배경)를 쓰세요.",
   "brand_download_all": "전체 내려받기 (ZIP)",
+  "brand_copy_image": "이미지 복사",
+  "brand_copy_fail": "복사 실패",
   "brand_icon": "앱 아이콘",
   "brand_icon_desc": "Podbag Desktop의 라일락색 아이콘입니다. 프로필 사진, 앱 목록, 썸네일에 쓰세요.",
   "brand_mark": "마크",

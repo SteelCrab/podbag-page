@@ -241,6 +241,27 @@ class Pages(unittest.TestCase):
                 if page_path == brand_page(lang):
                     self.assertEqual(blog, [], f"{page_path}: only the logo link is current")
 
+    def test_copy_image_buttons(self):
+        """Each logo tile has a button that copies its PNG, for pasting into slides.
+
+        The button starts hidden: main.js shows it only where the browser can copy images."""
+        for lang in LANGS:
+            tags = self.page(lang).tags
+            previews = [attrs["src"].rsplit("/", 1)[1].removesuffix(".svg") for tag, attrs, around in tags
+                        if tag == "img" and "brand-card" in around]
+            buttons = [attrs for tag, attrs, around in tags
+                       if tag == "button" and "data-copy-image" in attrs and "brand-card" in around]
+            self.assertEqual([a["data-copy-image"].rsplit("/", 1)[1] for a in buttons],
+                             [f"{name}.png" for name in previews], lang)
+            for attrs in buttons:
+                file = self.target(brand_page(lang), attrs["data-copy-image"])
+                self.assertTrue(file.is_file(), f"{lang}: {attrs['data-copy-image']}")
+                self.assertIn("hidden", attrs, lang)
+                self.assertEqual(attrs["data-copied"], WORDS[lang]["copied"], lang)
+                self.assertEqual(attrs["data-fail"], WORDS[lang]["brand_copy_fail"], lang)
+            text = "".join(self.page(lang).text)
+            self.assertIn(WORDS[lang]["brand_copy_image"], text, lang)
+
     def test_terms_binding_note(self):
         english = WORDS["en"]["brand_terms_text"]
         en = "".join(self.page("en").text)

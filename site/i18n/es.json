@@ -249,6 +249,8 @@
   "brand_title": "Logo de podbag",
   "brand_lead": "Archivos del logo para charlas, vídeos, carteles y artículos. SVG para imprenta y cualquier tamaño; PNG (2048 px, fondo transparente) para diapositivas y vídeo.",
   "brand_download_all": "Descargar todo (ZIP)",
+  "brand_copy_image": "Copiar imagen",
+  "brand_copy_fail": "No se copió",
   "brand_icon": "Icono de la app",
   "brand_icon_desc": "El icono lila de Podbag Desktop. Úsalo en avatares, listas de apps y miniaturas.",
   "brand_mark": "Símbolo",
