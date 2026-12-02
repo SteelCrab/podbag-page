@@ -88,3 +88,7 @@
 /training/modules/*
   Content-Type: application/json
   Content-Disposition: attachment
+
+/brand/files/*
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=86400

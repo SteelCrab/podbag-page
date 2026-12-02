@@ -23,6 +23,8 @@ The website of [podbag](https://github.com/SteelCrab/podbag): [podbag.dev](https
 - `site/docs/` contains user guides and localized technical references for the site's seven
   languages. The English technical reference comes from the engine repository's `docs/usage.md`.
 - `site/training/`: the Training modules and their list. See [Add a Training module](#add-a-training-module).
+- `site/brand/`: the logo files of `/brand/` (SVG, PNG). `dev/docs/brand.py make` draws them from
+  the podbag repository's `desktop/icons/bulk-bag.png`; see the top of that file.
 - `site/cloudflare.config.ts`: the Cloudflare Worker that serves the folder.
 
 The build also takes these from the podbag repository:

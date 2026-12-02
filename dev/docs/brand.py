@@ -16,13 +16,18 @@
 The site build only copies these files and needs nothing outside Python's standard library.
 """
 import hashlib
+import html
 import math
 import os
 import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import blog  # noqa: E402
 
 PAGE = Path(__file__).resolve().parents[2]
 SITE = PAGE / "site"
@@ -213,6 +218,144 @@ def make(font):
         subprocess.run(["rsvg-convert", *side, "-o", str(FILES / "png" / f"{variant}.png"), str(svg)], check=True)
     (FILES / "source.sha256").write_text(f"{source_hash(REPO)}  {SOURCE}\n")
     print(f"wrote {len(files)} logos into {FILES}")
+
+
+# The site build: standard library only.
+
+ZIP = "podbag-logos.zip"
+# Sections of the page: (heading key, description key, variants as (name, label key)).
+LABELS = tuple(zip(TONES, ("brand_on_light", "brand_on_dark", "brand_mono")))
+SECTIONS = (("brand_icon", "brand_icon_desc", (("podbag-icon", "brand_icon"),)),) + tuple(
+    (title, f"{title}_desc", tuple((f"podbag-{shape}-{tone}", label) for tone, label in LABELS))
+    for shape, title in (("mark", "brand_mark"), ("lockup", "brand_lockup"), ("stacked", "brand_stacked")))
+DONTS = ("stretch", "rotate", "recolor", "effects", "background", "rearrange")
+DOWNLOAD_ICON = ('<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" '
+                 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                 '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>')
+
+
+def view_box(variant):
+    text = (FILES / "svg" / f"{variant}.svg").read_text()
+    return [float(v) for v in re.search(r'viewBox="([^"]+)"', text).group(1).split()]
+
+
+def readme(words):
+    names = "\n".join(f"  svg/{v}.svg  png/{v}.png" for v in VARIANTS)
+    return (
+        "podbag logo files\n"
+        "=================\n\n"
+        "Guide: https://podbag.dev/brand/\n\n"
+        "SVG: print and any size. PNG: transparent, 2048 px on the long side, for slides and video.\n"
+        "-color: light backgrounds. -white: dark backgrounds and video. -black: one-color print.\n\n"
+        f"{names}\n\n"
+        "Colors\n"
+        f"  Lilac {COLORS['lilac']}  RGB 139 101 191\n"
+        f"  Ink   {COLORS['ink']}  RGB 11 11 11\n"
+        f"  White {COLORS['white']}  RGB 255 255 255\n"
+        f"  Black {COLORS['black']}  RGB 0 0 0 (one-color print)\n\n"
+        f"{words['brand_space_desc']}\n\n"
+        f"{words['brand_terms']}\n{words['brand_terms_text']}\n"
+    )
+
+
+def write_files(out, words):
+    """Copy the logo files to OUT/brand/files and zip them, with a README."""
+    files = out / "brand" / "files"
+    for kind in ("svg", "png"):
+        (files / kind).mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(files / ZIP, "w", zipfile.ZIP_DEFLATED) as archive:
+        def add(name, data):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, data)
+        add("README.txt", readme(words))
+        for kind in ("svg", "png"):
+            for variant in VARIANTS:
+                data = (FILES / kind / f"{variant}.{kind}").read_bytes()
+                (files / kind / f"{variant}.{kind}").write_bytes(data)
+                add(f"{kind}/{variant}.{kind}", data)
+
+
+def card(variant, label, files):
+    _, _, w, h = view_box(variant)
+    tile = "tile-dark" if variant.endswith("-white") else "tile-light"
+    height = 96
+    return (f'<figure class="brand-card"><div class="tile {tile}">'
+            f'<img src="{files}svg/{variant}.svg" alt="{html.escape(html.unescape(label), quote=True)}" '
+            f'width="{round(height * w / h)}" height="{height}" loading="lazy"></div>'
+            f'<figcaption><span>{label}</span><span class="brand-files">'
+            f'<a href="{files}svg/{variant}.svg" download>SVG</a>'
+            f'<a href="{files}png/{variant}.png" download>PNG</a></span></figcaption></figure>')
+
+
+def rearranged():
+    """The horizontal logo with the name first: the 'don't move things around' example."""
+    text = (FILES / "svg" / "podbag-lockup-color.svg").read_text()
+    bag, name = re.findall(r"<g .*?</g>", text)
+    _, _, width, height = view_box("podbag-lockup-color")
+    bag_w = view_box("podbag-mark-color")[2]
+    name_w = width - bag_w - height * GAP
+    return (f'<svg viewBox="0 0 {number(width)} {number(height)}" role="img" aria-hidden="true">'
+            f'<g transform="translate({number(name_w + height * GAP)} 0)">{bag}</g>'
+            f'<g transform="translate({number(-bag_w - height * GAP)} 0)">{name}</g></svg>')
+
+
+def content(w, english, files, copy):
+    parts = []
+    for title, desc, variants in SECTIONS:
+        cards = "".join(card(v, w[label], files) for v, label in variants)
+        parts.append(f'<section class="brand-section"><h2>{w[title]}</h2><p>{w[desc]}</p>'
+                     f'<div class="brand-cards">{cards}</div></section>')
+
+    swatches = "".join(
+        f'<li class="swatch"><span class="chip chip-{key}"></span><strong>{w[f"brand_color_{key}"]}</strong>'
+        f'<div class="code"><code>{COLORS[key]}</code>{copy}</div><span class="rgb">RGB {rgb}</span></li>'
+        for key, rgb in (("lilac", "139 101 191"), ("ink", "11 11 11"), ("white", "255 255 255")))
+    parts.append(f'<section class="brand-section"><h2>{w["brand_colors"]}</h2><p>{w["brand_colors_desc"]}</p>'
+                 f'<ul class="swatches">{swatches}</ul></section>')
+
+    parts.append(f'<section class="brand-section"><h2>{w["brand_space"]}</h2><p>{w["brand_space_desc"]}</p>'
+                 f'<div class="tile tile-light space-figure"><div class="space-box">'
+                 f'<img src="{files}svg/podbag-lockup-color.svg" alt="" width="341" height="80" loading="lazy">'
+                 f'</div></div></section>')
+
+    donts = []
+    for key in DONTS:
+        picture = (rearranged() if key == "rearrange" else
+                   f'<img src="{files}svg/podbag-lockup-color.svg" alt="" width="341" height="80" loading="lazy">')
+        donts.append(f'<li><div class="tile tile-light dont-{key}">{picture}</div>'
+                     f'<p><span aria-hidden="true">✕</span> {w[f"brand_dont_{key}"]}</p></li>')
+    parts.append(f'<section class="brand-section"><h2>{w["brand_dont"]}</h2>'
+                 f'<ul class="donts">{"".join(donts)}</ul></section>')
+
+    terms = f'<p>{w["brand_terms_text"]}</p>'
+    if w["brand_terms_binding"]:
+        terms += (f'<p class="terms-binding">{w["brand_terms_binding"]}</p>'
+                  f'<blockquote lang="en"><p>{english["brand_terms_text"]}</p></blockquote>')
+    parts.append(f'<section class="brand-section"><h2>{w["brand_terms"]}</h2>{terms}</section>')
+    return f'<div class="brand-page">{"".join(parts)}</div>'
+
+
+def build(pages):
+    """Write /brand/ and /<lang>/brand/ and the files they offer. Returns the number of pages."""
+    site, words = pages.site, pages.words
+    write_files(pages.out, words["en"])
+    targets = {c: site.path_of(c) + "brand/" for c in pages.langs}
+    for lang in pages.langs:
+        w, path = words[lang], targets[lang]
+        root = "../" * path.count("/")
+        files = root + "brand/files/"
+        band = (f'<div class="band"><div class="wrap"><h1 class="band-title">{w["brand_title"]}</h1>'
+                f'<p class="band-sub">{w["brand_lead"]}</p>'
+                f'<p class="brand-download"><a class="button" href="{files}{ZIP}" download>'
+                f'{DOWNLOAD_ICON}{w["brand_download_all"]}</a></p></div></div>')
+        pages.page(lang, path, {
+            "targets": targets, "page_title": w["brand_title"], "page_description": w["brand_lead"],
+            "alternates": pages.alternates(targets), "blog_current": "", "band": band,
+            "content": content(w, words["en"], files, blog.copy_button(w)), "side": "",
+            "body_class": "blog docs brand",
+        })
+    return len(pages.langs)
 
 
 def main():
