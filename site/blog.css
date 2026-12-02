@@ -245,3 +245,59 @@ kbd {
 .prose .comparison-card { margin: 18px 0 8px; }
 .comparison-table { margin: 8px 0 22px; color: var(--ink-2); font-size: 14px; }
 .comparison-table summary { width: fit-content; padding: 4px 12px; border-radius: 999px; }
+
+/* The logo page (/brand/). The tiles keep their background in both themes. */
+.brand-download { margin: 18px 0 30px; }
+.brand-download .button { display: inline-flex; align-items: center; gap: 8px; }
+.brand-page { max-width: 1040px; margin-inline: auto; padding-bottom: 24px; }
+.brand-section { margin-top: 40px; }
+.brand-section h2 { margin: 0 0 6px; font-size: 22px; }
+.brand-section > p { margin: 0 0 16px; color: var(--ink-2); max-width: 72ch; }
+.brand-cards, .swatches, .donts {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px; list-style: none; padding: 0; margin: 0;
+}
+.brand-card, .swatch, .donts li {
+  margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface);
+}
+.tile { display: grid; place-items: center; min-height: 168px; padding: 28px 24px; overflow: hidden; }
+.tile-light { background: #ffffff; }
+.tile-dark { background: #0d0d0d; }
+.tile img, .tile svg { display: block; max-width: 100%; height: auto; max-height: 96px; }
+.brand-card figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px;
+}
+.brand-card figcaption > span:first-child { flex: 1 1 0; min-width: 0; }
+.brand-files { display: flex; flex: none; gap: 8px; }
+.brand-files a {
+  padding: 3px 11px; border: 1px solid var(--line); border-radius: 7px;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.brand-files a:hover { border-color: var(--accent); }
+.swatches { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.swatch { display: grid; gap: 8px; padding-bottom: 14px; }
+.chip { display: block; height: 76px; border-bottom: 1px solid var(--line); }
+.chip-lilac { background: #8b65bf; }
+.chip-ink { background: #0b0b0b; }
+.chip-white { background: #ffffff; }
+.swatch strong, .swatch .rgb { padding-inline: 14px; }
+.swatch .rgb { color: var(--ink-2); font-size: 13.5px; }
+.swatch .code { margin: 0 14px; padding: 9px 12px; min-height: 40px; font: 14px/1.6 var(--mono); }
+.swatch .code button { top: 7px; right: 7px; }
+.space-figure { max-width: 640px; min-height: 0; padding: 32px; }
+.space-box { padding: 40px; outline: 2px dashed #8b65bf; outline-offset: -1px; }
+.space-box img { max-height: 80px; }
+.donts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.donts .tile { min-height: 132px; padding: 22px; }
+.donts .tile img, .donts .tile svg { max-height: 52px; }
+.donts p { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.donts p span { color: var(--again); font-weight: 700; }
+.dont-stretch img { transform: scale(0.62, 1.25); }
+.dont-rotate img { transform: rotate(-16deg); }
+.dont-recolor img { filter: hue-rotate(150deg) saturate(1.6); }
+.dont-effects { background: linear-gradient(135deg, #ffffff, #ece6f6); }
+.dont-effects img { filter: drop-shadow(6px 8px 4px rgb(0 0 0 / 0.45)); }
+.dont-background { background: repeating-linear-gradient(45deg, #8b65bf 0 14px, #2f6fd1 14px 28px, #f0b429 28px 42px); }
+.terms-binding { color: var(--ink-2); font-size: 14px; }
+.brand-section blockquote { margin: 10px 0 0; padding: 4px 18px; border-left: 4px solid var(--accent); color: var(--ink-2); }
