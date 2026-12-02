@@ -11,7 +11,7 @@
   --line: light-dark(#e1e0d9, #2c2c2a);
   --accent: light-dark(#8853b4, #b88ae0);
   --code-bg: light-dark(#f2f1ed, #242422);
-  --glow: light-dark(rgb(136 83 180 / 0.16), rgb(184 138 224 / 0.2));
+  --glow: light-dark(rgb(136 83 180 / 0.3), rgb(184 138 224 / 0.2));
   --dot: light-dark(rgb(11 11 11 / 0.07), rgb(240 239 236 / 0.07));
   --again: light-dark(#c2410c, #fb923c);
   --once: light-dark(#15803d, #4ade80);
@@ -127,6 +127,14 @@ nav a[aria-current="true"] { color: var(--ink); font-weight: 600; }
 .hero::after {
   content: ""; position: absolute; top: -30%; right: -12%; width: 680px; height: 680px;
   background: radial-gradient(circle, var(--glow), transparent 64%); pointer-events: none;
+}
+/* Desktop: a larger glow drifts slowly behind the terminal. */
+@media (min-width: 901px) {
+  .hero::after { top: -38%; right: -16%; width: 900px; height: 900px; animation: glow-drift 16s ease-in-out infinite alternate; }
+}
+@keyframes glow-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-180px, 120px) scale(1.18); }
 }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
@@ -337,7 +345,7 @@ footer .langs a { white-space: nowrap; }
 /* Less motion: every animation shows its end. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float, .caret, .always .dot { animation: none; }
+  .float, .caret, .always .dot, .hero::after { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .procs .run, .procs .keeper, .procs .idle, .procs .cap { animation: none; }
   .procs .run, .procs .keeper, .procs .cap2 { opacity: 1; }
