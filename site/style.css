@@ -94,8 +94,9 @@ nav .icon { flex: none; }
 #langs a:hover, #langs a:focus-visible { background: var(--code-bg); }
 #langs a[aria-current="page"] { font-weight: 700; color: var(--accent); }
 nav a[aria-current="true"] { color: var(--ink); font-weight: 600; }
-/* Narrow screens: the menu shows its icons; their labels still name the links. */
-@media (max-width: 960px) {
+/* Narrow screens: the menu shows its icons; their labels still name the links.
+   1100 px: the longest labels (ru, fil, es) need it with the logo link. */
+@media (max-width: 1100px) {
   .top nav { gap: 16px; }
   .top nav .label {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
