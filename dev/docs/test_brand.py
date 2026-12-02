@@ -50,6 +50,15 @@ class Files(unittest.TestCase):
                 for attribute in ("style", "font-family", "class"):
                     self.assertIsNone(element.get(attribute), f"{name}: {attribute}")
 
+    def test_svg_has_size(self):
+        """Slide programs that ignore viewBox insert the logo at its width and height: 512 on the long side."""
+        for name in brand.VARIANTS:
+            root = svg_root(name)
+            _, _, box_w, box_h = (float(v) for v in root.get("viewBox").split())
+            width, height = float(root.get("width") or 0), float(root.get("height") or 0)
+            self.assertEqual(max(width, height), 512, name)
+            self.assertAlmostEqual(width / height, box_w / box_h, places=2, msg=name)
+
     def test_mark_single_color(self):
         """The eyes and lines are holes, so a coloured mark has one colour only."""
         lilac, ink, white, black = (brand.COLORS[k] for k in ("lilac", "ink", "white", "black"))

@@ -72,8 +72,14 @@ def colours(tone):
     return (COLORS[tone],) * 2
 
 
+# The size slide programs use when they ignore the viewBox (LibreOffice, older Office).
+SVG_SIDE = 512
+
+
 def document(width, height, body, title="podbag"):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {number(width)} {number(height)}">'
+    scale = SVG_SIDE / max(width, height)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{number(width * scale)}" '
+            f'height="{number(height * scale)}" viewBox="0 0 {number(width)} {number(height)}">'
             f"<title>{title}</title>{body}</svg>\n")
 
 
