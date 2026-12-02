@@ -223,6 +223,24 @@ class Pages(unittest.TestCase):
                 self.assertEqual(len(links), 1, page_path)
                 self.assertEqual(self.target(page_path, links[0]), self.out / brand_page(lang) / "index.html", page_path)
 
+    def test_top_menu_links_brand(self):
+        """The header menu links to the logo page in the page's language; on that page it is current."""
+        for lang in LANGS:
+            home = "" if lang == "en" else f"{lang}/"
+            for page_path in (home, f"{home}blog/", f"{home}docs/", f"{home}training/", brand_page(lang)):
+                tags = Tags((self.out / page_path / "index.html").read_text()).tags
+                links = [attrs for tag, attrs, around in tags
+                         if tag == "a" and "top" in around and "nav-brand" in (attrs.get("class") or "")]
+                self.assertEqual(len(links), 1, page_path)
+                self.assertEqual(self.target(page_path, links[0]["href"]),
+                                 self.out / brand_page(lang) / "index.html", page_path)
+                current = links[0].get("aria-current")
+                self.assertEqual(current, "true" if page_path == brand_page(lang) else None, page_path)
+                blog = [a for tag, a, around in tags if tag == "a" and "top" in around
+                        and a.get("aria-current") == "true" and "nav-brand" not in (a.get("class") or "")]
+                if page_path == brand_page(lang):
+                    self.assertEqual(blog, [], f"{page_path}: only the logo link is current")
+
     def test_terms_binding_note(self):
         english = WORDS["en"]["brand_terms_text"]
         en = "".join(self.page("en").text)

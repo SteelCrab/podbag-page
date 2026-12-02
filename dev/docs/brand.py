@@ -357,7 +357,8 @@ def build(pages):
                 f'{DOWNLOAD_ICON}{w["brand_download_all"]}</a></p></div></div>')
         pages.page(lang, path, {
             "targets": targets, "page_title": w["brand_title"], "page_description": w["brand_lead"],
-            "alternates": pages.alternates(targets), "blog_current": "", "band": band,
+            "alternates": pages.alternates(targets), "blog_current": "", "brand_current": ' aria-current="true"',
+            "band": band,
             "content": content(w, words["en"], files, blog.copy_button(w)), "side": "",
             "body_class": "blog docs brand",
         })
