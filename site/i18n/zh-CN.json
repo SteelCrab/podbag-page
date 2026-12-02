@@ -249,6 +249,8 @@
   "brand_title": "podbag 标志",
   "brand_lead": "用于演讲、视频、海报和文章的标志文件。印刷和大尺寸请用 SVG，幻灯片和视频请用 PNG（2048 像素，透明背景）。",
   "brand_download_all": "全部下载（ZIP）",
+  "brand_copy_image": "复制图片",
+  "brand_copy_fail": "复制失败",
   "brand_icon": "应用图标",
   "brand_icon_desc": "Podbag Desktop 的淡紫色图标。可用于头像、应用列表和缩略图。",
   "brand_mark": "图形标志",

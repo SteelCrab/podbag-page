@@ -249,6 +249,8 @@
   "brand_title": "Logo podbag",
   "brand_lead": "Tệp logo cho bài thuyết trình, video, áp phích và bài viết. Dùng SVG để in và cho mọi kích thước, PNG (2048 px, nền trong suốt) cho slide và video.",
   "brand_download_all": "Tải tất cả (ZIP)",
+  "brand_copy_image": "Sao chép ảnh",
+  "brand_copy_fail": "Không sao chép được",
   "brand_icon": "Biểu tượng ứng dụng",
   "brand_icon_desc": "Biểu tượng màu tím lilac của Podbag Desktop. Dùng cho ảnh đại diện, danh sách ứng dụng và hình thu nhỏ.",
   "brand_mark": "Hình túi",

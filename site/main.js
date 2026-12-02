@@ -51,6 +51,28 @@
     });
   }
 
+  // Copy image buttons (the logo page): put the PNG on the clipboard, to paste into slides.
+  // The ClipboardItem gets a promise, so Safari still sees the click when the file arrives.
+  if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+    for (const button of document.querySelectorAll("[data-copy-image]")) {
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        const png = fetch(button.dataset.copyImage)
+          .then((response) => {
+            if (!response.ok) throw new Error(response.status);
+            return response.blob();
+          })
+          .then((blob) => new Blob([blob], { type: "image/png" }));
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+          flash(button, button.dataset.copied);
+        } catch {
+          flash(button, button.dataset.fail);
+        }
+      });
+    }
+  }
+
   // Share buttons: the system's share sheet where there is one, else copy the link.
   // data-native: only the share sheet; data-copy: only the copy.
   if (navigator.share) root.classList.add("can-share");

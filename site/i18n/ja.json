@@ -249,6 +249,8 @@
   "brand_title": "podbag ロゴ",
   "brand_lead": "発表、動画、ポスター、記事で使えるロゴファイルです。印刷や大きなサイズには SVG、スライドや動画には PNG（2048 px、透過）を使ってください。",
   "brand_download_all": "すべてダウンロード（ZIP）",
+  "brand_copy_image": "画像をコピー",
+  "brand_copy_fail": "コピーできません",
   "brand_icon": "アプリアイコン",
   "brand_icon_desc": "Podbag Desktop のライラック色のアイコンです。プロフィール画像、アプリ一覧、サムネイルに使ってください。",
   "brand_mark": "マーク",
