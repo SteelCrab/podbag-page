@@ -6,18 +6,27 @@
 
 .scenes { overflow-x: clip; } /* parts that slide in from the side add no sideways scroll */
 .scene { position: relative; border-top: 1px solid var(--line); }
-.scene-stage { display: flex; align-items: center; padding: 64px 0; }
-.scene-stage > .wrap { flex: 1; }
+/* Each scene fills the window under the top bar, in a wider column than the rest of the page. */
+.scene-stage { display: flex; align-items: center; min-height: calc(100svh - 57px); padding: 64px 0; }
+.scene-stage > .wrap { flex: 1; max-width: 1320px; }
 .scene-grid {
-  display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(28px, 4vw, 56px);
+  display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 64px);
   align-items: center;
 }
-.scene-step { margin: 0 0 10px; font: 700 13px/1 var(--mono); color: var(--accent); letter-spacing: 0.08em; }
+.scene-step { margin: 0 0 12px; font: 700 15px/1 var(--mono); color: var(--accent); letter-spacing: 0.08em; }
 .scene-copy h2 {
-  margin: 0 0 14px; font-size: clamp(30px, 3.8vw, 46px); line-height: 1.08; letter-spacing: -0.02em;
+  margin: 0 0 18px; font-size: clamp(34px, 4.6vw, 68px); line-height: 1.05; letter-spacing: -0.025em;
 }
-.scene-copy p { margin: 0; color: var(--ink-2); font-size: 18px; max-width: 34ch; }
-.scene-copy .scene-more { margin-top: 20px; font-size: 15px; }
+.scene-copy p { margin: 0; color: var(--ink-2); font-size: clamp(17px, 1.45vw, 21px); max-width: 34ch; }
+.scene-copy .scene-more { margin-top: 22px; font-size: 16px; }
+/* Bigger pictures where there is room: a picture keeps its layout and grows with its column. */
+@media (min-width: 640px) and (max-width: 900px) { .scene-art { zoom: 1.15; } }
+@media (min-width: 1200px) and (min-height: 680px) { .scene-art { zoom: 1.2; } }
+@media (min-width: 1400px) and (min-height: 780px) { .scene-art { zoom: 1.3; } }
+@media (min-width: 1700px) and (min-height: 900px) {
+  .scene-stage > .wrap { max-width: 1480px; }
+  .scene-art { zoom: 1.42; }
+}
 .scene-art { position: relative; min-width: 0; }
 
 @media (max-width: 900px) {
@@ -66,7 +75,7 @@
 .scene-art .bars { display: grid; gap: 8px; margin-top: 18px; }
 .scene-art .bars-title { margin: 0; color: var(--muted); font-size: 13.5px; }
 .scene-art .bar, .scene-art .lane, .scene-art .axis {
-  display: grid; grid-template-columns: 62px minmax(0, 1fr) 9ch; gap: 10px; align-items: center;
+  display: grid; grid-template-columns: 62px minmax(0, 1fr) 10ch; gap: 10px; align-items: center;
   margin: 0; font-size: 14px;
 }
 .scene-art .bar > span, .scene-art .lane > span { font-weight: 600; }
@@ -146,7 +155,7 @@
 /* The clock runs while the bars grow; then podbag's time takes its place. */
 .scene-art .clock { display: grid; justify-items: start; margin: 0 0 22px; color: var(--muted); font-size: 18px; font-weight: 600; }
 .scene-art .clock > span { grid-area: 1 / 1; }
-.scene-art .clock-end b { color: var(--podbag); }
+.scene-art .clock-end b { color: var(--podbag); font-family: var(--sans); letter-spacing: -0.03em; }
 .scene-art .clock b { color: var(--ink); font: 800 clamp(52px, 6vw, 76px)/1 var(--mono); letter-spacing: -0.04em; }
 .scene-art .race { display: grid; gap: 16px; }
 .scene-art .lane i { height: 22px; border-radius: 11px; }
@@ -222,6 +231,23 @@
 }
 .scene-art .tui .app-label { top: -13px; left: 12px; }
 
+/* 06: Kubernetes */
+.scene-art .nodes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.scene-art .node {
+  padding: 14px; border-radius: 14px; border: 1px solid var(--line); border-top: 3px solid var(--docker);
+  background: var(--surface);
+}
+.scene-art .node.podbag { border-top-color: var(--podbag); }
+.scene-art .node-name { display: flex; align-items: center; gap: 7px; margin: 0; font: 700 15px var(--mono); }
+.scene-art .node-tag { margin: 2px 0 10px; color: var(--muted); font: 600 12.5px var(--mono); }
+.scene-art .node-tag::before { content: "↓ "; }
+.scene-art .pods { display: grid; gap: 6px; align-content: start; min-height: 116px; margin: 0; padding: 0; list-style: none; }
+.scene-art .pods li { display: flex; flex-wrap: wrap; padding: 3px 6px; border-radius: 9px; background: var(--code-bg); }
+.scene-art .node-rest { margin: 12px 0 0; padding-top: 9px; border-top: 1px solid var(--line); font-size: 14px; }
+.scene-art .node-rest b { display: inline-block; color: var(--again); }
+.scene-art .node.podbag .node-rest b { color: var(--once); }
+.scene-art.k8s-art .bar { grid-template-columns: 86px minmax(0, 1fr) 10ch; }
+
 /* And more */
 .more-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 
@@ -239,7 +265,15 @@
   .scene-art .chip { padding: 0 5px; font-size: 11px; }
   .scene-art .services { grid-template-columns: repeat(8, 1fr); gap: 5px; }
   .scene-art .services span { border-radius: 7px; font-size: 11px; }
-  .scene-art .bar, .scene-art .lane, .scene-art .axis { grid-template-columns: 54px minmax(0, 1fr) 8.5ch; gap: 8px; font-size: 13px; }
+  .scene-art .bar, .scene-art .lane, .scene-art .axis { grid-template-columns: 54px minmax(0, 1fr) 9.5ch; gap: 8px; font-size: 13px; }
+  .scene-art .bar b, .scene-art .lane b { font-size: 12.5px; }
+  .scene-art .nodes { gap: 8px; }
+  .scene-art .node { padding: 10px 8px; }
+  .scene-art .node-name { font-size: 12px; }
+  .scene-art .node-name img { display: none; }
+  .scene-art .pods li { padding: 2px 4px; }
+  .scene-art .node-rest { font-size: 12.5px; }
+  .scene-art.k8s-art .bar { grid-template-columns: 76px minmax(0, 1fr) 9.5ch; }
   .scene-art.docker-art .term-body { min-height: 0; padding: 12px 10px; font-size: 10px; }
   .scene-art .system b { font-size: 15px; }
   .scene-art .token { padding: 2px 6px; font-size: 11px; }

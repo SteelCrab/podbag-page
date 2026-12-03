@@ -121,7 +121,7 @@ class Pages(Built):
                                      f"{page_path}: {name}")
 
 
-SCENES = ("daemon", "files", "memory", "speed", "docker", "binary", "apps")
+SCENES = ("daemon", "files", "memory", "speed", "docker", "kubernetes", "binary", "apps")
 
 
 class Scenes(Built):
@@ -159,6 +159,7 @@ class Scenes(Built):
         wanted = {
             "files": {float(linux["disk"][1]["docker"]), float(linux["disk"][1]["podbag-root"])},
             "memory": {float(linux["cache"][1]["docker"]), float(linux["cache"][1]["podbag-root"])},
+            "kubernetes": {self.site.KIND_30_PODS["containerd"], self.site.KIND_30_PODS["podbag"]},
         }
         for lang in LANGS:
             for name, numbers in wanted.items():
@@ -173,7 +174,8 @@ class Scenes(Built):
         for lang in LANGS:
             w = WORDS[lang]
             for name, key in (("daemon", "f1_t"), ("files", "f3_t"), ("memory", "memory_title"), ("speed", "f4_t"),
-                              ("docker", "f5_t"), ("binary", "f2_t"), ("apps", "scene_apps_t")):
+                              ("docker", "f5_t"), ("kubernetes", "scene_k8s_t"), ("binary", "f2_t"),
+                              ("apps", "scene_apps_t")):
                 self.assertIn(w[key], self.scene(lang, name), f"{lang}: {name}")
             self.assertNotIn("{n}", self.html(home(lang)), lang)
 
@@ -198,6 +200,19 @@ class Scenes(Built):
             for part in selector.split(","):
                 self.assertRegex(part.strip(), r"^\.(scenes?|scene-[a-z]+|scenes-on|scroll-cue|more-cards)\b",
                                  part.strip())
+
+    def test_kubernetes_scene(self):
+        """The Kubernetes scene shows the published Kind numbers and links the post they come from."""
+        for lang in LANGS:
+            scene = self.scene(lang, "kubernetes")
+            for value in self.site.KIND_30_PODS.values():
+                self.assertIn(self.site.number(str(value), lang), scene, lang)
+            self.assertIn("podbag cri serve", scene, lang)
+            links = [a["href"] for tag, a, _ in Tags(scene).tags if tag == "a"]
+            self.assertIn(self.out / f"{home(lang)}blog/kind-pods-with-podbag/index.html",
+                          [self.target(home(lang), href) for href in links], lang)
+            steps = [text for text in re.findall(r'class="scene-step">(\d+)<', self.html(home(lang)))]
+            self.assertEqual(steps, [f"{i:02}" for i in range(1, len(SCENES) + 1)], lang)
 
     def test_scene_pictures_exist(self):
         for lang in LANGS:
