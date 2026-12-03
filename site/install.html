@@ -1,0 +1,56 @@
+<!-- /install/ and /<lang>/install/: every way to install podbag. The home page keeps a short
+     version at #install. Rendered with the home page values; see subpages() in dev/docs/site.py. -->
+<div class="subpage">
+  <h2 id="install-desktop">{{desktop_h}}</h2>
+  <p>{{desktop_p}}</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>{{th_system}}</th><th>{{th_file}}</th></tr>
+      <tr><td>{{sys_mac}}</td><td><code>podbag-desktop-aarch64-macos.dmg</code></td></tr>
+      <tr><td>{{sys_mac_intel}}</td><td><code>podbag-desktop-x86_64-macos.dmg</code></td></tr>
+      <tr><td>{{sys_linux_deb}}</td><td><code>podbag-desktop_{{version}}-1_amd64.deb</code><br><code>podbag-desktop_{{version}}-1_arm64.deb</code></td></tr>
+      <tr><td>{{sys_linux_rpm}}</td><td><code>podbag-desktop-{{version}}-1.x86_64.rpm</code><br><code>podbag-desktop-{{version}}-1.aarch64.rpm</code></td></tr>
+      <tr><td>{{sys_win_x86}}</td><td><code>podbag-desktop-x86_64-windows.msi</code></td></tr>
+      <tr><td>{{sys_win_arm}}</td><td><code>podbag-desktop-aarch64-windows.msi</code></td></tr>
+    </table>
+  </div>
+  <p class="note">{{windows_note}}</p>
+  <p class="note">{{desktop_mac_note}}</p>
+  <div class="code"><pre><code>curl -fsSL https://podbag.dev/install.sh | PODBAG_DESKTOP=1 sh</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
+  <h2>{{install_script_h}}</h2>
+  <div class="code"><pre><code>curl -fsSL https://podbag.dev/install.sh | sh</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
+  <ul class="points">
+    <li>{{install_b1}}</li>
+    <li>{{install_b2}}</li>
+    <li>{{install_b3}}</li>
+  </ul>
+  <h2>{{download_h}}</h2>
+  <p>{{download_p}}</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>{{th_system}}</th><th>{{th_file}}</th></tr>
+      <tr><td>{{sys_linux_x86}}</td><td><code>podbag-x86_64-linux</code></td></tr>
+      <tr><td>{{sys_linux_arm}}</td><td><code>podbag-aarch64-linux</code></td></tr>
+      <tr><td>{{sys_mac}}</td><td><code>podbag-aarch64-macos</code></td></tr>
+      <tr><td>{{sys_mac_intel}}</td><td><code>podbag-x86_64-macos</code></td></tr>
+      <tr><td>{{sys_win_x86}}</td><td><code>podbag-x86_64-windows.exe</code></td></tr>
+      <tr><td>{{sys_win_arm}}</td><td><code>podbag-aarch64-windows.exe</code></td></tr>
+    </table>
+  </div>
+  <p class="note">{{windows_note}}</p>
+  <h2>{{cargo_h}}</h2>
+  <div class="code"><pre><code>cargo install podbag</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
+  <h2>{{source_h}}</h2>
+  <p>{{source_p}}</p>
+  <h2>{{use_h}}</h2>
+  <div class="code"><pre><code>podbag run --rm alpine echo hello                 # {{use_c1}}
+podbag run -d --name web -p 8080:80 nginx:alpine  # {{use_c2}}
+podbag ps                                         # {{use_c3}}
+podbag logs -f web                                # {{use_c4}}
+podbag exec -it web sh                            # {{use_c5}}
+podbag stop web &amp;&amp; podbag rm web                  # {{use_c6}}</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
+  <h2>{{docker_h}}</h2>
+  <div class="code"><pre><code>podbag system service &amp;      # {{docker_c1}}
+export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podbag/docker.sock
+docker compose up -d</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
+</div>

@@ -136,7 +136,7 @@
       if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target);
     }
   }, { threshold: 0.15 });
-  document.querySelectorAll("[data-loop], .term").forEach((el) => playing.observe(el));
+  document.querySelectorAll(".hero .term").forEach((el) => playing.observe(el));
 
   // The terminal types its session, again and again, while it is on screen.
   const term = document.querySelector(".term");

@@ -18,6 +18,8 @@ The website of [podbag](https://github.com/SteelCrab/podbag): [podbag.dev](https
 
 - `site/page.html`: the page template. `site/i18n/<lang>.json`: its text in 7 languages
   (en, ko, ja, zh-CN, fil, es, vi).
+- `site/scenes.css`, `site/scenes.js`: the home page's scenes, which move as the page scrolls.
+  `site/install.html`, `site/benchmarks.html`: the Install and Benchmarks pages.
 - `site/style.css`, `site/main.js`, `site/404.html`, `site/_headers`: the rest of the site.
 - `dev/docs/site.py`: builds every language into one folder.
 - `site/docs/` contains user guides and localized technical references for the site's seven

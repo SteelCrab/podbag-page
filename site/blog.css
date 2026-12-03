@@ -311,3 +311,9 @@ kbd {
 .dont-background { background: repeating-linear-gradient(45deg, #8b65bf 0 14px, #2f6fd1 14px 28px, #f0b429 28px 42px); }
 .terms-binding { color: var(--ink-2); font-size: 14px; }
 .brand-section blockquote { margin: 10px 0 0; padding: 4px 18px; border-left: 4px solid var(--accent); color: var(--ink-2); }
+
+/* /install/ and /benchmarks/: the long parts of the home page. */
+.subpage { max-width: 1040px; margin-inline: auto; padding: 8px 0 32px; }
+.subpage h2 { margin: 36px 0 10px; font-size: 22px; }
+.subpage section h2 { margin-top: 48px; }
+.subpage .facts { margin: 24px 0 8px; }
