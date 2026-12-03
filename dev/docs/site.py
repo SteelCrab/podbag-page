@@ -88,6 +88,11 @@ DOCKER_IDLE_MIB = 202
 RACE_MS = 80
 
 
+# One Kind node with 30 pods, memory in MiB: containerd or podbag cri serve in the node
+# (site/blog/posts/kind-pods-with-podbag, median of 3 rounds).
+KIND_30_PODS = {"containerd": 748.7, "podbag": 444.2}
+
+
 def scene_values(lang):
     """The home page scenes' numbers, all from LINUX: the text a reader sees without motion, the
     counters' targets, the bars' lengths and when each bar of the start race ends."""
@@ -110,6 +115,10 @@ def scene_values(lang):
     values["axis"] = "".join(
         f'<span style="--t:{step / 4:g}">{number(str(RACE_MS * step // 4), lang)}{" ms" if step == 4 else ""}</span>'
         for step in range(5))
+    for name, mib in KIND_30_PODS.items():
+        values[f"kind_{name}"] = number(str(mib), lang)
+        values[f"kind_{name}_raw"] = str(mib)
+    values["kind_share"] = f"{100 * KIND_30_PODS['podbag'] / KIND_30_PODS['containerd']:.1f}%"
     # The memory scene's 16 Spring services start one after another.
     values["services"] = "".join(
         f'<span class="a" style="--k:pop;--at:{0.04 + 0.022 * i:.3f};--for:.05">{i + 1}</span>' for i in range(16))

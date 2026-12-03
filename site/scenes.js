@@ -1,6 +1,7 @@
 // podbag.dev home page: plays the scenes (see scenes.css). A scene's CSS animations last one
-// second in all; this file runs that second over the scene's data-play ms, once, when the
-// scene's picture comes into view, and counts its numbers up on the way.
+// second in all; this file runs that second over the scene's data-play ms each time the
+// scene's picture comes into view, and counts its numbers up on the way. A picture that leaves
+// the window goes back to its first frame, out of sight, ready to play again.
 // Reduced motion, or no script: nothing moves and each scene shows its last frame.
 (() => {
   const scenes = [...document.querySelectorAll("[data-scene]")];
@@ -35,26 +36,40 @@
     }
   }
 
+  const frames = new Map();
+  function stop(scene) {
+    cancelAnimationFrame(frames.get(scene));
+    frames.delete(scene);
+  }
   function play(scene) {
+    stop(scene);
     const length = +scene.dataset.play || 4000;
     const start = performance.now();
     const step = (now) => {
       const p = clamp((now - start) / length);
       seek(scene, p);
-      if (p < 1) requestAnimationFrame(step);
+      if (p < 1) frames.set(scene, requestAnimationFrame(step));
+      else frames.delete(scene);
     };
-    requestAnimationFrame(step);
+    frames.set(scene, requestAnimationFrame(step));
   }
 
   // The picture, not the whole scene: on phones the text comes first. 40% of a picture fits in
   // the window even on a phone held sideways.
+  const ready = new Set(scenes);
   const seen = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      seen.unobserve(entry.target);
-      play(entry.target.closest("[data-scene]"));
+      const scene = entry.target.closest("[data-scene]");
+      if (!entry.isIntersecting) {
+        stop(scene);
+        seek(scene, 0);
+        ready.add(scene);
+      } else if (entry.intersectionRatio >= 0.39 && ready.has(scene)) {
+        ready.delete(scene);
+        play(scene);
+      }
     }
-  }, { threshold: 0.4 });
+  }, { threshold: [0, 0.4] });
   for (const scene of scenes) {
     seek(scene, 0);
     seen.observe(scene.querySelector(".scene-art"));

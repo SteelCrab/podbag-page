@@ -240,10 +240,43 @@
       </div></div>
     </section>
 
-    <section class="scene" id="binary" data-scene data-play="4000">
+    <section class="scene" id="kubernetes" data-scene data-play="5000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">06</p>
+          <h2>{{scene_k8s_t}}</h2>
+          <p>{{scene_k8s_d}}</p>
+          <p class="scene-more"><a href="blog/kind-pods-with-podbag/">{{nav_blog}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art k8s-art" role="img" aria-label="{{scene_k8s_t|attr}}: containerd {{scene_k8s_three|attr}}, podbag {{scene_k8s_one|attr}}. {{scene_k8s_bars|attr}}: containerd {{s_kind_containerd}} MiB, podbag {{s_kind_podbag}} MiB. {{scene_k8s_critest|attr}}">
+          <div class="nodes">
+            <div class="node">
+              <p class="node-name">containerd</p>
+              <p class="node-tag">kubelet</p>
+              <ul class="pods"><li class="a" style="--k:in;--at:0.06;--for:.05"><span class="chip chip-own a" style="--k:pop;--at:0.06;--for:.04">shim</span><span class="chip chip-own a" style="--k:pop;--at:0.09;--for:.04">pause</span><span class="chip a" style="--k:pop;--at:0.12;--for:.04">web</span></li><li class="a" style="--k:in;--at:0.19;--for:.05"><span class="chip chip-own a" style="--k:pop;--at:0.19;--for:.04">shim</span><span class="chip chip-own a" style="--k:pop;--at:0.22;--for:.04">pause</span><span class="chip a" style="--k:pop;--at:0.25;--for:.04">api</span></li><li class="a" style="--k:in;--at:0.32;--for:.05"><span class="chip chip-own a" style="--k:pop;--at:0.32;--for:.04">shim</span><span class="chip chip-own a" style="--k:pop;--at:0.35;--for:.04">pause</span><span class="chip a" style="--k:pop;--at:0.38;--for:.04">db</span></li></ul>
+              <p class="node-rest"><b class="a" style="--k:flash;--at:.5;--for:.12">{{scene_k8s_three}}</b></p>
+            </div>
+            <div class="node podbag">
+              <p class="node-name"><img src="{{root}}images/logo-small.png" width="18" height="18" alt="">podbag cri serve</p>
+              <p class="node-tag">kubelet</p>
+              <ul class="pods"><li class="a" style="--k:in;--at:0.12;--for:.05"><span class="chip a" style="--k:pop;--at:0.12;--for:.04">web</span></li><li class="a" style="--k:in;--at:0.25;--for:.05"><span class="chip a" style="--k:pop;--at:0.25;--for:.04">api</span></li><li class="a" style="--k:in;--at:0.38;--for:.05"><span class="chip a" style="--k:pop;--at:0.38;--for:.04">db</span></li></ul>
+              <p class="node-rest"><b class="a" style="--k:flash;--at:.54;--for:.12">{{scene_k8s_one}}</b></p>
+            </div>
+          </div>
+          <div class="bars">
+            <p class="bars-title">{{scene_k8s_bars}}</p>
+            <p class="bar"><span>containerd</span><i><u class="a" style="--k:grow;--at:.6;--for:.26"></u></i><b><span data-to="{{s_kind_containerd_raw}}" data-at=".6" data-for=".26" data-dec="1">{{s_kind_containerd}}</span> MiB</b></p>
+            <p class="bar podbag" style="--w:{{s_kind_share}}"><span>podbag</span><i><u class="a" style="--k:grow;--at:.6;--for:.26"></u></i><b><span data-to="{{s_kind_podbag_raw}}" data-at=".6" data-for=".26" data-dec="1">{{s_kind_podbag}}</span> MiB</b></p>
+          </div>
+          <p class="tools"><span class="a" style="--k:pop;--at:.86;--for:.05">kubelet</span><span class="a" style="--k:pop;--at:.89;--for:.05">k3s</span><span class="a" style="--k:pop;--at:.92;--for:.05">{{scene_k8s_critest}}</span></p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="binary" data-scene data-play="4000">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">07</p>
           <h2>{{f2_t}}</h2>
           <p>{{f2_d}}</p>
           <p class="scene-more"><a href="install/">{{nav_install}} <span aria-hidden="true">→</span></a></p>
@@ -264,7 +297,7 @@
     <section class="scene" id="apps" data-scene data-play="4000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
-          <p class="scene-step">07</p>
+          <p class="scene-step">08</p>
           <h2>{{scene_apps_t}}</h2>
           <p>{{scene_apps_d}}</p>
           <p class="scene-more"><a href="training/">{{nav_training}} <span aria-hidden="true">→</span></a> · <a href="docs/">{{nav_docs}} <span aria-hidden="true">→</span></a></p>
