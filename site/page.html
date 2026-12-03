@@ -139,38 +139,38 @@
           <p class="scene-more"><a href="benchmarks/#layers">{{nav_benchmarks}} <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="scene-art files-art" role="img" aria-label="{{chart_disk_t|attr}}: Docker {{s_disk_docker}} MiB, podbag {{s_disk_podbag}} MiB. {{layers_b1|attr}} {{layers_b2|attr}}">
-          <div class="images">
-            <div class="image a" style="--k:in;--at:0;--for:.1">
-              <b>A</b>
-              <p><span class="chip">linux</span><span class="chip">java</span></p>
-              <p><span class="chip">spring.jar</span><span class="chip">jackson.jar</span><span class="chip chip-own">orders.jar</span></p>
+          <div class="svcs">
+            <div class="svc a" style="--k:in;--at:0;--for:.08">
+              <p class="svc-name">{{scene_orders}}</p>
+              <p class="tiles"><span class="tile t-linux">{{s_icon_linux}}<i>Linux</i></span><span class="tile t-java">{{s_icon_java}}<i>Java</i></span><span class="tile t-spring">{{s_icon_spring}}<i>Spring</i></span><span class="tile t-orders">{{s_icon_orders}}<i>{{scene_orders_short}}</i></span></p>
             </div>
-            <div class="image a" style="--k:in;--at:.04;--for:.1">
-              <b>B</b>
-              <p><span class="chip">linux</span><span class="chip">java</span></p>
-              <p><span class="chip">spring.jar</span><span class="chip">jackson.jar</span><span class="chip chip-own">payments.jar</span></p>
+            <div class="svc a" style="--k:in;--at:.28;--for:.08">
+              <p class="svc-name">{{scene_payments}}</p>
+              <p class="tiles"><span class="tile t-linux">{{s_icon_linux}}<i>Linux</i></span><span class="tile t-java">{{s_icon_java}}<i>Java</i></span><span class="tile t-spring">{{s_icon_spring}}<i>Spring</i></span><span class="tile t-payments">{{s_icon_payments}}<i>{{scene_payments_short}}</i></span></p>
             </div>
           </div>
-          <div class="stores">
-            <div class="store">
-              <p class="store-name">{{scene_layers}} <span>Docker</span></p>
-              <p class="row a" style="--k:in;--at:.16;--for:.06"><span class="chip">linux</span><span class="chip">java</span><em class="tag-once a" style="--k:pop;--at:.27;--for:.06">A + B · {{scene_once}}</em></p>
-              <p class="row a" style="--k:in;--at:.2;--for:.06"><span class="chip">spring.jar</span><span class="chip">jackson.jar</span><span class="chip chip-own">orders.jar</span></p>
-              <p class="row a" style="--k:in;--at:.31;--for:.06"><span class="chip chip-again a" style="--k:warn;--at:.36;--for:.06">spring.jar</span><span class="chip chip-again a" style="--k:warn;--at:.37;--for:.06">jackson.jar</span><span class="chip chip-own">payments.jar</span></p>
-              <p class="note-again a" style="--k:in;--at:.38;--for:.05">spring.jar, jackson.jar: {{scene_again}}</p>
+          <div class="disks">
+            <div class="disk">
+              <p class="disk-name">Docker <span>· {{scene_layers}}</span></p>
+              <div class="disk-body">
+                <span class="layer-box a" style="--k:pop;--at:.1;--for:.06"><span class="tile t-linux">{{s_icon_linux}}<i>Linux</i></span><span class="tile t-java">{{s_icon_java}}<i>Java</i></span><b class="badge a" style="--k:pop;--at:.38;--for:.05">✓</b></span>
+                <span class="layer-box a" style="--k:pop;--at:.16;--for:.06"><span class="tile t-spring">{{s_icon_spring}}<i>Spring</i></span><span class="tile t-orders">{{s_icon_orders}}<i>{{scene_orders_short}}</i></span></span>
+                <span class="layer-box again a" style="--k:pop;--at:.46;--for:.06"><span class="tile t-spring dup">{{s_icon_spring}}<i>Spring</i><b class="badge bad a" style="--k:pop;--at:.5;--for:.05">×2</b></span><span class="tile t-payments">{{s_icon_payments}}<i>{{scene_payments_short}}</i></span></span>
+              </div>
+              <p class="note-again a" style="--k:in;--at:.54;--for:.05">{{scene_layer_note}}</p>
             </div>
-            <div class="store podbag">
-              <p class="store-name">{{scene_files}} <span>podbag</span></p>
-              <p class="shelf">
-                <span class="chip a" style="--k:pop;--at:.44;--for:.05">linux</span><span class="chip a" style="--k:pop;--at:.47;--for:.05">java</span><span class="chip a" style="--k:pop;--at:.5;--for:.05">spring.jar</span><span class="chip a" style="--k:pop;--at:.53;--for:.05">jackson.jar</span><span class="chip chip-own a" style="--k:pop;--at:.56;--for:.05">orders.jar</span><span class="chip chip-own a" style="--k:pop;--at:.59;--for:.05">payments.jar</span>
-              </p>
-              <p class="note-once a" style="--k:in;--at:.63;--for:.05">{{scene_once}}</p>
+            <div class="disk podbag">
+              <p class="disk-name">podbag <span>· {{scene_files}}</span></p>
+              <div class="disk-body">
+                <span class="tile t-linux a" style="--k:pop;--at:.1;--for:.05">{{s_icon_linux}}<i>Linux</i><b class="badge a" style="--k:pop;--at:.38;--for:.05">✓</b></span><span class="tile t-java a" style="--k:pop;--at:.12;--for:.05">{{s_icon_java}}<i>Java</i><b class="badge a" style="--k:pop;--at:.4;--for:.05">✓</b></span><span class="tile t-spring a" style="--k:pop;--at:.16;--for:.05">{{s_icon_spring}}<i>Spring</i><b class="badge a" style="--k:pop;--at:.42;--for:.05">✓</b></span><span class="tile t-orders a" style="--k:pop;--at:.19;--for:.05">{{s_icon_orders}}<i>{{scene_orders_short}}</i></span><span class="tile t-payments a" style="--k:pop;--at:.48;--for:.05">{{s_icon_payments}}<i>{{scene_payments_short}}</i></span>
+              </div>
+              <p class="note-once a" style="--k:in;--at:.56;--for:.05">{{scene_file_note}}</p>
             </div>
           </div>
           <div class="bars">
             <p class="bars-title">{{chart_disk_t}}</p>
-            <p class="bar docker"><span>Docker</span><i><u class="a" style="--k:grow;--at:.68;--for:.22"></u></i><b><span data-to="{{s_disk_docker_raw}}" data-at=".68" data-for=".22">{{s_disk_docker}}</span> MiB</b></p>
-            <p class="bar podbag" style="--w:{{s_disk_share}}"><span>podbag</span><i><u class="a" style="--k:grow;--at:.68;--for:.22"></u></i><b><span data-to="{{s_disk_podbag_raw}}" data-at=".68" data-for=".22">{{s_disk_podbag}}</span> MiB</b></p>
+            <p class="bar docker"><span>Docker</span><i><u class="a" style="--k:grow;--at:.64;--for:.24"></u></i><b><span data-to="{{s_disk_docker_raw}}" data-at=".64" data-for=".24">{{s_disk_docker}}</span> MiB</b></p>
+            <p class="bar podbag" style="--w:{{s_disk_share}}"><span>podbag</span><i><u class="a" style="--k:grow;--at:.64;--for:.24"></u></i><b><span data-to="{{s_disk_podbag_raw}}" data-at=".64" data-for=".24">{{s_disk_podbag}}</span> MiB</b></p>
           </div>
         </div>
       </div></div>

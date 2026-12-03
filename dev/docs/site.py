@@ -93,6 +93,18 @@ RACE_MS = 80
 KIND_30_PODS = {"containerd": 748.7, "podbag": 444.2}
 
 
+# The icons of the layers scene: 24 × 24, drawn with the text colour.
+SCENE_ICONS = {
+    "linux": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 2-3 2M12.5 15H17"/>',
+    "java": '<path d="M5 10h12v4.5A5.5 5.5 0 0 1 11.5 20h-1A5.5 5.5 0 0 1 5 14.5z"/>'
+            '<path d="M17 11.5h1.2a2.3 2.3 0 0 1 0 4.6H17M9 3.5c-.9 1.2.9 2.3 0 3.5M13 3.5c-.9 1.2.9 2.3 0 3.5"/>',
+    "spring": '<path d="M20 4C11 4 5 8 5 15c0 1.6.5 3 1.4 4C14.5 19 20 14 20 4z"/><path d="M4 21c2.5-5 6.5-8.5 11-10.5"/>',
+    "orders": '<circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/>'
+              '<path d="M2.5 3.5h3l2.4 11.5h11l2-8.5H6.3"/>',
+    "payments": '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+}
+
+
 def scene_values(lang):
     """The home page scenes' numbers, all from LINUX: the text a reader sees without motion, the
     counters' targets, the bars' lengths and when each bar of the start race ends."""
@@ -119,6 +131,10 @@ def scene_values(lang):
         values[f"kind_{name}"] = number(str(mib), lang)
         values[f"kind_{name}_raw"] = str(mib)
     values["kind_share"] = f"{100 * KIND_30_PODS['podbag'] / KIND_30_PODS['containerd']:.1f}%"
+    for name, paths in SCENE_ICONS.items():
+        values[f"icon_{name}"] = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+                                  'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                                  f"{paths}</svg>")
     # The memory scene's 16 Spring services start one after another.
     values["services"] = "".join(
         f'<span class="a" style="--k:pop;--at:{0.04 + 0.022 * i:.3f};--for:.05">{i + 1}</span>' for i in range(16))

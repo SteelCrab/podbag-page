@@ -214,6 +214,24 @@ class Scenes(Built):
             steps = [text for text in re.findall(r'class="scene-step">(\d+)<', self.html(home(lang)))]
             self.assertEqual(steps, [f"{i:02}" for i in range(1, len(SCENES) + 1)], lang)
 
+    def test_files_scene_uses_icons(self):
+        """The layers scene tells its story with icon tiles: two services made of the same parts,
+        Docker's layer boxes (Spring stored again) and podbag's files (each kept once)."""
+        for lang in LANGS:
+            w = WORDS[lang]
+            scene = self.scene(lang, "files")
+            for key in ("scene_orders", "scene_payments", "scene_orders_short", "scene_payments_short",
+                        "scene_layer_note", "scene_file_note"):
+                self.assertIn(w[key], scene, f"{lang}: {key}")
+            tags = Tags(scene).tags
+            classes = [(a.get("class") or "").split() for tag, a, _ in tags]
+            self.assertEqual(sum("layer-box" in c for c in classes), 3, lang)
+            self.assertEqual(sum("dup" in c for c in classes), 1, lang)
+            disk = scene[scene.index('class="disk podbag"'):]
+            self.assertEqual(sum("tile" in (a.get("class") or "").split() for tag, a, _ in Tags(disk).tags), 5, lang)
+            self.assertGreaterEqual(scene.count("<svg"), 18, lang)
+            self.assertNotRegex(scene, r"<b>[AB]</b>|A \+ B|spring-boot\.jar", lang)
+
     def test_scene_pictures_exist(self):
         for lang in LANGS:
             for tag, attrs, _ in self.tags(home(lang)):

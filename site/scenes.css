@@ -9,6 +9,7 @@
 /* Each scene fills the window under the top bar, in a wider column than the rest of the page. */
 .scene-stage { display: flex; align-items: center; min-height: calc(100svh - 57px); padding: 64px 0; }
 .scene-stage > .wrap { flex: 1; max-width: 1320px; }
+@media (max-height: 760px) { .scene-stage { padding: 32px 0; } }
 .scene-grid {
   display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 64px);
   align-items: center;
@@ -126,22 +127,44 @@
 .scene-art .captions { display: grid; min-height: 3.4em; margin-top: 14px; }
 .scene-art .captions p { grid-area: 1 / 1; margin: 0; color: var(--ink-2); font-size: 15.5px; font-weight: 600; text-align: center; }
 
-/* 02: files, not layers */
-.scene-art .images, .scene-art .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.scene-art .image { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
-.scene-art .image > b { font: 800 13px var(--mono); color: var(--muted); }
-.scene-art .image p, .scene-art .row { margin: 3px 0 0; }
-.scene-art .stores { margin-top: 14px; }
-.scene-art .store { min-height: 176px; padding: 10px 12px; border-radius: 12px; background: var(--code-bg); }
-.scene-art .store.podbag { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--podbag) 55%, transparent); }
-.scene-art .store-name { margin: 0 0 6px; font-weight: 700; font-size: 14px; }
-.scene-art .store-name span { margin-left: 4px; color: var(--muted); font-weight: 500; }
-.scene-art .row { display: flex; flex-wrap: wrap; align-items: center; }
-.scene-art .tag-once, .scene-art .note-once { color: var(--once); font: 600 12px/1.5 var(--sans); font-style: normal; }
-.scene-art .tag-once { margin-left: 4px; }
-.scene-art .note-again, .scene-art .note-once { margin: 6px 0 0; font-size: 12.5px; }
-.scene-art .note-again { color: var(--again); font-weight: 600; }
-.scene-art .shelf { margin: 0; }
+/* 02: files, not layers. Icon tiles: two services built from the same parts; under them, the
+   parts each engine keeps. Docker keeps them in layers (dashed boxes), so Spring is kept twice. */
+.scene-art .svcs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.scene-art .svc { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.scene-art .svc-name, .scene-art .disk-name { margin: 0 0 8px; font-weight: 700; font-size: 14px; }
+.scene-art .disk-name span { color: var(--muted); font-weight: 500; }
+.scene-art .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 6px; margin: 0; }
+.scene-art .disks { display: grid; gap: 10px; margin-top: 12px; }
+.scene-art .disk { padding: 12px; border-radius: 14px; background: var(--code-bg); }
+.scene-art .disk.podbag { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--podbag) 55%, transparent); }
+.scene-art .disk-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.scene-art .disk .tile { width: 58px; }
+.scene-art .tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  min-width: 0; padding: 7px 2px 5px; border-radius: 11px; background: var(--chip); color: var(--ink);
+}
+.scene-art .tile svg { display: block; width: 24px; height: 24px; }
+.scene-art .tile i {
+  max-width: 100%; color: var(--ink-2); font: 600 11px/1.2 var(--sans); font-style: normal;
+  text-align: center; overflow-wrap: anywhere;
+}
+/* The services' own code: an outline, like the own-file chips. */
+.scene-art .t-orders, .scene-art .t-payments { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.scene-art .tile.dup { background: color-mix(in srgb, var(--again) 20%, transparent); box-shadow: inset 0 0 0 1.5px var(--again); color: var(--again); }
+.scene-art .tile.dup i { color: var(--again); }
+.scene-art .layer-box {
+  position: relative; display: inline-flex; gap: 6px; padding: 5px; border-radius: 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--docker) 60%, var(--line));
+}
+.scene-art .layer-box.again { border-color: var(--again); }
+.scene-art .badge {
+  position: absolute; top: -7px; right: -7px; z-index: 1; min-width: 19px; height: 19px; padding: 0 4px;
+  border-radius: 10px; background: var(--once); color: var(--page); font: 800 11px/19px var(--sans); text-align: center;
+}
+.scene-art .badge.bad { background: var(--again); }
+.scene-art .note-again, .scene-art .note-once { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; }
+.scene-art .note-again { color: var(--again); }
+.scene-art .note-once { color: var(--once); }
 
 /* 03: cached once */
 .scene-art .services { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin: 0; }
@@ -261,7 +284,13 @@
   .scene-art .ps li em { display: none; }
   .scene-art .ps .p-idle { font-size: 12.5px; }
   .scene-art .boxes span { padding: 1px 6px; font-size: 11px; }
-  .scene-art .images, .scene-art .stores { gap: 8px; }
+  .scene-art .svcs { gap: 8px; }
+  .scene-art .svc, .scene-art .disk { padding: 10px 8px; }
+  .scene-art .disk .tile { width: 52px; }
+  .scene-art .tile { padding: 6px 1px 4px; }
+  .scene-art .tile svg { width: 21px; height: 21px; }
+  .scene-art .tile i { font-size: 10.5px; }
+  .scene-art .layer-box { gap: 4px; padding: 4px; }
   .scene-art .chip { padding: 0 5px; font-size: 11px; }
   .scene-art .services { grid-template-columns: repeat(8, 1fr); gap: 5px; }
   .scene-art .services span { border-radius: 7px; font-size: 11px; }
