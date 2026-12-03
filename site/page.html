@@ -81,12 +81,12 @@
     <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
   </section>
 
-  <!-- Scenes: each one stays on screen while the reader scrolls through it, and the scroll moves
-       its animation (scenes.js). Every moving part has class "a" and says which keyframes it runs
-       (--k), when it starts (--at) and how long it takes (--for), as parts of the scene's scroll.
+  <!-- Scenes: each one plays by itself, once, when its picture comes into view (scenes.js), for
+       data-play ms. Every moving part has class "a" and says which keyframes it runs (--k), when
+       it starts (--at) and how long it takes (--for), as parts of the scene's time.
        Without motion the page shows each scene's last frame. -->
   <div class="scenes">
-    <section class="scene" id="daemon" data-scene style="--len:320vh">
+    <section class="scene" id="daemon" data-scene data-play="7000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">01</p>
@@ -130,7 +130,7 @@
       </div></div>
     </section>
 
-    <section class="scene" id="files" data-scene style="--len:300vh">
+    <section class="scene" id="files" data-scene data-play="5500">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">02</p>
@@ -176,7 +176,7 @@
       </div></div>
     </section>
 
-    <section class="scene" id="memory" data-scene style="--len:260vh">
+    <section class="scene" id="memory" data-scene data-play="4000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">03</p>
@@ -195,7 +195,7 @@
       </div></div>
     </section>
 
-    <section class="scene" id="speed" data-scene style="--len:240vh">
+    <section class="scene" id="speed" data-scene data-play="4000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">04</p>
@@ -215,7 +215,7 @@
       </div></div>
     </section>
 
-    <section class="scene" id="docker" data-scene style="--len:260vh">
+    <section class="scene" id="docker" data-scene data-play="5500">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">05</p>
@@ -240,7 +240,7 @@
       </div></div>
     </section>
 
-    <section class="scene" id="binary" data-scene style="--len:260vh">
+    <section class="scene" id="binary" data-scene data-play="4000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">06</p>
@@ -261,7 +261,7 @@
       </div></div>
     </section>
 
-    <section class="scene" id="apps" data-scene style="--len:260vh">
+    <section class="scene" id="apps" data-scene data-play="4000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">07</p>
