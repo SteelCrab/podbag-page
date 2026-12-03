@@ -1,8 +1,8 @@
 /* podbag.dev home page: the scenes (page.html, between the hero and "And more").
    Every moving part has class "a" and runs the keyframes in --k, from --at for --for: parts of
-   one second, the whole scene. scenes.js sets that second's time from the scroll position, so
-   these animations never run on their own. Without scenes.js (no script, reduced motion) the
-   plain styles below are each scene's last frame. */
+   one second, the whole scene. scenes.js plays that second, stretched to the scene's data-play
+   ms, when the scene comes into view; these animations never run on their own. Without
+   scenes.js (no script, reduced motion) the plain styles below are each scene's last frame. */
 
 .scenes { overflow-x: clip; } /* parts that slide in from the side add no sideways scroll */
 .scene { position: relative; border-top: 1px solid var(--line); }
@@ -20,11 +20,6 @@
 .scene-copy .scene-more { margin-top: 20px; font-size: 15px; }
 .scene-art { position: relative; min-width: 0; }
 
-/* Desktop: the scene stays under the top bar while the page scrolls through --len. */
-@media (min-width: 901px) and (min-height: 620px) {
-  .scenes-on .scene { height: var(--len, 260vh); }
-  .scenes-on .scene-stage { position: sticky; top: 57px; height: calc(100vh - 57px); padding: 0; }
-}
 @media (max-width: 900px) {
   .scene-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .scene-stage { padding: 52px 0; }

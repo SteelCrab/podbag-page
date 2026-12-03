@@ -143,6 +143,16 @@ class Scenes(Built):
                 self.assertEqual(arts[0].get("role"), "img", f"{lang}: {name}")
                 self.assertGreater(len(arts[0].get("aria-label", "")), 20, f"{lang}: {name}")
 
+    def test_scenes_play_on_their_own(self):
+        """A scene plays by itself when it comes into view, for its own time; scrolling does not move it."""
+        for lang in LANGS:
+            for tag, attrs, _ in self.tags(home(lang)):
+                if tag == "section" and "data-scene" in attrs:
+                    self.assertNotIn("--len", attrs.get("style", ""), f"{lang}: {attrs['id']}")
+                    self.assertTrue(3000 <= int(attrs.get("data-play", "0")) <= 8000, f"{lang}: {attrs['id']}")
+        css = (HERE.parents[1] / "site/scenes.css").read_text()
+        self.assertNotIn("sticky", css)
+
     def test_scene_numbers(self):
         """Counters end on the measured numbers, and the static page shows them."""
         linux = self.site.LINUX
