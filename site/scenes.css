@@ -132,6 +132,7 @@
 .scene-art .svcs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .scene-art .svc { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
 .scene-art .svc-name, .scene-art .disk-name { margin: 0 0 8px; font-weight: 700; font-size: 14px; }
+.scene-art .disk-name { display: flex; align-items: center; gap: 6px; }
 .scene-art .disk-name span { color: var(--muted); font-weight: 500; }
 .scene-art .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 6px; margin: 0; }
 .scene-art .disks { display: grid; gap: 10px; margin-top: 12px; }

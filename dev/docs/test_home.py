@@ -232,6 +232,16 @@ class Scenes(Built):
             self.assertGreaterEqual(scene.count("<svg"), 18, lang)
             self.assertNotRegex(scene, r"<b>[AB]</b>|A \+ B|spring-boot\.jar", lang)
 
+    def test_files_scene_names_carry_logos(self):
+        """Docker's and podbag's headers in the layers scene show their logos, as in scene 01."""
+        for lang in LANGS:
+            scene = self.scene(lang, "files")
+            names = [a.get("src", "") for tag, a, _ in Tags(scene).tags if tag == "img"]
+            self.assertEqual([Path(src).name for src in names], ["docker.svg", "logo-small.png"], lang)
+            for name in ("Docker", "podbag"):
+                header = re.search(r'<p class="disk-name">(.*?)</p>', scene[scene.index(f">{name} <span>") - 120:])
+                self.assertIn("<img", header.group(1), f"{lang}: {name}")
+
     def test_scene_pictures_exist(self):
         for lang in LANGS:
             for tag, attrs, _ in self.tags(home(lang)):
