@@ -790,6 +790,8 @@ class Builder:
             "blog_current": ' aria-current="true"', "training_current": "",
             "docs": root + self.site.path_of(lang) + "docs/", "docs_current": "", "body_class": "blog",
             "brand_page": root + self.site.path_of(lang) + "brand/", "brand_current": "",
+            "install_page": root + self.site.path_of(lang) + "install/", "install_current": "",
+            "benchmarks_page": root + self.site.path_of(lang) + "benchmarks/", "benchmarks_current": "",
             "canonical": self.url + path, "lang_menu": menu, "lang_links": line,
             "jsonld": "", "social": "",
         })

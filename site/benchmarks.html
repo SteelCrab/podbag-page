@@ -1,0 +1,58 @@
+<!-- /benchmarks/ and /<lang>/benchmarks/: every number the home page scenes stand for, with the
+     charts, the layer picture and the comparison. Rendered with the home page values; see
+     subpages() in dev/docs/site.py. -->
+<div class="subpage">
+  <fieldset class="facts">
+    <legend class="sr-only">podbag / Docker Engine · {{nav_benchmarks}}</legend>
+    <div class="facts-grid">{{hero_facts}}</div>
+  </fieldset>
+<section id="benchmarks">
+  <div class="intro"><img src="{{root}}images/{{perf}}.svg" alt="{{perf_alt|attr}}" width="800" height="450" loading="lazy"></div>
+  <p class="note">{{perf_video}}: <a href="{{root}}media/{{perf}}.mp4">{{perf}}.mp4</a></p>
+  {{kind_block}}
+  {{linux_charts}}
+  <p class="note">{{bench_note}}</p>
+</section>
+<section id="layers">
+  <h2>{{layers_title}}</h2>
+  <p class="sub">{{layers_sub}}</p>
+  <div class="storage">
+    <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{{root}}images/{{storage}}-tall-dark.svg" width="420" height="810">
+      <source media="(max-width: 600px)" srcset="{{root}}images/{{storage}}-tall-light.svg" width="420" height="810">
+      <source media="(prefers-color-scheme: dark)" srcset="{{root}}images/{{storage}}-dark.svg" width="800" height="490">
+      <img src="{{root}}images/{{storage}}-light.svg" alt="{{storage_alt|attr}}" width="800" height="490" loading="lazy">
+    </picture>
+  </div>
+  <ul class="points">
+    <li>{{layers_b1}}</li>
+    <li>{{layers_b2}}</li>
+    <li>{{layers_b3}}</li>
+  </ul>
+  <div class="memory two">
+    <div>
+      <h3>{{memory_title}}</h3>
+      <p class="note">{{memory_text}}</p>
+    </div>
+    {{storage_charts}}
+  </div>
+</section>
+<section id="compare">
+  <h2>{{compare_title}}</h2>
+  {{mac_charts}}
+  <div class="table-wrap">
+    <table>
+      <tr><td></td><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}images/logo-small.png" alt="" width="16" height="16">podbag</span></th><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}logos/docker.svg" alt="" width="16" height="16">Docker</span></th><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}logos/orbstack.png" alt="" width="16" height="16">OrbStack</span></th><th scope="col"><span class="tool-head"><img class="tool on-light" src="{{root}}logos/colima.png" alt="" width="16" height="16">Colima</span></th><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}logos/kiri.svg" alt="" width="16" height="16">Kiri</span></th></tr>
+      <tr><th scope="row">{{row_runs_on}}</th><td>{{cell_podbag_runs}}</td><td>{{cell_docker_runs}}</td><td>macOS</td><td>{{cell_colima_runs}}</td><td>{{cell_kiri_runs}}</td></tr>
+      <tr><th scope="row">{{row_background}}</th><td>{{cell_podbag_bg}}</td><td>{{cell_docker_bg}}</td><td>{{cell_orb_bg}}</td><td>{{cell_colima_bg}}</td><td>{{cell_kiri_bg}}</td></tr>
+      <tr><th scope="row">{{row_storage}}</th><td>{{cell_podbag_storage}}</td><td>{{cell_layers}}</td><td>{{cell_layers}}</td><td>{{cell_layers}}</td><td>{{cell_kiri_storage}}</td></tr>
+      <tr><th scope="row">{{row_license}}</th><td>Apache-2.0</td><td>{{cell_docker_license}}</td><td>{{cell_proprietary}}</td><td>MIT</td><td>Apache-2.0</td></tr>
+    </table>
+  </div>
+  <p class="note">{{compare_note}}</p>
+  <p class="note">{{logos_note}}</p>
+  <div class="diagram">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="{{root}}images/architecture-dark.svg"><img src="{{root}}images/architecture-light.svg" alt="{{arch_alt|attr}}" loading="lazy"></picture>
+  </div>
+</section>
+</div>

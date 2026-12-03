@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="{{root}}style.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="{{root}}main.js" defer></script>
+<link rel="stylesheet" href="{{root}}scenes.css">
+<script src="{{root}}scenes.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -28,8 +30,8 @@
   <div class="wrap">
     <nav aria-label="{{nav_label|attr}}">
       <a class="brand" href="./"><img src="{{root}}images/logo-small.png" alt="" width="28" height="28">podbag</a>
-      <a href="#install"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="label">{{nav_install}}</span></a>
-      <a href="#benchmarks"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-6"/></svg><span class="label">{{nav_benchmarks}}</span></a>
+      <a class="nav-install" href="install/"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="label">{{nav_install}}</span></a>
+      <a class="nav-benchmarks" href="benchmarks/"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-6"/></svg><span class="label">{{nav_benchmarks}}</span></a>
       <a href="blog/"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="label">{{nav_blog}}</span></a>
       <a href="docs/"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4h4a5 5 0 0 1 5 2 5 5 0 0 1 5-2h4v15h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3Z"/></svg><span class="label">{{nav_docs}}</span></a>
       <a href="training/"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3.5 2.7 8.5 2.7 12 0v-5"/><path d="M22 9v6"/></svg><span class="label">{{nav_training}}</span></a>
@@ -68,10 +70,6 @@
             <img src="{{root}}logos/github.svg" width="20" height="20" alt="">
           </a>
         </div>
-        <fieldset class="facts reveal">
-          <legend class="sr-only">podbag / Docker Engine · {{nav_benchmarks}}</legend>
-          <div class="facts-grid">{{hero_facts}}</div>
-        </fieldset>
       </div>
       <div class="term" aria-hidden="true">
         <div class="term-bar"><i></i><i></i><i></i><span>bash</span></div>
@@ -80,193 +78,238 @@
       <p class="sr-only">{{term_sr}}</p>
       <script type="application/json" id="session">{{session_json}}</script>
     </div>
+    <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
   </section>
 
+  <!-- Scenes: each one stays on screen while the reader scrolls through it, and the scroll moves
+       its animation (scenes.js). Every moving part has class "a" and says which keyframes it runs
+       (--k), when it starts (--at) and how long it takes (--for), as parts of the scene's scroll.
+       Without motion the page shows each scene's last frame. -->
+  <div class="scenes">
+    <section class="scene" id="daemon" data-scene style="--len:320vh">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">01</p>
+          <h2>{{f1_t}}</h2>
+          <p>{{f1_d}}</p>
+          <p class="scene-more"><a href="benchmarks/">{{nav_benchmarks}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art daemon-art" role="img" aria-label="{{how_aria|attr}}">
+          <div class="machines">
+            <div class="machine">
+              <p class="machine-name"><img src="{{root}}logos/docker.svg" width="20" height="20" alt="">Docker Engine</p>
+              <p class="machine-tag">{{docker_tag}}</p>
+              <ul class="ps">
+                <li class="p-on"><i></i>dockerd<em>{{always}}</em></li>
+                <li class="p-on"><i></i>containerd<em>{{always}}</em></li>
+                <li class="gone a" style="--k:life;--at:.22;--for:.38"><i></i>containerd-shim<em>web</em></li>
+                <li class="gone a" style="--k:life;--at:.25;--for:.36"><i></i>containerd-shim<em>api</em></li>
+                <li class="gone a" style="--k:life;--at:.28;--for:.34"><i></i>containerd-shim<em>db</em></li>
+              </ul>
+              <p class="boxes"><span class="gone a" style="--k:life;--at:.2;--for:.38">web</span><span class="gone a" style="--k:life;--at:.23;--for:.36">api</span><span class="gone a" style="--k:life;--at:.26;--for:.34">db</span></p>
+              <p class="machine-rest">{{rest}} <b class="a" style="--k:flash;--at:.76;--for:.14">{{s_idle_docker}} MiB</b></p>
+            </div>
+            <div class="machine podbag">
+              <p class="machine-name"><img src="{{root}}images/logo-small.png" width="20" height="20" alt="">podbag</p>
+              <p class="machine-tag">{{podbag_tag}}</p>
+              <ul class="ps">
+                <li class="gone a" style="--k:life;--at:.22;--for:.5"><i></i>keeper<em>{{keeper_note}}</em></li>
+                <li class="p-idle a" style="--k:d-idle;--at:0;--for:1">{{idle}}</li>
+              </ul>
+              <p class="boxes"><span class="gone a" style="--k:life;--at:.2;--for:.38">web</span><span class="gone a" style="--k:life;--at:.23;--for:.36">api</span><span class="gone a" style="--k:life;--at:.26;--for:.34">db</span></p>
+              <p class="machine-rest">{{rest}} <b class="a" style="--k:flash;--at:.8;--for:.14">{{rest_podbag}}</b></p>
+            </div>
+          </div>
+          <div class="captions">
+            <p class="gone a" style="--k:show;--at:0;--for:.21">{{cap1}}</p>
+            <p class="gone a" style="--k:show;--at:.2;--for:.37">{{cap2}}</p>
+            <p class="gone a" style="--k:show;--at:.56;--for:.19">{{cap3}}</p>
+            <p class="a" style="--k:in;--at:.74;--for:.06">{{cap4}}</p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="files" data-scene style="--len:300vh">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">02</p>
+          <h2>{{f3_t}}</h2>
+          <p>{{layers_sub}}</p>
+          <p class="scene-more"><a href="benchmarks/#layers">{{nav_benchmarks}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art files-art" role="img" aria-label="{{chart_disk_t|attr}}: Docker {{s_disk_docker}} MiB, podbag {{s_disk_podbag}} MiB. {{layers_b1|attr}} {{layers_b2|attr}}">
+          <div class="images">
+            <div class="image a" style="--k:in;--at:0;--for:.1">
+              <b>A</b>
+              <p><span class="chip">linux</span><span class="chip">java</span></p>
+              <p><span class="chip">spring.jar</span><span class="chip">jackson.jar</span><span class="chip chip-own">orders.jar</span></p>
+            </div>
+            <div class="image a" style="--k:in;--at:.04;--for:.1">
+              <b>B</b>
+              <p><span class="chip">linux</span><span class="chip">java</span></p>
+              <p><span class="chip">spring.jar</span><span class="chip">jackson.jar</span><span class="chip chip-own">payments.jar</span></p>
+            </div>
+          </div>
+          <div class="stores">
+            <div class="store">
+              <p class="store-name">{{scene_layers}} <span>Docker</span></p>
+              <p class="row a" style="--k:in;--at:.16;--for:.06"><span class="chip">linux</span><span class="chip">java</span><em class="tag-once a" style="--k:pop;--at:.27;--for:.06">A + B · {{scene_once}}</em></p>
+              <p class="row a" style="--k:in;--at:.2;--for:.06"><span class="chip">spring.jar</span><span class="chip">jackson.jar</span><span class="chip chip-own">orders.jar</span></p>
+              <p class="row a" style="--k:in;--at:.31;--for:.06"><span class="chip chip-again a" style="--k:warn;--at:.36;--for:.06">spring.jar</span><span class="chip chip-again a" style="--k:warn;--at:.37;--for:.06">jackson.jar</span><span class="chip chip-own">payments.jar</span></p>
+              <p class="note-again a" style="--k:in;--at:.38;--for:.05">spring.jar, jackson.jar: {{scene_again}}</p>
+            </div>
+            <div class="store podbag">
+              <p class="store-name">{{scene_files}} <span>podbag</span></p>
+              <p class="shelf">
+                <span class="chip a" style="--k:pop;--at:.44;--for:.05">linux</span><span class="chip a" style="--k:pop;--at:.47;--for:.05">java</span><span class="chip a" style="--k:pop;--at:.5;--for:.05">spring.jar</span><span class="chip a" style="--k:pop;--at:.53;--for:.05">jackson.jar</span><span class="chip chip-own a" style="--k:pop;--at:.56;--for:.05">orders.jar</span><span class="chip chip-own a" style="--k:pop;--at:.59;--for:.05">payments.jar</span>
+              </p>
+              <p class="note-once a" style="--k:in;--at:.63;--for:.05">{{scene_once}}</p>
+            </div>
+          </div>
+          <div class="bars">
+            <p class="bars-title">{{chart_disk_t}}</p>
+            <p class="bar docker"><span>Docker</span><i><u class="a" style="--k:grow;--at:.68;--for:.22"></u></i><b><span data-to="{{s_disk_docker_raw}}" data-at=".68" data-for=".22">{{s_disk_docker}}</span> MiB</b></p>
+            <p class="bar podbag" style="--w:{{s_disk_share}}"><span>podbag</span><i><u class="a" style="--k:grow;--at:.68;--for:.22"></u></i><b><span data-to="{{s_disk_podbag_raw}}" data-at=".68" data-for=".22">{{s_disk_podbag}}</span> MiB</b></p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="memory" data-scene style="--len:260vh">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">03</p>
+          <h2>{{memory_title}}</h2>
+          <p>{{scene_memory_d}}</p>
+          <p class="scene-more"><a href="benchmarks/#layers">{{nav_benchmarks}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art memory-art" role="img" aria-label="{{chart_cache_t|attr}}: Docker {{s_cache_docker}} MiB, podbag {{s_cache_podbag}} MiB. {{scene_memory_d|attr}}">
+          <p class="services">{{s_services}}</p>
+          <div class="bars">
+            <p class="bars-title">{{chart_cache_t}}</p>
+            <p class="bar docker"><span>Docker</span><i><u class="a" style="--k:grow;--at:.1;--for:.7"></u></i><b><span data-to="{{s_cache_docker_raw}}" data-at=".1" data-for=".7">{{s_cache_docker}}</span> MiB</b></p>
+            <p class="bar podbag" style="--w:{{s_cache_share}}"><span>podbag</span><i><u class="a" style="--k:grow;--at:.1;--for:.7"></u></i><b><span data-to="{{s_cache_podbag_raw}}" data-at=".1" data-for=".7">{{s_cache_podbag}}</span> MiB</b></p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="speed" data-scene style="--len:240vh">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">04</p>
+          <h2>{{f4_t}}</h2>
+          <p>{{f4_d}}</p>
+          <p class="scene-more"><a href="benchmarks/#benchmarks">{{nav_benchmarks}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art speed-art" role="img" aria-label="{{chart_start_t|attr}}: podbag {{s_start_podbag}} ms, Docker {{s_start_docker}} ms ({{chart_start_s|attr}})">
+          <p class="clock"><span class="clock-run gone a" style="--k:hold;--at:0;--for:.92"><b><span data-to="{{s_start_docker_raw}}" data-at=".08" data-for="{{s_start_docker_for}}" data-dec="1" data-linear>{{s_start_docker}}</span></b> ms</span><span class="clock-end a" style="--k:pop;--at:.9;--for:.06"><b>{{s_start_podbag}}</b> ms · podbag</span></p>
+          <div class="race">
+            <p class="lane podbag" style="--w:{{s_start_podbag_share}}"><span>podbag</span><i><u class="a linear" style="--k:grow;--at:.08;--for:{{s_start_podbag_for}}"></u></i><b class="a" style="--k:pop;--at:{{s_start_podbag_end}};--for:.05">{{s_start_podbag}} ms</b></p>
+            <p class="lane docker" style="--w:{{s_start_docker_share}}"><span>Docker</span><i><u class="a linear" style="--k:grow;--at:.08;--for:{{s_start_docker_for}}"></u></i><b class="a" style="--k:pop;--at:{{s_start_docker_end}};--for:.05">{{s_start_docker}} ms</b></p>
+          </div>
+          <p class="axis"><i>{{s_axis}}</i></p>
+          <p class="bars-title">{{chart_start_s}}</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="docker" data-scene style="--len:260vh">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">05</p>
+          <h2>{{f5_t}}</h2>
+          <p>{{f5_d}}</p>
+          <p class="scene-more"><a href="install/#install-desktop">{{nav_install}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art docker-art" role="img" aria-label="{{f5_t|attr}}: podbag system service, export DOCKER_HOST, docker compose up -d, podbag ps">
+          <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span></div><pre class="term-body"><code><span class="line a" style="--k:in;--at:.04;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.04;--for:.1;--n:23">podbag system service &amp;</span></span>
+<span class="line a" style="--k:in;--at:.16;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.16;--for:.14;--n:46">export DOCKER_HOST=unix://…/podbag/docker.sock</span></span>
+<span class="line a" style="--k:in;--at:.32;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.32;--for:.08;--n:20">docker compose up -d</span></span>
+<span class="line out a" style="--k:in;--at:.44;--for:.03"> ✔ Container web  <em>Started</em></span>
+<span class="line out a" style="--k:in;--at:.47;--for:.03"> ✔ Container api  <em>Started</em></span>
+<span class="line out a" style="--k:in;--at:.5;--for:.03"> ✔ Container db   <em>Started</em></span>
+<span class="line a" style="--k:in;--at:.56;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.56;--for:.05;--n:9">podbag ps</span></span>
+<span class="line out a" style="--k:in;--at:.64;--for:.03">NAME  IMAGE            STATUS</span>
+<span class="line out a" style="--k:in;--at:.66;--for:.03">web   nginx:alpine     Up 2 seconds</span>
+<span class="line out a" style="--k:in;--at:.68;--for:.03">api   node:22-alpine   Up 2 seconds</span>
+<span class="line out a" style="--k:in;--at:.7;--for:.03">db    postgres:17      Up 2 seconds</span></code></pre></div>
+          <p class="tools"><span class="a" style="--k:pop;--at:.76;--for:.05">docker CLI</span><span class="a" style="--k:pop;--at:.8;--for:.05">Compose</span><span class="a" style="--k:pop;--at:.84;--for:.05">buildx</span></p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="binary" data-scene style="--len:260vh">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">06</p>
+          <h2>{{f2_t}}</h2>
+          <p>{{f2_d}}</p>
+          <p class="scene-more"><a href="install/">{{nav_install}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art binary-art" role="img" aria-label="{{f2_t|attr}}. {{f7_t|attr}}: {{f7_d|attr}} {{f6_t|attr}}.">
+          <p class="file a" style="--k:pop;--at:0;--for:.1"><img src="{{root}}images/logo-small.png" width="28" height="28" alt=""><b>podbag</b><span>&lt; 10 MB</span></p>
+          <div class="systems">
+            <div class="system" style="--dir:1"><span class="token a" style="--k:fly;--at:.16;--for:.12"><img src="{{root}}images/logo-small.png" width="16" height="16" alt="">podbag</span><b>Linux</b><p><span class="a" style="--k:pop;--at:.46;--for:.05">x86_64</span><span class="a" style="--k:pop;--at:.49;--for:.05">arm64</span></p></div>
+            <div class="system" style="--dir:0"><span class="token a" style="--k:fly;--at:.22;--for:.12"><img src="{{root}}images/logo-small.png" width="16" height="16" alt="">podbag</span><b>macOS</b><p><span class="a" style="--k:pop;--at:.52;--for:.05">x86_64</span><span class="a" style="--k:pop;--at:.55;--for:.05">arm64</span></p></div>
+            <div class="system" style="--dir:-1"><span class="token a" style="--k:fly;--at:.28;--for:.12"><img src="{{root}}images/logo-small.png" width="16" height="16" alt="">podbag</span><b>Windows<sup>¹</sup></b><p><span class="a" style="--k:pop;--at:.58;--for:.05">x86_64</span><span class="a" style="--k:pop;--at:.61;--for:.05">arm64</span></p></div>
+          </div>
+          <p class="modes"><span class="a" style="--k:pop;--at:.68;--for:.06">root</span><span class="a" style="--k:pop;--at:.72;--for:.06">rootless</span></p>
+          <p class="modes-note a" style="--k:in;--at:.78;--for:.06">{{f6_t}} · ¹ {{f7_d}}</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="apps" data-scene style="--len:260vh">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">07</p>
+          <h2>{{scene_apps_t}}</h2>
+          <p>{{scene_apps_d}}</p>
+          <p class="scene-more"><a href="training/">{{nav_training}} <span aria-hidden="true">→</span></a> · <a href="docs/">{{nav_docs}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art apps-art" role="img" aria-label="{{desktop_alt|attr}} {{f10_t|attr}}: {{f10_d|attr}} {{f11_t|attr}}: {{f11_d|attr}}">
+          <div class="app-window a" style="--k:in;--at:.04;--for:.2">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="{{root}}home/desktop-{{lang}}-dark.png" width="1200" height="800">
+              <img src="{{root}}home/desktop-{{lang}}-light.png" alt="" width="1200" height="800" loading="lazy">
+            </picture>
+            <span class="app-label a" style="--k:pop;--at:.2;--for:.06">{{f9_t}}</span>
+          </div>
+          <div class="tui a" style="--k:slide;--at:.34;--for:.18">
+            <pre>┌ podbag tui ── Containers ─────┐
+│ NAME  IMAGE          STATE    │
+│ web   nginx:alpine   <b>running</b>  │
+│ api   node:22        <b>running</b>  │
+│ db    postgres:17    <b>running</b>  │
+└ Images  Volumes  Networks  K8s┘</pre>
+            <span class="app-label a" style="--k:pop;--at:.5;--for:.06">{{f10_t}}</span>
+          </div>
+          <div class="lessons a" style="--k:pop;--at:.6;--for:.1">
+            <b>{{s_modules}}</b>
+            <span>{{f11_t}}</span>
+          </div>
+        </div>
+      </div></div>
+    </section>
+  </div>
+
   <div class="wrap">
-    <section class="block" id="features">
-      <h2 class="reveal">{{features_title}}</h2>
-      <p class="sub reveal">{{features_sub}}</p>
-      <div class="grid">
-        <div class="card reveal" style="--d:0"><b>{{f1_t}}</b><span>{{f1_d}}</span></div>
-        <div class="card reveal" style="--d:1"><b>{{f2_t}}</b><span>{{f2_d}}</span></div>
-        <div class="card reveal" style="--d:2"><b>{{f3_t}}</b><span>{{f3_d}}</span></div>
-        <div class="card reveal" style="--d:3"><b>{{f4_t}}</b><span>{{f4_d}}</span></div>
-        <div class="card reveal" style="--d:4"><b>{{f5_t}}</b><span>{{f5_d}}</span></div>
-        <div class="card reveal" style="--d:5"><b>{{f6_t}}</b><span>{{f6_d}}</span></div>
-        <div class="card reveal" style="--d:6"><b>{{f7_t}}</b><span>{{f7_d}}</span></div>
-        <div class="card reveal" style="--d:7"><b>{{f8_t}}</b><span>{{f8_d}}</span></div>
-        <div class="card reveal" style="--d:8"><b>{{f9_t}}</b><span>{{f9_d}}</span></div>
-        <div class="card reveal" style="--d:9"><b>{{f10_t}}</b><span>{{f10_d}}</span></div>
-        <div class="card reveal" style="--d:10"><b>{{f11_t}}</b><span>{{f11_d}}</span></div>
-        <div class="card reveal" style="--d:11"><b>{{f12_t}}</b><span>{{f12_d}}</span></div>
+    <section class="block more" id="more">
+      <h2 class="reveal">{{scene_more}}</h2>
+      <div class="more-cards">
+        <div class="card reveal"><b>{{f12_t}}</b><span>{{f12_d}}</span></div>
+        <div class="card reveal" style="--d:1"><b>{{f8_t}}</b><span>{{f8_d}}</span></div>
       </div>
     </section>
 
-    <section class="block" id="desktop">
-      <h2 class="reveal">{{desktop_title}}</h2>
-      <p class="sub reveal">{{desktop_sub}}</p>
-      <div class="storage reveal">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="{{root}}home/desktop-{{lang}}-dark.png" width="1200" height="800">
-          <img src="{{root}}home/desktop-{{lang}}-light.png" alt="{{desktop_alt|attr}}" width="1200" height="800" loading="lazy">
-        </picture>
-      </div>
-      <ul class="points reveal">
-        <li>{{desktop_b1}}</li>
-        <li>{{desktop_b2}}</li>
-        <li>{{desktop_b3}}</li>
-        <li>{{desktop_b4}}</li>
-        <li>{{desktop_b5}}</li>
-      </ul>
-      <p class="note reveal"><a href="training/gui/">{{gui_title}}</a> · <a href="#install-desktop">{{desktop_install}}</a></p>
-    </section>
-
-    <section class="block" id="how">
-      <h2 class="reveal">{{how_title}}</h2>
-      <p class="sub reveal">{{how_sub}}</p>
-      <div class="procs reveal" data-loop role="img" aria-label="{{how_aria|attr}}">
-        <div class="two">
-          <div class="panel engine-docker">
-            <h3 class="tool-head"><img class="tool" src="{{root}}logos/docker.svg" width="22" height="22" alt="">Docker Engine</h3>
-            <p class="tag">{{docker_tag}}</p>
-            <div class="plist">
-              <div class="proc always"><span class="dot"></span>dockerd<em>{{always}}</em></div>
-              <div class="proc always"><span class="dot"></span>containerd<em>{{always}}</em></div>
-              <div class="proc run r1"><span class="dot"></span>containerd-shim<em>web</em></div>
-              <div class="proc run r2"><span class="dot"></span>containerd-shim<em>api</em></div>
-              <div class="proc run r3"><span class="dot"></span>containerd-shim<em>db</em></div>
-            </div>
-            <div class="ctrs"><span class="ctr run r1">web</span><span class="ctr run r2">api</span><span class="ctr run r3">db</span></div>
-            <p class="rest">{{rest}} <b>203 MiB</b></p>
-          </div>
-          <div class="panel engine-podbag">
-            <h3 class="tool-head"><img class="tool" src="{{root}}images/logo-small.png" width="22" height="22" alt="">podbag</h3>
-            <p class="tag">{{podbag_tag}}</p>
-            <div class="plist">
-              <div class="proc keeper"><span class="dot"></span>keeper<em>{{keeper_note}}</em></div>
-              <div class="idle">{{idle}}</div>
-            </div>
-            <div class="ctrs"><span class="ctr run r1">web</span><span class="ctr run r2">api</span><span class="ctr run r3">db</span></div>
-            <p class="rest">{{rest}} <b>{{rest_podbag}}</b></p>
-          </div>
-        </div>
-        <div class="caps" aria-hidden="true">
-          <div class="cap cap1">{{cap1}}</div>
-          <div class="cap cap2">{{cap2}}</div>
-          <div class="cap cap3">{{cap3}}</div>
-          <div class="cap cap4">{{cap4}}</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="layers">
-      <h2 class="reveal">{{layers_title}}</h2>
-      <p class="sub reveal">{{layers_sub}}</p>
-      <div class="storage reveal">
-        <picture>
-          <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{{root}}images/{{storage}}-tall-dark.svg" width="420" height="810">
-          <source media="(max-width: 600px)" srcset="{{root}}images/{{storage}}-tall-light.svg" width="420" height="810">
-          <source media="(prefers-color-scheme: dark)" srcset="{{root}}images/{{storage}}-dark.svg" width="800" height="490">
-          <img src="{{root}}images/{{storage}}-light.svg" alt="{{storage_alt|attr}}" width="800" height="490" loading="lazy">
-        </picture>
-      </div>
-      <ul class="points reveal">
-        <li>{{layers_b1}}</li>
-        <li>{{layers_b2}}</li>
-        <li>{{layers_b3}}</li>
-      </ul>
-      <div class="memory two">
-        <div class="reveal">
-          <h3>{{memory_title}}</h3>
-          <p class="note">{{memory_text}}</p>
-        </div>
-        {{storage_charts}}
-      </div>
-    </section>
-
-    <section class="block" id="install">
+    <section class="block install-short" id="install">
       <h2 class="reveal">{{install_title}}</h2>
-      <h3 class="reveal" id="install-desktop">{{desktop_h}}</h3>
-      <p class="reveal">{{desktop_p}}</p>
-      <div class="table-wrap reveal">
-        <table>
-          <tr><th>{{th_system}}</th><th>{{th_file}}</th></tr>
-          <tr><td>{{sys_mac}}</td><td><code>podbag-desktop-aarch64-macos.dmg</code></td></tr>
-          <tr><td>{{sys_mac_intel}}</td><td><code>podbag-desktop-x86_64-macos.dmg</code></td></tr>
-          <tr><td>{{sys_linux_deb}}</td><td><code>podbag-desktop_{{version}}-1_amd64.deb</code><br><code>podbag-desktop_{{version}}-1_arm64.deb</code></td></tr>
-          <tr><td>{{sys_linux_rpm}}</td><td><code>podbag-desktop-{{version}}-1.x86_64.rpm</code><br><code>podbag-desktop-{{version}}-1.aarch64.rpm</code></td></tr>
-          <tr><td>{{sys_win_x86}}</td><td><code>podbag-desktop-x86_64-windows.msi</code></td></tr>
-          <tr><td>{{sys_win_arm}}</td><td><code>podbag-desktop-aarch64-windows.msi</code></td></tr>
-        </table>
-      </div>
-      <p class="note reveal">{{windows_note}}</p>
-      <p class="note reveal">{{desktop_mac_note}}</p>
-      <div class="code reveal"><pre><code>curl -fsSL https://podbag.dev/install.sh | PODBAG_DESKTOP=1 sh</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
-      <h3 class="reveal">{{install_script_h}}</h3>
+      <p class="reveal"><a class="button" href="https://github.com/SteelCrab/podbag/releases/latest"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>{{install_desktop_button}}</a></p>
+      <p class="reveal">{{install_cli}}</p>
       <div class="code reveal"><pre><code>curl -fsSL https://podbag.dev/install.sh | sh</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
-      <ul class="points reveal">
-        <li>{{install_b1}}</li>
-        <li>{{install_b2}}</li>
-        <li>{{install_b3}}</li>
-      </ul>
-      <h3 class="reveal">{{download_h}}</h3>
-      <p class="reveal">{{download_p}}</p>
-      <div class="table-wrap reveal">
-        <table>
-          <tr><th>{{th_system}}</th><th>{{th_file}}</th></tr>
-          <tr><td>{{sys_linux_x86}}</td><td><code>podbag-x86_64-linux</code></td></tr>
-          <tr><td>{{sys_linux_arm}}</td><td><code>podbag-aarch64-linux</code></td></tr>
-          <tr><td>{{sys_mac}}</td><td><code>podbag-aarch64-macos</code></td></tr>
-          <tr><td>{{sys_mac_intel}}</td><td><code>podbag-x86_64-macos</code></td></tr>
-          <tr><td>{{sys_win_x86}}</td><td><code>podbag-x86_64-windows.exe</code></td></tr>
-          <tr><td>{{sys_win_arm}}</td><td><code>podbag-aarch64-windows.exe</code></td></tr>
-        </table>
-      </div>
-      <p class="note reveal">{{windows_note}}</p>
-      <h3 class="reveal">{{cargo_h}}</h3>
-      <div class="code reveal"><pre><code>cargo install podbag</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
-      <h3 class="reveal">{{source_h}}</h3>
-      <p class="reveal">{{source_p}}</p>
-      <h3 class="reveal">{{use_h}}</h3>
-      <div class="code reveal"><pre><code>podbag run --rm alpine echo hello                 # {{use_c1}}
-podbag run -d --name web -p 8080:80 nginx:alpine  # {{use_c2}}
-podbag ps                                         # {{use_c3}}
-podbag logs -f web                                # {{use_c4}}
-podbag exec -it web sh                            # {{use_c5}}
-podbag stop web &amp;&amp; podbag rm web                  # {{use_c6}}</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
-      <h3 class="reveal">{{docker_h}}</h3>
-      <div class="code reveal"><pre><code>podbag system service &amp;      # {{docker_c1}}
-export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podbag/docker.sock
-docker compose up -d</code></pre><button type="button" data-copied="{{copied|attr}}" data-fail="{{copy_fail|attr}}">{{copy}}</button></div>
-    </section>
-
-    <section class="block" id="benchmarks">
-      <h2 class="reveal">{{bench_title}}</h2>
-      <p class="sub reveal">{{bench_sub}}</p>
-      <div class="intro reveal"><img src="{{root}}images/{{perf}}.svg" alt="{{perf_alt|attr}}" width="800" height="450" loading="lazy"></div>
-      <p class="note reveal">{{perf_video}}: <a href="{{root}}media/{{perf}}.mp4">{{perf}}.mp4</a></p>
-      {{kind_block}}
-      {{linux_charts}}
-      <p class="note reveal">{{bench_note}}</p>
-    </section>
-
-    <section class="block" id="compare">
-      <h2 class="reveal">{{compare_title}}</h2>
-      {{mac_charts}}
-      <div class="table-wrap reveal">
-        <table>
-          <tr><td></td><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}images/logo-small.png" alt="" width="16" height="16">podbag</span></th><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}logos/docker.svg" alt="" width="16" height="16">Docker</span></th><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}logos/orbstack.png" alt="" width="16" height="16">OrbStack</span></th><th scope="col"><span class="tool-head"><img class="tool on-light" src="{{root}}logos/colima.png" alt="" width="16" height="16">Colima</span></th><th scope="col"><span class="tool-head"><img class="tool" src="{{root}}logos/kiri.svg" alt="" width="16" height="16">Kiri</span></th></tr>
-          <tr><th scope="row">{{row_runs_on}}</th><td>{{cell_podbag_runs}}</td><td>{{cell_docker_runs}}</td><td>macOS</td><td>{{cell_colima_runs}}</td><td>{{cell_kiri_runs}}</td></tr>
-          <tr><th scope="row">{{row_background}}</th><td>{{cell_podbag_bg}}</td><td>{{cell_docker_bg}}</td><td>{{cell_orb_bg}}</td><td>{{cell_colima_bg}}</td><td>{{cell_kiri_bg}}</td></tr>
-          <tr><th scope="row">{{row_storage}}</th><td>{{cell_podbag_storage}}</td><td>{{cell_layers}}</td><td>{{cell_layers}}</td><td>{{cell_layers}}</td><td>{{cell_kiri_storage}}</td></tr>
-          <tr><th scope="row">{{row_license}}</th><td>Apache-2.0</td><td>{{cell_docker_license}}</td><td>{{cell_proprietary}}</td><td>MIT</td><td>Apache-2.0</td></tr>
-        </table>
-      </div>
-      <p class="note reveal">{{compare_note}}</p>
-      <p class="note reveal">{{logos_note}}</p>
-      <div class="diagram reveal">
-        <picture><source media="(prefers-color-scheme: dark)" srcset="{{root}}images/architecture-dark.svg"><img src="{{root}}images/architecture-light.svg" alt="{{arch_alt|attr}}" loading="lazy"></picture>
-      </div>
+      <p class="reveal"><a href="install/">{{install_all}} <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="block" id="intro">

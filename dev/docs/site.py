@@ -11,10 +11,12 @@ The blog (dev/docs/blog.py, posts in site/blog/posts) is at /blog/ and /<lang>/b
 Documentation (dev/docs/guide.py, guides in site/docs) is at /docs/ and /<lang>/docs/.
 Training (dev/docs/training.py, modules in site/training) is at /training/ and /<lang>/training/.
 The logo page and its files (dev/docs/brand.py, files in site/brand) are at /brand/ and /<lang>/brand/.
+The home page's scenes move with site/scenes.css and site/scenes.js. Its long parts are on
+/install/ (site/install.html) and /benchmarks/ (site/benchmarks.html), in every language.
 
 usage: python3 dev/docs/site.py OUT
        python3 dev/docs/check_links.py OUT     # no broken internal links
-       python3 -m unittest dev/docs/test_blog.py dev/docs/test_training.py
+       python3 -m unittest dev/docs/test_blog.py dev/docs/test_training.py dev/docs/test_brand.py dev/docs/test_home.py
        python3 -m http.server -d OUT 8000      # look at it
        python3 dev/docs/site.py --moved OUT    # pages that send the old address to podbag.dev
 """
@@ -43,7 +45,7 @@ LANGS = [("en", "English"), ("ko", "한국어"), ("ja", "日本語"), ("zh-CN", 
          ("fil", "Filipino"), ("es", "Español"), ("vi", "Tiếng Việt"), ("ru", "Русский")]
 # Thousands and decimal separators; the rest use "," and ".".
 SEPARATORS = {"es": (".", ","), "vi": (".", ","), "ru": ("\u00a0", ",")}
-ASSETS = ["style.css", "blog.css", "main.js", "theme.js", "favicon.png", "apple-touch-icon.png", "_headers"]
+ASSETS = ["style.css", "blog.css", "scenes.css", "main.js", "scenes.js", "theme.js", "favicon.png", "apple-touch-icon.png", "_headers"]
 
 
 def version():
@@ -78,6 +80,40 @@ LINUX = {
     "cache": ("MiB", {"podbag-root": 342, "kiri": 964, "podman": 971, "docker": 983}),
     "idle": ("", {"podbag-rootless": 0, "podbag-root": 0, "kiri": 1, "podman": 2, "docker": 4}),
 }
+
+
+# Docker Engine's memory with no containers ("202 MiB with no containers" in podbag's docs/benchmarks.md).
+DOCKER_IDLE_MIB = 202
+# The speed scene's clock runs from 0 to this many ms while the reader scrolls.
+RACE_MS = 80
+
+
+def scene_values(lang):
+    """The home page scenes' numbers, all from LINUX: the text a reader sees without motion, the
+    counters' targets, the bars' lengths and when each bar of the start race ends."""
+    start, disk, cache = (LINUX[key][1] for key in ("start", "disk", "cache"))
+    values = {"idle_docker": number(str(DOCKER_IDLE_MIB), lang)}
+    for key, data in (("disk", disk), ("cache", cache)):
+        for engine, name in (("docker", "docker"), ("podbag-root", "podbag")):
+            values[f"{key}_{name}"] = number(str(data[engine]), lang)
+            values[f"{key}_{name}_raw"] = str(data[engine])
+        values[f"{key}_share"] = f"{100 * data['podbag-root'] / data['docker']:.1f}%"
+    for engine, name in (("docker", "docker"), ("podbag-root", "podbag")):
+        ms = start[engine]
+        values[f"start_{name}"] = number(str(ms), lang)
+        values[f"start_{name}_raw"] = str(ms)
+        values[f"start_{name}_share"] = f"{100 * ms / RACE_MS:.2f}%"
+        # The race runs from 0.08 to 0.88 of the scene: a bar grows for its share of that.
+        values[f"start_{name}_for"] = f"{0.8 * ms / RACE_MS:.4f}"
+        values[f"start_{name}_end"] = f"{0.08 + 0.8 * ms / RACE_MS:.4f}"
+    # Four steps under the race bars; the last label carries the unit.
+    values["axis"] = "".join(
+        f'<span style="--t:{step / 4:g}">{number(str(RACE_MS * step // 4), lang)}{" ms" if step == 4 else ""}</span>'
+        for step in range(5))
+    # The memory scene's 16 Spring services start one after another.
+    values["services"] = "".join(
+        f'<span class="a" style="--k:pop;--at:{0.04 + 0.022 * i:.3f};--for:.05">{i + 1}</span>' for i in range(16))
+    return {f"s_{key}": value for key, value in values.items()}
 
 
 def reading(engine, value, unit, lang):
@@ -223,6 +259,63 @@ def animation_block(stem, code, root, note):
             f'      <p class="note reveal">{note}: <a href="{root}media/{name}.mp4">{name}.mp4</a></p>')
 
 
+def values(words, code, root):
+    """Everything the home page template and its fragments (install.html, benchmarks.html) fill in,
+    for a page at ROOT (the way back to the site's top folder)."""
+    lines = session(words, version())
+    group, decimal = SEPARATORS.get(code, (",", "."))
+    alts = storage_text()
+    modules = len(json.loads((SITE / "training/catalog.json").read_text())["modules"])
+    result = dict(words)
+    result.update({
+        "lang": code, "lang_name": dict(LANGS)[code], "root": root, "site": URL, "version": version(),
+        "group": group, "decimal": decimal,
+        "canonical": URL + path_of(code),
+        "alternates": "\n".join(
+            [f'<link rel="alternate" hreflang="{c}" href="{URL}{path_of(c)}">' for c, _ in LANGS]
+            + [f'<link rel="alternate" hreflang="x-default" href="{URL}">']),
+        "lang_menu": "".join(
+            f'<a href="{root}{path_of(c)}" hreflang="{c}" lang="{c}"'
+            f'{" aria-current=\"page\"" if c == code else ""}>{n}</a>' for c, n in LANGS),
+        "lang_links": " · ".join(
+            f'<a href="{root}{path_of(c)}" hreflang="{c}" lang="{c}">{n}</a>' for c, n in LANGS),
+        "home": root + path_of(code),
+        # A language the podbag repository has no storage picture for gets the English one.
+        "storage": f"storage-{code}" if code in alts and code != "en" else "storage",
+        "storage_alt": alts.get(code, alts["en"]),
+        **{key: value for stem in ("intro", "perf")
+           for key, value in zip((stem, f"{stem}_alt"), animation(stem, code))},
+        "kind_block": animation_block("kind", code, root, words["kind_video"]),
+        **homepage_comparisons((SITE / "fact.html").read_text(), words, code, root),
+        "session_html": session_html(lines),
+        **scene_values(code),
+        "s_modules": str(modules),
+        "scene_apps_d": words["scene_apps_d"].replace("{n}", str(modules)),
+        "session_json": json.dumps(lines, ensure_ascii=False).replace("</", "<\\/"),
+    })
+    return result
+
+
+def subpages(pages):
+    """/install/ and /benchmarks/ in every language: the long parts the home page links to."""
+    for name, title, lead in (("install", "install_title", "install_lead"),
+                              ("benchmarks", "bench_title", "bench_sub")):
+        fragment = (SITE / f"{name}.html").read_text().split("-->\n", 1)[1]
+        targets = {c: path_of(c) + f"{name}/" for c in pages.langs}
+        for code in pages.langs:
+            words, path = pages.words[code], targets[code]
+            root = "../" * path.count("/")
+            band = (f'<div class="band"><div class="wrap"><h1 class="band-title">{words[title]}</h1>'
+                    f'<p class="band-sub">{words[lead]}</p></div></div>')
+            pages.page(code, path, {
+                "targets": targets, "page_title": f"{words[title]} · podbag",
+                "page_description": blog.strip(words[lead]), "alternates": pages.alternates(targets),
+                "blog_current": "", f"{name}_current": ' aria-current="true"', "band": band,
+                "content": render(fragment, values(words, code, root), code), "side": "",
+                "body_class": "blog docs",
+            })
+
+
 def need_repo():
     if not (REPO / "Cargo.toml").is_file() or not (REPO / "install.sh").is_file():
         raise SystemExit(
@@ -257,45 +350,17 @@ def main():
         shutil.copy(video, out / "media" / video.name)
 
     template = (SITE / "page.html").read_text()
-    fact_template = (SITE / "fact.html").read_text()
     english = json.loads((SITE / "i18n/en.json").read_text())
-    alts = storage_text()
-    ver = version()
     words_of = {}
-    for code, name in LANGS:
+    for code, _ in LANGS:
         words = json.loads((SITE / f"i18n/{code}.json").read_text())
         missing = sorted(set(english) - set(words))
         extra = sorted(set(words) - set(english))
         if missing or extra:
             raise SystemExit(f"{code}.json: missing {missing}, unknown {extra}")
         words_of[code] = words
-        root = "" if code == "en" else "../"
-        lines = session(words, ver)
-        group, decimal = SEPARATORS.get(code, (",", "."))
-        values = dict(words)
-        values.update({
-            "lang": code, "lang_name": name, "root": root, "site": URL, "version": ver,
-            "group": group, "decimal": decimal,
-            "canonical": URL + path_of(code),
-            "alternates": "\n".join(
-                [f'<link rel="alternate" hreflang="{c}" href="{URL}{path_of(c)}">' for c, _ in LANGS]
-                + [f'<link rel="alternate" hreflang="x-default" href="{URL}">']),
-            "lang_menu": "".join(
-                f'<a href="{root}{path_of(c)}" hreflang="{c}" lang="{c}"'
-                f'{" aria-current=\"page\"" if c == code else ""}>{n}</a>' for c, n in LANGS),
-            "lang_links": " · ".join(
-                f'<a href="{root}{path_of(c)}" hreflang="{c}" lang="{c}">{n}</a>' for c, n in LANGS),
-            # A language the podbag repository has no storage picture for gets the English one.
-            "storage": f"storage-{code}" if code in alts and code != "en" else "storage",
-            "storage_alt": alts.get(code, alts["en"]),
-            **{key: value for stem in ("intro", "perf")
-               for key, value in zip((stem, f"{stem}_alt"), animation(stem, code))},
-            "kind_block": animation_block("kind", code, root, words["kind_video"]),
-            **homepage_comparisons(fact_template, words, code, root),
-            "session_html": session_html(lines),
-            "session_json": json.dumps(lines, ensure_ascii=False).replace("</", "<\\/"),
-        })
-        page = render(template, values, code)
+    for code, _ in LANGS:
+        page = render(template, values(words_of[code], code, "" if code == "en" else "../"), code)
         target = out / path_of(code) / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page)
@@ -308,9 +373,11 @@ def main():
     posts = pages.build()
     docs_pages = guide.build(pages)
     brand_pages = brand.build(pages)
+    subpages(pages)
     modules = training.build(out, sys.modules[__name__], words_of)
     print(f"built {len(LANGS)} languages, {posts} blog posts, {docs_pages} documentation pages, "
-          f"{brand_pages} logo pages and {modules} training modules into {out}")
+          f"{brand_pages} logo pages, {2 * len(LANGS)} install and benchmark pages and {modules} training "
+          f"modules into {out}")
 
 
 if __name__ == "__main__":
