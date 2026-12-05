@@ -159,7 +159,7 @@
   "compare_note": "¹ Thử nghiệm. ² Đo trên một máy Mac, Docker dùng Docker Desktop.",
   "logos_note": "Logo và tên sản phẩm thuộc về chủ sở hữu của chúng.",
   "arch_alt": "Docker Engine: CLI docker nói chuyện với dockerd, dockerd nói chuyện với containerd, containerd khởi động một shim cho mỗi container; image là các lớp. podbag: lệnh tự tạo từng container, mỗi người dùng có một keeper theo dõi chúng khi chạy; image là các tệp, mỗi tệp lưu một lần.",
-  "intro_title": "Giới thiệu trong 66 giây",
+  "intro_title": "Giới thiệu trong 74 giây",
   "nav_docs": "Tài liệu",
   "guide_title": "Tài liệu Podbag",
   "guide_lead": "Học cách dùng Podbag từng bước hoặc tra cứu lệnh, menu và phím tắt bạn cần.",
