@@ -293,10 +293,34 @@
       </div></div>
     </section>
 
-    <section class="scene" id="apps" data-scene data-play="4000">
+    <section class="scene" id="tui" data-scene data-play="7000">
       <div class="scene-stage"><div class="wrap scene-grid">
         <div class="scene-copy">
           <p class="scene-step">08</p>
+          <h2>{{scene_tui_t}}</h2>
+          <p>{{scene_tui_d}}</p>
+          <p class="scene-more"><a href="docs/tui/">{{nav_docs}} <span aria-hidden="true">→</span></a> · <a href="training/tui/">{{nav_training}} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="scene-art tui-art" role="img" aria-label="{{scene_tui_aria|attr}}">
+          <div class="term tui-term a" style="--k:in;--at:0;--for:.08">
+            <div class="term-bar"><i></i><i></i><i></i><span>$ podbag tui</span></div>
+            <div class="tui-screens">
+              <img class="gone a" style="--k:screen;--at:0;--for:.36" src="{{root}}home/tui-containers-{{lang}}.png" alt="" width="1866" height="1085" loading="lazy">
+              <img class="gone a" style="--k:screen;--at:.3;--for:.32" src="{{root}}home/tui-logs-{{lang}}.png" alt="" width="1866" height="1085" loading="lazy">
+              <img class="a" style="--k:fade;--at:.56;--for:.08" src="{{root}}home/tui-images-{{lang}}.png" alt="" width="1866" height="1085" loading="lazy">
+              <span class="tui-press gone a" style="--k:life;--at:.22;--for:.14"><kbd>l</kbd></span>
+              <span class="tui-press gone a" style="--k:life;--at:.48;--for:.14"><kbd>Esc</kbd><kbd>2</kbd></span>
+            </div>
+          </div>
+          <p class="tui-keys"><span class="a" style="--k:pop;--at:.7;--for:.05"><kbd>R</kbd>{{tui_k_run}}</span><span class="a" style="--k:pop;--at:.74;--for:.05"><kbd>I</kbd>{{tui_k_details}}</span><span class="a" style="--k:pop;--at:.78;--for:.05"><kbd>S</kbd>{{tui_k_scan}}</span><span class="a" style="--k:pop;--at:.82;--for:.05"><kbd>F6</kbd>{{tui_k_kube}}</span><span class="a" style="--k:pop;--at:.86;--for:.05"><kbd>F8</kbd>{{tui_k_training}}</span></p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="scene" id="apps" data-scene data-play="4000">
+      <div class="scene-stage"><div class="wrap scene-grid">
+        <div class="scene-copy">
+          <p class="scene-step">09</p>
           <h2>{{scene_apps_t}}</h2>
           <p>{{scene_apps_d}}</p>
           <p class="scene-more"><a href="training/">{{nav_training}} <span aria-hidden="true">→</span></a> · <a href="docs/">{{nav_docs}} <span aria-hidden="true">→</span></a></p>
@@ -310,12 +334,7 @@
             <span class="app-label a" style="--k:pop;--at:.2;--for:.06">{{f9_t}}</span>
           </div>
           <div class="tui a" style="--k:slide;--at:.34;--for:.18">
-            <pre>┌ podbag tui ── Containers ─────┐
-│ NAME  IMAGE          STATE    │
-│ web   nginx:alpine   <b>running</b>  │
-│ api   node:22        <b>running</b>  │
-│ db    postgres:17    <b>running</b>  │
-└ Images  Volumes  Networks  K8s┘</pre>
+            <img src="{{root}}home/tui-containers-{{lang}}.png" alt="" width="1866" height="1085" loading="lazy">
             <span class="app-label a" style="--k:pop;--at:.5;--for:.06">{{f10_t}}</span>
           </div>
           <div class="lessons a" style="--k:pop;--at:.6;--for:.1">
@@ -334,7 +353,8 @@
         <div class="card reveal"><b>{{f13_t}}</b><span>{{f13_d}}</span></div>
         <div class="card reveal" style="--d:1"><b>{{f14_t}}</b><span>{{f14_d}}</span></div>
         <div class="card reveal" style="--d:2"><b>{{f12_t}}</b><span>{{f12_d}}</span></div>
-        <div class="card reveal" style="--d:3"><b>{{f8_t}}</b><span>{{f8_d}}</span></div>
+        <div class="card reveal" style="--d:3"><b>{{f15_t}}</b><span>{{f15_d}}</span></div>
+        <div class="card reveal" style="--d:4"><b>{{f8_t}}</b><span>{{f8_d}}</span></div>
       </div>
     </section>
 
