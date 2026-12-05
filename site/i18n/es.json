@@ -155,7 +155,7 @@
   "compare_note": "¹ Experimental. ² Medido en un Mac, con Docker Desktop para Docker.",
   "logos_note": "Los logotipos y los nombres de productos pertenecen a sus propietarios.",
   "arch_alt": "Docker Engine: la CLI docker habla con dockerd, que habla con containerd, que arranca un shim por contenedor; las imágenes son capas. podbag: el comando crea cada contenedor por sí mismo y un keeper por usuario los vigila mientras se ejecutan; las imágenes son archivos, cada uno guardado una vez.",
-  "intro_title": "La introducción, en 66 segundos",
+  "intro_title": "La introducción, en 74 segundos",
   "nav_docs": "Documentación",
   "guide_title": "Documentación de Podbag",
   "guide_lead": "Aprende a usar Podbag paso a paso o busca el comando, menú o atajo que necesitas.",
