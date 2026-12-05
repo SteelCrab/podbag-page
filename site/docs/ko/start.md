@@ -1,4 +1,4 @@
-이 가이드는 Podbag 0.4.0을 기준으로 합니다. 새로 시작한다면 컨테이너 하나를 실행하고 중지하는 것부터 해 보세요.
+이 가이드는 Podbag 0.5.0을 기준으로 합니다. 새로 시작한다면 컨테이너 하나를 실행하고 중지하는 것부터 해 보세요.
 
 ## 사용 방법 고르기 {#choose}
 
@@ -6,7 +6,7 @@
 |---|---|---|
 | [데스크톱 앱 (GUI)](/ko/docs/gui/) | Podbag 창 | 버튼과 입력 폼으로 컨테이너를 관리합니다. |
 | [명령줄 (CLI)](/ko/docs/cli/) | 시스템 터미널 | 명령을 실행하거나 스크립트로 작업을 반복합니다. |
-| [터미널 화면 (TUI)](/ko/docs/tui/) | `podbag tui` | 터미널에서 목록을 보고 키보드나 마우스로 관리합니다. |
+| [터미널 화면 (TUI)](/ko/docs/tui/) | `podbag tui` | 키보드나 마우스로 컨테이너를 실행하고 관리합니다. |
 
 **이미지**는 앱을 실행하는 데 필요한 파일을 담습니다. **컨테이너**는 이미지를 바탕으로 만든 실행 환경입니다. **볼륨**은 컨테이너를 삭제한 뒤에도 파일을 보관합니다. **네트워크**는 컨테이너가 서로 통신할 경로입니다.
 
@@ -22,6 +22,8 @@ Linux와 macOS에서 CLI만 설치하려면 다음 명령을 실행합니다. �
 curl -fsSL https://podbag.dev/install.sh | sh
 podbag --version
 ```
+
+설치 스크립트는 Bash, Zsh, Fish의 Tab 자동 완성도 설정합니다. Linux Desktop 패키지와 macOS의 **설정 → 터미널 명령**도 같은 설정을 합니다. 다른 셸은 `podbag completions --help`를 실행합니다.
 
 ## 첫 컨테이너 실행하기 {#first-container}
 
@@ -43,13 +45,13 @@ podbag stop podbag-web
 podbag rm podbag-web
 ```
 
-**TUI**에서는 CLI 예제의 첫 줄을 실행한 뒤 `podbag tui`를 엽니다. `1`을 눌러 컨테이너 목록으로 이동합니다. `podbag-web`을 선택하고 `Enter`로 상세 정보, `l`로 로그를 봅니다. `x`로 중지하고 `d`로 삭제합니다. `?`는 키 목록을 엽니다.
+**TUI**에서는 `podbag tui`를 열고 `R`을 눌러 **컨테이너 실행**을 엽니다. 이미지에 `nginx:alpine`, 이름에 `podbag-web`을 입력합니다. **포트**에 호스트 포트 `8080`과 컨테이너 포트 `80`을 입력합니다. 새 컨테이너는 로그 화면으로 열립니다. `Esc`를 누르고 `podbag-web`을 선택한 뒤 `Enter`로 상세 정보를 엽니다. `x`로 중지하고 `d`로 삭제합니다. `?`는 키 목록을 엽니다.
 
 ## 같은 리소스가 보이게 하기 {#engine}
 
-GUI와 TUI 상단에서 선택된 엔진을 확인합니다. `podbag ps`는 Podbag 엔진을 조회합니다. 앱이 Docker나 다른 엔진에 연결되어 있다면 해당 엔진의 리소스가 표시됩니다. `podbag engine status`로 앱이 선택한 엔진을 확인합니다.
+GUI와 TUI 상단에서 선택된 엔진을 확인합니다. `podbag ps`는 Podbag 엔진을 조회합니다. 앱이 Docker나 다른 엔진에 연결되어 있다면 해당 엔진의 리소스가 표시됩니다. `podbag engine status`로 앱이 선택한 엔진을 확인합니다. `podbag info`는 Podbag 엔진의 버전, 컨테이너와 이미지 개수, 저장 공간을 보여 줍니다.
 
-`docker` 명령에는 별도의 연결 대상이 있습니다. `podbag system docker status`로 확인합니다. [명령줄 가이드](/ko/docs/cli/#docker)에서 연결과 복원 방법을 확인하세요.
+`docker` 명령에는 별도의 연결 대상이 있습니다. `podbag system docker status`로 확인합니다. [명령줄 가이드](/ko/docs/cli/#docker)에서 연결과 복원 방법을 확인하세요. `podbag compose`는 이 연결 대상을 바꾸지 않고 Podbag에서 Docker Compose를 실행합니다.
 
 ## 다음 단계 {#next}
 

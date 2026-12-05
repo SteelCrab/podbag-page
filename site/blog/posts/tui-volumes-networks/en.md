@@ -23,7 +23,7 @@ Press `3`. The Volumes list shows each volume's name, driver and age. The detail
 
 ## Create a volume
 
-1. In the Volumes list, press `v`. The actions menu (`a`) also has **Create volume**.
+1. In the Volumes list, press `v` or click **Create volume**. The actions menu (`a`) also has **Create volume**.
 2. Type the name, for example `uploads`.
 3. Press `Enter`.
 
@@ -42,7 +42,7 @@ Press `4`. The Networks list shows each network's name, driver, subnet and ID. T
 
 ![The Networks list of podbag tui](tui-networks-en.png)
 
-The networks `bridge`, `host` and `none` come with the engine. They are grey, and you cannot remove them.
+The networks `bridge`, `host` and `none` come with the engine. You cannot remove them.
 
 ## Remove networks
 

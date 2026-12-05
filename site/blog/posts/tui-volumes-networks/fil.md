@@ -23,7 +23,7 @@ Pindutin ang `3`. Ipinapakita ng listahan ng Mga volume ang pangalan, driver at 
 
 ## Gumawa ng volume
 
-1. Sa listahan ng Mga volume, pindutin ang `v`. May **Gumawa ng volume** din ang menu ng mga aksyon (`a`).
+1. Sa listahan ng Mga volume, pindutin ang `v` o i-click ang **Gumawa ng volume**. May **Gumawa ng volume** din ang menu ng mga aksyon (`a`).
 2. I-type ang pangalan, halimbawa `uploads`.
 3. Pindutin ang `Enter`.
 
@@ -42,7 +42,7 @@ Pindutin ang `4`. Ipinapakita ng listahan ng Mga network ang pangalan, driver, s
 
 ![Ang listahan ng Mga network ng podbag tui](tui-networks-fil.png)
 
-Kasama na sa engine ang mga network na `bridge`, `host` at `none`. Kulay abo ang mga ito, at hindi mo maaalis ang mga ito.
+Kasama na sa engine ang mga network na `bridge`, `host` at `none`. Hindi mo maaalis ang mga ito.
 
 ## Alisin ang mga network
 

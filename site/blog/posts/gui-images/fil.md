@@ -4,14 +4,16 @@ date: 2026-11-27
 author: team
 categories: [how-to]
 tags: [desktop, gui, images, registry]
-summary: "Maghanap sa Docker Hub, kumuha mula sa ibang mga registry, mag-log in, mag-import ng mga image mula sa Docker at alisin ang mga image na hindi mo kailangan."
+summary: "Maghanap sa Docker Hub, kumuha mula sa ibang mga registry, mag-log in, mag-import ng mga image mula sa Docker, tumingin sa loob ng image at alisin ang mga image na hindi mo kailangan."
 image: gui-pull-fil.png
 image_alt: "Ang panel na Kunin ang image ng Podbag Desktop na may mga resulta para sa nginx"
 outline: "Sa gabay na ito"
 draft: false
 ---
 
-Buksan ang **Mga image** sa sidebar. Ipinapakita ng listahan ang pangalan, ID, laki at oras ng pagkagawa ng bawat image. Ipinapakita ng naka-compress na image ang laki nito sa disk at kung gaano ito lumiit. Tingnan ang [I-compress ang mga hindi ginagamit na image](../idle-image-compression/).
+Buksan ang **Mga image** sa sidebar. Isang beses lang ipinapakita ng listahan ang bawat image, ayon sa ID nito. Ipinapakita ng **Pangalan** ang mga pangalan ng repository nito, at ipinapakita ng **Mga tag** ang mga tag ng mga ito. Ipinapakita rin ng listahan ang ID, ang laki at ang oras ng pagkagawa. Ipinapakita ng naka-compress na image ang laki nito sa disk at kung gaano ito lumiit. Tingnan ang [I-compress ang mga hindi ginagamit na image](../idle-image-compression/).
+
+Hinahanap ng **Maghanap** ang mga pangalan, tag, ID at digest.
 
 ![Ang listahan ng Mga image ng Podbag Desktop](gui-images-fil.png)
 
@@ -29,7 +31,7 @@ Kinukuha ng unang row ang mismong tinype mo. Puwede ka ring mag-paste ng buong r
 
 ## Kumuha mula sa ibang registry
 
-I-click ang button ng registry sa kanan ng search box. **Docker Hub** ang nakalagay rito sa simula. Nakalista sa menu na **Kunin mula sa** ang GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry at marami pang iba. Mag-type sa **Maghanap** para makahanap ng isa.
+I-click ang button ng registry sa kanan ng search box. **Docker Hub** ang nakalagay rito sa simula. Nakalista sa menu na **Kunin mula sa** ang GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry at marami pang iba. Mag-type sa **Maghanap** para makahanap ng isa. Para sa ibang registry, piliin ang **Aking registry…** at i-type ang address nito.
 
 May mga registry na kailangan ng address, halimbawa `contoso.azurecr.io`. Isang beses itong itatanong ng panel, at tatandaan nito.
 
@@ -51,7 +53,19 @@ Ang **Patakbuhin** sa row ng image ay nagbubukas ng form sa pagpapatakbo na naka
 
 ## Tingnan at alisin ang mga image
 
-I-click ang image para makita ang mga tag nito, ang laki nito at ang mga container na gumagamit nito. Inaalis ng **Alisin** ang image. Inaalis ng **Linisin** ang lahat ng image na hindi ginagamit ng anumang container. Nagtatanong muna ang app.
+I-click ang image para buksan ang mga detalye nito. May limang tab ang mga detalye.
+
+- **Impormasyon:** ang mga tag, ang laki at ang mga container na gumagamit ng image.
+- **Buong data:** lahat ng alam ng engine tungkol sa image, bilang JSON.
+- **Seguridad:** inililista ng **I-scan ang image** ang mga package at ang mga kilalang vulnerability. Kailangan nito ang [Trivy](https://trivy.dev/).
+- **Mga file:** ang bawat file at ang laki nito. I-click ang file para makita ang mga image na may parehong file, ang layer na pinagmulan nito at ang build command ng layer na iyon.
+- **Mga layer:** pumili ng layer para makita ang mga file na idinagdag o binago nito.
+
+Lumalabas ang **Mga file** at **Mga layer** kapag kaya ng engine ang mga ito. Kaya ito ng podbag.
+
+![Ang tab na Mga file ng image na nginx:alpine sa Podbag Desktop](gui-image-files-fil.png)
+
+Inaalis ng **Alisin** ang image. Inaalis ng **Linisin** ang lahat ng image na hindi ginagamit ng anumang container. Nagtatanong muna ang app.
 
 ## Susunod
 

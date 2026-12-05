@@ -22,6 +22,8 @@ Podbag Desktop works with podbag and with other engines that have the Docker API
 
 The lists then show that engine. The TUI uses the same choice. **Engine** also shows the engine's socket and version.
 
+With podbag, **Engine configuration** has **Edit file**. It opens the engine's `config.toml`. **Validate** checks the text. **Apply** checks it and saves it.
+
 ![The Engine section of the Podbag Desktop settings](gui-engine-en.png)
 
 ## Send the docker command to podbag

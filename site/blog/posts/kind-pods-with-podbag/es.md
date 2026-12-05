@@ -12,7 +12,7 @@ draft: false
 
 Un nodo de Kind es un contenedor. Dentro de él, containerd ejecuta los pods. Podbag tiene su propio servidor CRI, `podbag cri serve`. CRI es la interfaz que usa el kubelet para iniciar pods. Así que nos hicimos una pregunta: ¿qué pasa cuando Podbag ejecuta los pods de un nodo de Kind?
 
-Primero medimos la memoria. Después comprobamos si el resultado es fiable. La opción ya es un ajuste experimental en la rama main de podbag, y llega con la próxima versión.
+Primero medimos la memoria. Después comprobamos si el resultado es fiable. La opción es un ajuste experimental en Podbag 0.5.0.
 
 ## Qué cambia en el nodo
 

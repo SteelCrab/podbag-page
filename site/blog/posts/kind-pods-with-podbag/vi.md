@@ -12,7 +12,7 @@ draft: false
 
 Một nút Kind là một container. Bên trong nó, containerd chạy các pod. Podbag có máy chủ CRI riêng, `podbag cri serve`. CRI là giao diện mà kubelet dùng để khởi động pod. Vì vậy, chúng tôi đặt một câu hỏi: điều gì xảy ra khi Podbag chạy các pod của một nút Kind?
 
-Trước tiên, chúng tôi đo bộ nhớ. Sau đó, chúng tôi kiểm tra xem kết quả có đáng tin không. Lựa chọn này giờ là một cài đặt thử nghiệm trên nhánh main của podbag, và sẽ có trong bản phát hành tiếp theo.
+Trước tiên, chúng tôi đo bộ nhớ. Sau đó, chúng tôi kiểm tra xem kết quả có đáng tin không. Lựa chọn này là một cài đặt thử nghiệm trong Podbag 0.5.0.
 
 ## Điều gì thay đổi trong nút
 

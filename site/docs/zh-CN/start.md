@@ -1,4 +1,4 @@
-本指南适用于 Podbag 0.4.0。先运行并停止一个容器。
+本指南适用于 Podbag 0.5.0。先运行并停止一个容器。
 
 ## 选择操作方式 {#choose}
 
@@ -6,7 +6,7 @@
 |---|---|---|
 | [桌面应用 (GUI)](/docs/gui/) | Podbag 窗口 | 用按钮和表单管理容器。 |
 | [命令行 (CLI)](/docs/cli/) | 系统终端 | 执行命令，用脚本重复操作。 |
-| [终端界面 (TUI)](/docs/tui/) | `podbag tui` | 用键盘或鼠标浏览和管理资源。 |
+| [终端界面 (TUI)](/docs/tui/) | `podbag tui` | 用键盘或鼠标运行和管理容器。 |
 
 **镜像**包含运行应用所需的文件。**容器**是根据镜像创建的运行环境。删除容器后，**卷**继续保存文件。**网络**让容器之间可以通信。
 
@@ -22,6 +22,8 @@
 curl -fsSL https://podbag.dev/install.sh | sh
 podbag --version
 ```
+
+安装脚本还会为 Bash、Zsh 和 Fish 设置 Tab 补全。Linux 桌面软件包和 macOS 上的 **设置 → 终端命令** 也会设置。其他 shell 请运行 `podbag completions --help`。
 
 ## 运行第一个容器 {#first-container}
 
@@ -43,13 +45,13 @@ podbag stop podbag-web
 podbag rm podbag-web
 ```
 
-使用 **TUI** 时，先执行 CLI 示例的第一行，再运行 `podbag tui`。按 `1` 打开容器列表并选中 `podbag-web`。按 `Enter` 查看详情，按 `l` 查看日志，按 `x` 停止，按 `d` 删除。按 `?` 查看快捷键。
+使用 **TUI** 时，运行 `podbag tui`，按 `R` 打开 **运行容器**。镜像填写 `nginx:alpine`，名称填写 `podbag-web`。在 **端口** 中填写主机端口 `8080` 和容器端口 `80`。新容器会打开日志。按 `Esc`，选中 `podbag-web`，按 `Enter` 查看详情。按 `x` 停止，按 `d` 删除。按 `?` 查看快捷键。
 
 ## 在不同界面查看相同资源 {#engine}
 
-在 GUI 或 TUI 顶部确认选中的引擎。`podbag ps` 查询 Podbag 引擎。应用连接 Docker 等其他引擎时，会显示那个引擎的资源。用 `podbag engine status` 查看应用选中的引擎。
+在 GUI 或 TUI 顶部确认选中的引擎。`podbag ps` 查询 Podbag 引擎。应用连接 Docker 等其他引擎时，会显示那个引擎的资源。用 `podbag engine status` 查看应用选中的引擎。用 `podbag info` 查看 Podbag 引擎的版本、容器和镜像数量以及存储。
 
-`docker` 命令有独立的连接目标。用 `podbag system docker status` 查看。切换与恢复方法见 [CLI 指南](/docs/cli/#docker)。
+`docker` 命令有独立的连接目标。用 `podbag system docker status` 查看。切换与恢复方法见 [CLI 指南](/docs/cli/#docker)。`podbag compose` 在 Podbag 上运行 Docker Compose，不会更改这个目标。
 
 ## 接下来 {#next}
 

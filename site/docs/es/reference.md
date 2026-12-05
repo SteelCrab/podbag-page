@@ -1,8 +1,12 @@
-Esta referencia resume la configuración y la compatibilidad del motor de Podbag 0.4.0. Consulta las tablas completas de API y más ejemplos en la [referencia original en inglés](https://podbag.dev/docs/reference/).
+Esta referencia resume la configuración y la compatibilidad del motor de Podbag 0.5.0. Consulta las tablas completas de API y más ejemplos en la [referencia original en inglés](https://podbag.dev/docs/reference/).
 
 ## Consulta de comandos {#commands}
 
 La [guía de la CLI](/docs/cli/) reúne los comandos públicos y las principales opciones. Usa `podbag <comando> --help` para consultar los argumentos de tu versión. Usa `podbag vm --help` para los comandos de máquina virtual.
+
+## Sandboxes para tareas de código {#coding-task-sandboxes}
+
+`podbag sandbox create --name <nombre> --image <imagen> --workspace <dir>` copia un directorio en `/workspace` de un contenedor nuevo. Crea un sandbox para cada tarea. `podbag sandbox exec <nombre> -- <comando>` ejecuta allí un comando y devuelve su código de salida. El sandbox no tiene red a menos que añadas `--network`. Elimina todas las capacidades y recibe por defecto una CPU, 1 GiB de memoria y 256 procesos. La copia incluye los archivos ocultos, así que guarda los secretos fuera del directorio. `sandbox stop` conserva los archivos, `sandbox export` los escribe como archivo tar y `sandbox rm` elimina el sandbox. El directorio de origen no cambia.
 
 ## Cómo se ejecutan los contenedores {#how-containers-run}
 
@@ -32,7 +36,7 @@ En Linux o macOS, selecciona el motor Podbag local y abre el ajuste de proxies d
 
 ## Diagnóstico {#checks}
 
-`podbag check` verifica los requisitos del equipo. `podbag check-image <imagen>` detecta programas incompatibles con la CPU o la biblioteca C. Si hay archivos dañados, `system verify --fix` elimina imágenes sin uso que los referencian. Descárgalas o cárgalas de nuevo.
+`podbag info` muestra la versión del motor, el número de contenedores por estado, el número de imágenes, el almacenamiento y los recursos del sistema. `podbag info --json` imprime el mismo informe que `GET /info` de la API de Docker. `podbag check` verifica los requisitos del equipo. `podbag check-image <imagen>` detecta programas incompatibles con la CPU o la biblioteca C. Si hay archivos dañados, `system verify --fix` elimina imágenes sin uso que los referencian. Descárgalas o cárgalas de nuevo.
 
 ## Volúmenes y controladores {#volumes}
 
@@ -42,7 +46,7 @@ Con root y el cliente NFS del kernel puedes crear un volumen NFS con `volume cre
 
 ## Límites de recursos y seguridad {#limits-and-security}
 
-`--memory`, `--cpus` y `--pids-limit` aplican límites con cgroups de Linux. Sin root, hace falta la delegación de una sesión de usuario de systemd. `--read-only`, `--cap-drop` y `--security-opt no-new-privileges` ayudan a limitar permisos. `--privileged` reduce el aislamiento. Resérvalo para los contenedores que lo necesitan. Los dispositivos y las GPU requieren root en Linux y sus controladores correspondientes.
+`--memory`, `--cpus` y `--pids-limit` aplican límites con cgroups de Linux. Sin root, hace falta la delegación de una sesión de usuario de systemd. `--read-only`, `--cap-drop` y `--security-opt no-new-privileges` ayudan a limitar permisos. `--privileged` reduce el aislamiento. Resérvalo para los contenedores que lo necesitan. Los dispositivos y las GPU requieren root en Linux y sus controladores correspondientes. `--device-cgroup-rule 'c 189:* rmw'` permite dispositivos por tipo y número, por ejemplo un dispositivo USB que conectas más tarde. Necesita un motor Linux que se ejecute como root.
 
 ## Consulta y modificación de contenedores activos {#watch-and-change-containers}
 
@@ -60,7 +64,7 @@ Con el motor Podbag local seleccionado, abre **Ajustes → Red**. Cambia las sub
 
 `podbag system service` sirve la API 1.47 por un socket Unix y admite clientes desde la versión 1.24. El servicio se cierra tras 60 segundos sin conexión por defecto. Usa `--timeout 0` para desactivar ese tiempo. `system docker use` cambia el contexto y `system docker restore` lo recupera. `DOCKER_HOST` tiene prioridad. En Windows, la CLI de Docker no puede acceder por socket al motor WSL de Podbag.
 
-Se admiten los servicios básicos de Compose y las operaciones habituales de imágenes, contenedores, volúmenes y redes. Copia archivos con `docker cp`. Los complementos de Docker, el modo PID del equipo y los rangos de puertos tienen restricciones.
+En Linux y macOS, `podbag compose` ejecuta Docker Compose contra el socket de Podbag sin cambiar el contexto de Docker. Instala antes la CLI de Docker y su complemento Compose. Funcionan `up`, `down`, `ps`, `logs`, `exec`, `run` y `build`, con las redes, los volúmenes, las comprobaciones de salud y las políticas de reinicio del proyecto. Copia archivos con `docker cp`. Los complementos de Docker, el modo PID del equipo y los rangos de puertos tienen restricciones. Comprueba las funciones de tu archivo Compose real antes de desplegar.
 
 ### buildx {#buildx}
 
@@ -76,7 +80,7 @@ Entre motores puedes copiar imágenes etiquetadas, volúmenes locales y contened
 
 ### Clúster local de desarrollo {#local-development-cluster}
 
-Instala `kind`, `kubectl` y la CLI de Docker. Elige nodos y etiqueta en **Clúster local**. La API usa la interfaz de bucle local y un kubeconfig privado. En macOS puedes usar la VM de Podbag. En Windows usa otro motor Docker local. Restablecer o quitar el clúster elimina sus datos.
+Los paquetes de Desktop incluyen Kind. Instala `kubectl` en el equipo, y la CLI de Docker en macOS. En Desktop, abre **Kubernetes** y elige **Añadir clúster**. En la TUI, pulsa `F6`. En la CLI, ejecuta `podbag kube create`. Elige la versión de Kubernetes y el número de nodos. La API escucha en la interfaz de bucle local y Podbag guarda un kubeconfig privado. En macOS, la VM de Podbag es el motor por defecto. En **Entorno de ejecución de pods**, containerd es el valor por defecto. **Podbag (experimental)** ejecuta los pods con `podbag cri serve`. Necesita la VM de Podbag en macOS o un motor Podbag con root en Linux, y cada creación descarga unos 560 MB de imágenes del sistema. Restablecer o quitar el clúster elimina sus datos.
 
 ### Análisis de seguridad de imágenes {#image-security-analysis}
 
@@ -92,15 +96,15 @@ Instala Ollama y arranca el motor desde **Modelos**. Descarga un modelo y escrib
 
 ## Modo Swarm {#swarm-mode}
 
-Usa `docker swarm init` y `docker service` para gestionar servicios con un gestor. Registra trabajadores Linux de confianza con `podbag swarm worker-add` por SSH. Con root, un puerto publicado puede repartir tráfico entre tareas. Sin root, se dirige a la primera. Hay límites para varios gestores, la conmutación por error y las actualizaciones graduales entre trabajadores.
+`podbag swarm init` crea un gestor, y `podbag service create` y `podbag service scale` ejecutan réplicas como contenedores. Los nodos de Podbag y de Docker Engine pueden unirse al mismo Swarm como gestores o trabajadores. Cuando un trabajador se detiene, sus tareas se inician en otros nodos. `podbag node`, `podbag stack`, `podbag secret` y `podbag config` gestionan el resto. Las redes de servicio entre equipos y la malla de enrutamiento de entrada necesitan nodos Linux con root. `podbag swarm worker-add` sigue registrando un trabajador Linux por SSH.
 
 ## Entorno de ejecución para nodos Kubernetes {#kubernetes}
 
-Ejecuta `podbag cri serve` como root en Linux y conecta kubelet al socket Unix de CRI. CNI configura la red de los Pods. Se admiten el ciclo de vida de Pods y contenedores, `kubectl logs`, `exec`, sondas y estadísticas. Hay restricciones para espacios de nombres de usuario, determinados perfiles de seguridad y propagación bidireccional de montajes.
+En Linux con root, ejecuta `podbag cri serve` y conecta kubelet al socket Unix de CRI. Los complementos CNI configuran la red de los Pods. Se admiten el ciclo de vida de Pods y contenedores, `kubectl logs`, `exec`, `attach -it`, las comprobaciones de salud y las estadísticas. Los Pods con `hostUsers: false` reciben su propio espacio de nombres de usuario en Linux 6.15 o posterior. También se admiten los perfiles de seccomp, AppArmor y SELinux, los montajes `Bidirectional`, los volúmenes de imagen, los controladores de RuntimeClass como runc o crun y los puntos de control de CRIU. No se admiten los puntos de control de algunos Pods ni las imágenes de puntos de control OCI.
 
 ## VM Linux en macOS {#macos}
 
-Usa imágenes `linux/arm64` en Apple silicon y `linux/amd64` en Intel. Controla la VM con `podbag vm start`, `stop`, `restart` y `status`. Configura CPU, memoria, tiempo de inactividad y carpetas con `vm set`. Consulta el disco con `vm storage`, amplíalo con `grow` o muévelo con `move`.
+Usa imágenes `linux/arm64` en Apple silicon y `linux/amd64` en Intel. Controla la VM con `podbag vm start`, `stop`, `restart` y `status`. Configura CPU, memoria, tiempo de inactividad y carpetas con `vm set`. Consulta el disco con `vm storage`, amplíalo con `grow` o muévelo con `move`. La VM se apaga 60 segundos después del último contenedor. Podbag Desktop y la TUI muestran entonces **Modo de reposo**, y el siguiente comando de contenedor vuelve a iniciar la VM. Una aplicación que solo observa eventos, como Docker Desktop, no mantiene encendida la VM.
 
 ### Carpetas sincronizadas {#synchronized-shares}
 

@@ -1,4 +1,4 @@
-Esta guía describe los comandos públicos de Podbag 0.4.0 por tarea. Escribe `podbag` antes de los comandos de las tablas. Sustituye marcadores como `<nombre>` por tus propios valores. Consulta la ayuda de la versión instalada para ver todos los argumentos y opciones.
+Esta guía describe los comandos públicos de Podbag 0.5.0 por tarea. Escribe `podbag` antes de los comandos de las tablas. Sustituye marcadores como `<nombre>` por tus propios valores. Consulta la ayuda de la versión instalada para ver todos los argumentos y opciones.
 
 ```sh
 podbag --help
@@ -27,7 +27,7 @@ Coloca las opciones de `run` y `create` antes del nombre de imagen.
 | Nombre y modo de inicio | `--name`, `-d`, `-i`, `-t`, `--rm`, `--rootfs`. |
 | Entorno del comando | `--entrypoint`, `-e`, `-w`, `-u`, `--hostname`. |
 | Archivos | Monta volúmenes o rutas del equipo con `-v`. Usa `--tmpfs` para un sistema de archivos en memoria o `--read-only` para una raíz de solo lectura. |
-| Recursos y permisos | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--gpus`. Para dispositivos y GPU, comprueba los permisos de root y los controladores. |
+| Recursos y permisos | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--device-cgroup-rule`, `--gpus`. Para dispositivos y GPU, comprueba los permisos de root y los controladores. |
 | Red | `-p`, `--network`, `--network-alias`, `--ip`, `--ip6`, `--add-host`, `--dns`, `--dns-search`, `--dns-option`. |
 | Reinicio y comprobaciones de salud | `--restart`, `--health-cmd`, `--health-interval`, `--health-timeout`, `--health-retries`, `--health-start-period`, `--health-start-interval`, `--no-healthcheck`. |
 | Registros | Usa `--log-driver` con `json-file`, `syslog` o `journald`. Usa `--log-opt` para sus opciones y etiquetas. |
@@ -76,15 +76,21 @@ podbag image history my-app:1
 
 ## CLI de Docker, Compose y buildx {#docker}
 
+En Linux y macOS, `compose` ejecuta Docker Compose contra el socket de Podbag. No cambia el contexto de `docker`. Instala antes la CLI de Docker y su complemento Compose. En Linux, ejecuta `podbag system service --timeout 0` en otra terminal o habilita su socket de systemd. En macOS, la VM de Podbag proporciona el socket.
+
+```sh
+# Ejecuta Compose desde un proyecto con compose.yaml.
+podbag compose up -d
+podbag compose ps
+podbag compose down
+```
+
 `system service` sirve la API de Docker Engine en un socket Unix. Configura la ruta con `--socket` y el tiempo de inactividad con `--timeout`. Usa `--print-units` para generar las unidades de systemd. En Linux, `--buildkit` habilita BuildKit. `system dial-stdio` conecta el socket a la entrada y salida estándar.
 
 ```sh
 podbag system docker status
 podbag system docker use
 docker ps
-# Ejecuta Compose desde un proyecto con compose.yaml.
-docker compose up -d
-docker compose down
 podbag system docker restore
 ```
 
@@ -109,27 +115,69 @@ podbag engine --target docker list container
 podbag migrate --from docker --to podbag image alpine:latest
 ```
 
-## Kubernetes, Swarm, Training y preferencias {#tools}
+## Sandboxes para tareas de código {#sandbox}
+
+`sandbox` ejecuta comandos en un contenedor con su propia copia de un espacio de trabajo. Crea un sandbox para cada tarea. El sandbox no tiene red a menos que añadas `--network`. Elimina todas las capacidades. Los límites por defecto son una CPU, 1 GiB de memoria y 256 procesos.
 
 | Comando | Acción |
 |---|---|
+| `sandbox create` | Copia un directorio en `/workspace` de un sandbox nuevo. Indica `--name`, `--image` y `--workspace`. Cambia los límites con `--cpus`, `--memory` y `--pids-limit`. |
+| `sandbox exec` | Ejecuta un comando en el espacio de trabajo. Podbag devuelve su código de salida. Usa `--interactive` para pasar la entrada estándar. |
+| `sandbox stop`, `sandbox start` | Detén un sandbox y conserva sus archivos, o vuelve a iniciarlo. |
+| `sandbox export`, `sandbox rm` | Escribe el espacio de trabajo como archivo tar en la salida estándar, o elimina el sandbox. El directorio de origen no cambia. |
+
+```sh
+podbag sandbox create --name agent-tests --image node:22 --workspace .
+podbag sandbox exec agent-tests -- npm test
+podbag sandbox stop agent-tests
+podbag sandbox export agent-tests > agent-tests.tar
+podbag sandbox rm agent-tests
+```
+
+La copia del espacio de trabajo incluye los archivos ocultos. Guarda los secretos fuera del directorio. [Detalles del sandbox](/docs/reference/#coding-task-sandboxes)
+
+## Swarm {#swarm}
+
+| Comando | Acción |
+|---|---|
+| `swarm init`, `swarm join`, `swarm join-token`, `swarm leave` | Crea un gestor, únete a un gestor de Docker Engine o de Podbag, muestra el token de trabajador o de gestor, o sal. Un gestor necesita `leave --force`. |
+| `swarm unlock`, `swarm unlock-key`, `swarm ca`, `swarm update` | Desbloquea un gestor reiniciado, muestra o rota las claves y la CA, o actualiza los ajustes del clúster. |
+| `service`, `node`, `stack`, `secret`, `config` | Gestiona servicios y sus tareas, nodos, stacks, secretos y configuraciones. Añade `--help` para ver las opciones. |
+| `swarm worker-add` | Da de alta un trabajador Linux con una clave SSH y una clave de host de confianza. |
+
+```sh
+podbag swarm init
+podbag service create --name web --replicas 1 nginx:alpine
+podbag service scale web=3
+podbag service ls
+podbag swarm leave --force
+```
+
+Las redes de servicio entre equipos y la malla de enrutamiento de entrada necesitan nodos Linux con root. [Modo Swarm](/docs/reference/#swarm-mode)
+
+## Kubernetes, Training y preferencias {#tools}
+
+| Comando | Acción |
+|---|---|
+| `kube status`, `kube create`, `kube reset`, `kube delete` | Gestiona el clúster Kind local que también usan Desktop y la TUI. `create --nodes` indica el número de nodos. `create --runtime podbag` deja que Podbag ejecute los pods (experimental). Restablecer y eliminar borran las cargas y los datos del clúster. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Consulta contextos y recursos con `kubectl`. Copia Pods independientes, Services, Deployments y PVC de sistema de archivos. Usa `--context`, `--namespace` o `-A` para limitar el alcance de las consultas compatibles. |
-| `cri serve` | Sirve un socket CRI Unix para kubelet como root en Linux. Puedes indicar el socket, las rutas del CNI y el controlador de cgroup. |
-| `swarm worker-add` | Da de alta un trabajador Linux con una clave SSH y una clave de host de confianza. Gestiona los servicios Swarm con la CLI de Docker conectada a la API de Podbag. |
+| `cri serve` | Sirve un socket CRI Unix para kubelet como root en Linux. Puedes indicar el socket, las rutas del CNI, el controlador de cgroup o los controladores de RuntimeClass. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Sincroniza Training, instala módulos locales, inicia prácticas aisladas o elimina un módulo y su progreso. Usa `start --tui` para abrir los módulos compatibles en la TUI. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | Instala, consulta, ejecuta, automatiza o elimina el ejercicio de volumen y HTTP. `run --input` lee JSON de un archivo o de la entrada estándar. `session` acepta una acción JSON por línea. |
 | `settings show`, `settings language`, `settings theme`, `settings sidebar` | Consulta los ajustes del panel o cambia el idioma, tema o barra lateral de la TUI. |
 | `settings startup status`, `settings startup enable`, `settings startup disable` | Consulta o configura si Desktop se abre al iniciar sesión. |
 | `settings registry list`, `settings registry show`, `settings registry host` | Lista registros predefinidos y cuentas. Puedes cambiar la dirección de un registro configurable. |
-| `tui` | Abre el panel de terminal. Usa `--engine` o `--no-mouse` según convenga. |
+| `tui` | Abre el panel de terminal. Usa `--engine`, `--settings` o `--no-mouse` según convenga. |
 
-[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [Atajos de TUI](/docs/tui/#keys)
+[Clúster local](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Atajos de TUI](/docs/tui/#keys)
 
 ## Diagnóstico, almacenamiento, actualizaciones y VM {#system}
 
 | Comando | Acción |
 |---|---|
+| `info` | Muestra la versión del motor, el número de contenedores por estado, el número de imágenes, el almacenamiento y los recursos del sistema. `info --json` imprime el informe compatible con Docker. |
 | `check`, `check-image` | Comprueba los requisitos del equipo y la compatibilidad de CPU y biblioteca C de los programas de una imagen. En Linux, `check --apparmor-profile` imprime un perfil. |
+| `completions` | Imprime las reglas de autocompletado con Tab para un shell, como `bash`, `zsh`, `fish` o `powershell`. |
 | `system df`, `system prune`, `system verify` | Muestra uso de disco, quita imágenes sin uso o verifica los hashes. `verify --fix` quita imágenes sin uso con archivos dañados. Vuelve a descargar o cargar esas imágenes. |
 | `system compression`, `system compress`, `system decompress` | Consulta o cambia la compresión automática, comprime imágenes o descomprime antes del siguiente uso. Ajusta el plazo con `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Lee `config.toml` como JSON, valida la configuración de la entrada estándar o guarda cambios validados. |

@@ -50,7 +50,7 @@ The buttons at the end of a row change with the container's state.
 
 Click a row. The details have three tabs.
 
-- **Info:** the ID, the image, the command, the status, the ports and when the container was created.
+- **Info:** the ID, the image, the command, the status, the ports and when the container was created. When the engine can show them, its processes are below.
 - **Logs:** the container's output. With **Follow**, new lines show at the bottom.
 - **Inspect:** all that the engine knows about the container, as JSON.
 

@@ -50,7 +50,7 @@ Los botones al final de una fila cambian según el estado del contenedor.
 
 Haz clic en una fila. Los detalles tienen tres pestañas.
 
-- **Información:** el ID, la imagen, el comando, el estado, los puertos y cuándo se creó el contenedor.
+- **Información:** el ID, la imagen, el comando, el estado, los puertos y cuándo se creó el contenedor. Si el motor puede mostrarlos, sus procesos aparecen debajo.
 - **Registros:** la salida del contenedor. Con **Seguir**, las líneas nuevas aparecen abajo.
 - **Datos completos:** todo lo que el motor sabe del contenedor, en JSON.
 

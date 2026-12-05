@@ -1,4 +1,4 @@
-按任务介绍 Podbag 0.4.0 的公开命令。请在表中的命令前加上 `podbag`。将 `<名称>` 等占位符换成实际值。完整参数和选项请查阅已安装版本的帮助。
+按任务介绍 Podbag 0.5.0 的公开命令。请在表中的命令前加上 `podbag`。将 `<名称>` 等占位符换成实际值。完整参数和选项请查阅已安装版本的帮助。
 
 ```sh
 podbag --help
@@ -27,7 +27,7 @@ podbag vm --help
 | 名称和启动方式 | `--name`、`-d`、`-i`、`-t`、`--rm`、`--rootfs`。 |
 | 命令环境 | `--entrypoint`、`-e`、`-w`、`-u`、`--hostname`。 |
 | 文件 | 用 `-v` 挂载卷或主机目录，用 `--tmpfs` 创建内存文件系统，用 `--read-only` 将根文件系统设为只读。 |
-| 资源和权限 | `-m`、`--cpus`、`--pids-limit`、`--cap-add`、`--cap-drop`、`--security-opt`、`--privileged`、`--device`、`--gpus`。设备和 GPU 需要满足 Linux root 权限和驱动条件。 |
+| 资源和权限 | `-m`、`--cpus`、`--pids-limit`、`--cap-add`、`--cap-drop`、`--security-opt`、`--privileged`、`--device`、`--device-cgroup-rule`、`--gpus`。设备和 GPU 需要满足 Linux root 权限和驱动条件。 |
 | 网络 | `-p`、`--network`、`--network-alias`、`--ip`、`--ip6`、`--add-host`、`--dns`、`--dns-search`、`--dns-option`。 |
 | 重启与健康检查 | `--restart`、`--health-cmd`、`--health-interval`、`--health-timeout`、`--health-retries`、`--health-start-period`、`--health-start-interval`、`--no-healthcheck`。 |
 | 日志 | 用 `--log-driver` 选择 `json-file`、`syslog` 或 `journald`。用 `--log-opt` 设置驱动选项和标签。 |
@@ -76,15 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI、Compose 和 buildx {#docker}
 
+在 Linux 和 macOS 上，`compose` 在 Podbag 套接字上运行 Docker Compose。它不会更改 `docker` 上下文。请先安装 Docker CLI 及其 Compose 插件。在 Linux 上，在另一个终端运行 `podbag system service --timeout 0`，或启用它的 systemd 套接字。在 macOS 上，Podbag 虚拟机提供套接字。
+
+```sh
+# 在包含 compose.yaml 的项目中运行 Compose 命令。
+podbag compose up -d
+podbag compose ps
+podbag compose down
+```
+
 `system service` 通过 Unix 套接字提供 Docker Engine API。用 `--socket` 和 `--timeout` 设置路径与空闲超时。用 `--print-units` 生成套接字激活所用的 systemd 单元。Linux 上可用 `--buildkit` 启用 BuildKit。`system dial-stdio` 将标准输入和输出连接到套接字。
 
 ```sh
 podbag system docker status
 podbag system docker use
 docker ps
-# 在包含 compose.yaml 的项目中运行 Compose 命令。
-docker compose up -d
-docker compose down
 podbag system docker restore
 ```
 
@@ -109,27 +115,69 @@ podbag engine --target docker list container
 podbag migrate --from docker --to podbag image alpine:latest
 ```
 
-## Kubernetes、Swarm、实训与设置 {#tools}
+## 编码任务沙箱 {#sandbox}
+
+`sandbox` 在容器中运行命令，容器里有一份独立的工作区副本。每个任务创建一个沙箱。除非添加 `--network`，沙箱没有网络。它会移除所有 capability。默认限制为 1 个 CPU、1 GiB 内存和 256 个进程。
 
 | 命令 | 操作 |
 |---|---|
+| `sandbox create` | 将目录复制到新沙箱的 `/workspace`。设置 `--name`、`--image` 和 `--workspace`。用 `--cpus`、`--memory` 和 `--pids-limit` 更改限制。 |
+| `sandbox exec` | 在工作区中运行命令。Podbag 返回其退出码。用 `--interactive` 传入标准输入。 |
+| `sandbox stop`, `sandbox start` | 停止沙箱并保留其文件，或再次启动。 |
+| `sandbox export`, `sandbox rm` | 将工作区以 tar 包写到标准输出，或删除沙箱。源目录不会改变。 |
+
+```sh
+podbag sandbox create --name agent-tests --image node:22 --workspace .
+podbag sandbox exec agent-tests -- npm test
+podbag sandbox stop agent-tests
+podbag sandbox export agent-tests > agent-tests.tar
+podbag sandbox rm agent-tests
+```
+
+工作区副本包含隐藏文件。请将机密放在该目录之外。[沙箱详情](/docs/reference/#coding-task-sandboxes)
+
+## Swarm {#swarm}
+
+| 命令 | 操作 |
+|---|---|
+| `swarm init`, `swarm join`, `swarm join-token`, `swarm leave` | 创建管理节点，加入 Docker Engine 或 Podbag 的管理节点，显示工作节点或管理节点的令牌，或退出。管理节点需要 `leave --force`。 |
+| `swarm unlock`, `swarm unlock-key`, `swarm ca`, `swarm update` | 解锁重启后的管理节点，查看或轮换密钥和 CA，或更新集群设置。 |
+| `service`, `node`, `stack`, `secret`, `config` | 管理服务及其任务、节点、堆栈、机密和配置。加上 `--help` 查看选项。 |
+| `swarm worker-add` | 使用可信 SSH 密钥和主机密钥登记 Linux 工作节点。 |
+
+```sh
+podbag swarm init
+podbag service create --name web --replicas 1 nginx:alpine
+podbag service scale web=3
+podbag service ls
+podbag swarm leave --force
+```
+
+跨主机的服务网络和 ingress 路由网格需要以 root 运行的 Linux 节点。[Swarm 模式](/docs/reference/#swarm-mode)
+
+## Kubernetes、实训与设置 {#tools}
+
+| 命令 | 操作 |
+|---|---|
+| `kube status`, `kube create`, `kube reset`, `kube delete` | 管理桌面应用和 TUI 共用的本地 Kind 集群。`create --nodes` 设置节点数。`create --runtime podbag` 让 Podbag 运行 Pod（实验性）。重置和删除会清除集群的工作负载和数据。 |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | 通过 `kubectl` 查询上下文和资源。复制独立的 Pod、Service、Deployment 和文件系统 PVC。支持的查询可用 `--context`、`--namespace` 或 `-A` 设置范围。 |
-| `cri serve` | 在 Linux 上以 root 身份提供 kubelet 使用的 CRI Unix 套接字。可以设置套接字、CNI 配置和程序路径或 cgroup 驱动。 |
-| `swarm worker-add` | 使用可信 SSH 密钥和主机密钥登记 Linux 工作节点。用连接到 Podbag API 的 Docker CLI 管理 Swarm 服务。 |
+| `cri serve` | 在 Linux 上以 root 身份提供 kubelet 使用的 CRI Unix 套接字。可以设置套接字、CNI 配置和程序路径、cgroup 驱动或 RuntimeClass 处理程序。 |
 | `lab list`, `lab install`, `lab start`, `lab remove` | 同步实训列表、安装本地模块、开始独立练习或删除模块及进度。支持的模块可用 `start --tui` 打开 TUI 路线。 |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | 安装、查看、运行、自动化或移除卷和 HTTP 教程。`run --input` 读取 JSON 文件或标准输入。`session` 每行读取一条 JSON 操作。 |
 | `settings show`, `settings language`, `settings theme`, `settings sidebar` | 读取仪表板设置，或更改语言、主题和 TUI 侧边栏。 |
 | `settings startup status`, `settings startup enable`, `settings startup disable` | 查看或配置登录时是否启动桌面应用。 |
 | `settings registry list`, `settings registry show`, `settings registry host` | 列出镜像仓库预设及账号，或设置可配置预设的主机。 |
-| `tui` | 打开终端仪表板。可用 `--engine` 或 `--no-mouse`。 |
+| `tui` | 打开终端仪表板。可用 `--engine`、`--settings` 或 `--no-mouse`。 |
 
-[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [TUI 快捷键](/docs/tui/#keys)
+[本地集群](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [TUI 快捷键](/docs/tui/#keys)
 
 ## 诊断、存储、更新和虚拟机 {#system}
 
 | 命令 | 操作 |
 |---|---|
+| `info` | 显示引擎版本、按状态统计的容器数、镜像数、存储和系统资源。`info --json` 输出与 Docker 兼容的报告。 |
 | `check`, `check-image` | 检查主机要求，或检查镜像中程序的 CPU 和 C 库兼容性。Linux 上用 `check --apparmor-profile` 输出配置。 |
+| `completions` | 输出某个 shell 的 Tab 补全规则，例如 `bash`、`zsh`、`fish` 或 `powershell`。 |
 | `system df`, `system prune`, `system verify` | 查看磁盘用量、删除未用镜像或校验文件哈希。`verify --fix` 删除引用损坏文件的未用镜像，随后重新拉取或加载。 |
 | `system compression`, `system compress`, `system decompress` | 查看或修改自动压缩模式、压缩未用镜像或提前解压。用 `compression --after` 设置空闲时长。 |
 | `system config show`, `system config check`, `system config apply` | 以 JSON 读取 `config.toml`，验证标准输入中的配置，或保存通过验证的编辑。 |

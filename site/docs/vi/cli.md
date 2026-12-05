@@ -1,4 +1,4 @@
-Hướng dẫn này mô tả các lệnh công khai của Podbag 0.4.0 theo công việc. Thêm `podbag` trước lệnh trong bảng. Thay chỗ giữ chỗ như `<tên>` bằng giá trị thực. Xem trợ giúp của bản đã cài để biết đủ đối số và tùy chọn.
+Hướng dẫn này mô tả các lệnh công khai của Podbag 0.5.0 theo công việc. Thêm `podbag` trước lệnh trong bảng. Thay chỗ giữ chỗ như `<tên>` bằng giá trị thực. Xem trợ giúp của bản đã cài để biết đủ đối số và tùy chọn.
 
 ```sh
 podbag --help
@@ -27,7 +27,7 @@ podbag vm --help
 | Tên và chế độ chạy | `--name`, `-d`, `-i`, `-t`, `--rm`, `--rootfs`. |
 | Môi trường lệnh | `--entrypoint`, `-e`, `-w`, `-u`, `--hostname`. |
 | Tệp | Dùng `-v` để gắn volume hoặc đường dẫn máy. Dùng `--tmpfs` cho hệ thống tệp trong bộ nhớ và `--read-only` cho hệ thống tệp gốc chỉ đọc. |
-| Tài nguyên và quyền | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--gpus`. Kiểm tra quyền root trên Linux và trình điều khiển khi dùng thiết bị hoặc GPU. |
+| Tài nguyên và quyền | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--device-cgroup-rule`, `--gpus`. Kiểm tra quyền root trên Linux và trình điều khiển khi dùng thiết bị hoặc GPU. |
 | Mạng | `-p`, `--network`, `--network-alias`, `--ip`, `--ip6`, `--add-host`, `--dns`, `--dns-search`, `--dns-option`. |
 | Khởi động lại và kiểm tra tình trạng | `--restart`, `--health-cmd`, `--health-interval`, `--health-timeout`, `--health-retries`, `--health-start-period`, `--health-start-interval`, `--no-healthcheck`. |
 | Nhật ký | Dùng `--log-driver` để chọn `json-file`, `syslog` hay `journald`. Dùng `--log-opt` để đặt tùy chọn và tag. |
@@ -76,15 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI, Compose và buildx {#docker}
 
+Trên Linux và macOS, `compose` chạy Docker Compose với socket của Podbag. Lệnh này không đổi context của `docker`. Hãy cài Docker CLI và plugin Compose trước. Trên Linux, chạy `podbag system service --timeout 0` trong một terminal khác hoặc bật socket systemd của nó. Trên macOS, VM Podbag cung cấp socket.
+
+```sh
+# Chạy Compose trong dự án có compose.yaml.
+podbag compose up -d
+podbag compose ps
+podbag compose down
+```
+
 `system service` phục vụ Docker Engine API trên Unix socket. Dùng `--socket` và `--timeout` để đặt đường dẫn và thời gian chờ. Dùng `--print-units` để xuất đơn vị systemd kích hoạt theo socket. Trên Linux, `--buildkit` bật BuildKit. `system dial-stdio` nối đầu vào và đầu ra chuẩn với socket.
 
 ```sh
 podbag system docker status
 podbag system docker use
 docker ps
-# Chạy Compose trong dự án có compose.yaml.
-docker compose up -d
-docker compose down
 podbag system docker restore
 ```
 
@@ -109,27 +115,69 @@ podbag engine --target docker list container
 podbag migrate --from docker --to podbag image alpine:latest
 ```
 
-## Kubernetes, Swarm, Training và cài đặt {#tools}
+## Sandbox cho tác vụ lập trình {#sandbox}
+
+`sandbox` chạy lệnh trong một container có bản sao riêng của thư mục làm việc. Tạo một sandbox cho mỗi tác vụ. Sandbox không có mạng trừ khi bạn thêm `--network`. Sandbox bỏ mọi capability. Giới hạn mặc định là một CPU, 1 GiB bộ nhớ và 256 tiến trình.
 
 | Lệnh | Thao tác |
 |---|---|
+| `sandbox create` | Sao chép một thư mục vào `/workspace` của sandbox mới. Đặt `--name`, `--image` và `--workspace`. Đổi giới hạn bằng `--cpus`, `--memory` và `--pids-limit`. |
+| `sandbox exec` | Chạy lệnh trong thư mục làm việc. Podbag trả về mã thoát của lệnh. Dùng `--interactive` để chuyển đầu vào chuẩn. |
+| `sandbox stop`, `sandbox start` | Dừng sandbox và giữ tệp, hoặc khởi động lại. |
+| `sandbox export`, `sandbox rm` | Ghi thư mục làm việc dưới dạng tar ra đầu ra chuẩn, hoặc xóa sandbox. Thư mục nguồn không thay đổi. |
+
+```sh
+podbag sandbox create --name agent-tests --image node:22 --workspace .
+podbag sandbox exec agent-tests -- npm test
+podbag sandbox stop agent-tests
+podbag sandbox export agent-tests > agent-tests.tar
+podbag sandbox rm agent-tests
+```
+
+Bản sao thư mục làm việc gồm cả tệp ẩn. Hãy để bí mật bên ngoài thư mục. [Chi tiết sandbox](/docs/reference/#coding-task-sandboxes)
+
+## Swarm {#swarm}
+
+| Lệnh | Thao tác |
+|---|---|
+| `swarm init`, `swarm join`, `swarm join-token`, `swarm leave` | Tạo manager, tham gia manager Docker Engine hoặc Podbag, hiện token cho worker hoặc manager, hoặc rời đi. Manager cần `leave --force`. |
+| `swarm unlock`, `swarm unlock-key`, `swarm ca`, `swarm update` | Mở khóa manager đã khởi động lại, xem hoặc xoay vòng khóa và CA, hoặc cập nhật cài đặt cụm. |
+| `service`, `node`, `stack`, `secret`, `config` | Quản lý dịch vụ và tác vụ của chúng, nút, stack, secret và config. Thêm `--help` để xem tùy chọn. |
+| `swarm worker-add` | Đăng ký nút Linux bằng khóa SSH và khóa máy đáng tin cậy. |
+
+```sh
+podbag swarm init
+podbag service create --name web --replicas 1 nginx:alpine
+podbag service scale web=3
+podbag service ls
+podbag swarm leave --force
+```
+
+Mạng dịch vụ giữa các máy và ingress routing mesh cần nút Linux chạy bằng root. [Chế độ Swarm](/docs/reference/#swarm-mode)
+
+## Kubernetes, Training và cài đặt {#tools}
+
+| Lệnh | Thao tác |
+|---|---|
+| `kube status`, `kube create`, `kube reset`, `kube delete` | Quản lý cụm Kind cục bộ mà Desktop và TUI cũng dùng. `create --nodes` đặt số nút. `create --runtime podbag` để Podbag chạy pod (thử nghiệm). Đặt lại và xóa sẽ xóa ứng dụng và dữ liệu của cụm. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Dùng `kubectl` để truy vấn context và tài nguyên. Sao chép Pod độc lập, Service, Deployment và PVC kiểu hệ thống tệp. Dùng `--context`, `--namespace` hoặc `-A` với truy vấn phù hợp để chọn phạm vi. |
-| `cri serve` | Mở Unix socket CRI cho kubelet với quyền root trên Linux. Chọn đường dẫn socket, thiết lập và tệp CNI hoặc trình điều khiển cgroup. |
-| `swarm worker-add` | Đăng ký nút Linux bằng khóa SSH và khóa máy đáng tin cậy. Dùng Docker CLI nối tới API Podbag để quản lý dịch vụ Swarm. |
+| `cri serve` | Mở Unix socket CRI cho kubelet với quyền root trên Linux. Chọn đường dẫn socket, thiết lập và tệp CNI, trình điều khiển cgroup hoặc handler RuntimeClass. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Đồng bộ Training, cài mô-đun cục bộ, bắt đầu bài trong không gian riêng hoặc xóa mô-đun và tiến độ. Dùng `start --tui` cho mô-đun có hỗ trợ TUI. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | Cài, kiểm tra, chạy, tự động hóa hay xóa bài volume và HTTP. `run --input` đọc tệp JSON hoặc đầu vào chuẩn. `session` đọc mỗi dòng một thao tác JSON. |
 | `settings show`, `settings language`, `settings theme`, `settings sidebar` | Xem cài đặt hoặc đổi ngôn ngữ, giao diện và thanh bên TUI. |
 | `settings startup status`, `settings startup enable`, `settings startup disable` | Xem hoặc đổi chế độ mở Desktop lúc đăng nhập. |
 | `settings registry list`, `settings registry show`, `settings registry host` | Liệt kê registry định sẵn và tài khoản, hoặc đổi máy chủ của registry có thể cấu hình. |
-| `tui` | Mở bảng điều khiển terminal. Có thể dùng `--engine` hoặc `--no-mouse`. |
+| `tui` | Mở bảng điều khiển terminal. Có thể dùng `--engine`, `--settings` hoặc `--no-mouse`. |
 
-[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [Phím tắt TUI](/docs/tui/#keys)
+[Cụm cục bộ](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Phím tắt TUI](/docs/tui/#keys)
 
 ## Chẩn đoán, lưu trữ, cập nhật và VM {#system}
 
 | Lệnh | Thao tác |
 |---|---|
+| `info` | Hiện phiên bản engine, số container theo trạng thái, số image, lưu trữ và tài nguyên hệ thống. `info --json` in báo cáo tương thích Docker. |
 | `check`, `check-image` | Kiểm tra điều kiện của máy hoặc mức tương thích CPU và thư viện C của chương trình trong image. Trên Linux, dùng `check --apparmor-profile` để in hồ sơ. |
+| `completions` | In quy tắc tự hoàn thành bằng phím Tab cho một shell, như `bash`, `zsh`, `fish` hoặc `powershell`. |
 | `system df`, `system prune`, `system verify` | Xem mức dùng đĩa, xóa image không dùng hoặc kiểm tra hàm băm. `verify --fix` xóa image không dùng chứa tệp lỗi. Kéo lại hoặc nạp lại các image đó. |
 | `system compression`, `system compress`, `system decompress` | Xem hoặc đổi nén tự động, nén image không dùng hoặc giải nén trước khi chạy. Đặt thời gian chờ bằng `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Đọc `config.toml` dạng JSON, kiểm tra cấu hình từ đầu vào chuẩn hoặc lưu thay đổi đã xác thực. |

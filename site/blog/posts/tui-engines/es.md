@@ -38,13 +38,13 @@ Pulsa `E`. La TUI cambia de podbag a Docker, o de Docker a podbag. Desde cualqui
 2. Elige **Motor** y luego **Conectar**.
 3. Elige el motor. **Socket Unix personalizado…** pide la ruta de un socket.
 
-![La lista de motores de podbag tui: podbag, docker, podman, kiri, un contexto de Docker y un socket Unix personalizado](tui-engine-es.png)
+![La lista de motores de podbag tui: podbag, docker, podman, kiri, los contextos de Docker y un socket Unix personalizado](tui-engine-es.png)
 
 **Ajustes → Motor → Detalles** muestra la versión del motor.
 
 ## Haz que el comando docker use podbag
 
-Si el comando `docker` está instalado, la línea superior muestra adónde va, por ejemplo `docker → Docker Desktop`. Pulsa `D` para que use podbag. La TUI pregunta antes. Pulsa `D` otra vez para volver al motor anterior.
+Si el comando `docker` está instalado, la línea superior muestra adónde va, por ejemplo `docker → Docker Desktop`. Pulsa `D` para que use podbag, o haz clic en `docker → …`. La TUI pregunta antes. Pulsa `D` otra vez para volver al motor anterior.
 
 ## Copia a otro motor
 

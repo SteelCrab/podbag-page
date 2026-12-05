@@ -38,13 +38,13 @@ TUI 从不启动 Docker。如果引擎没有响应，消息行会提示你。
 2. 选择**引擎**，然后选择**连接**。
 3. 选择引擎。**自定义 Unix 套接字…**会询问套接字路径。
 
-![podbag tui 的引擎列表：podbag、docker、podman、kiri、一个 Docker 上下文和自定义 Unix 套接字](tui-engine-zh-CN.png)
+![podbag tui 的引擎列表：podbag、docker、podman、kiri、各个 Docker 上下文和自定义 Unix 套接字](tui-engine-zh-CN.png)
 
 **设置 → 引擎 → 详情**显示引擎的版本。
 
 ## 让 docker 命令指向 podbag
 
-如果安装了 `docker` 命令，顶部行会显示它连到哪里，例如 `docker → Docker Desktop`。按 `D` 让它指向 podbag。TUI 会先询问你。再按一次 `D` 可以改回原来的设置。
+如果安装了 `docker` 命令，顶部行会显示它连到哪里，例如 `docker → Docker Desktop`。按 `D` 或点击 `docker → …`，让它指向 podbag。TUI 会先询问你。再按一次 `D` 可以改回原来的设置。
 
 ## 复制到其他引擎
 

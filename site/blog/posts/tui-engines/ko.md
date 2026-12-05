@@ -38,13 +38,13 @@ TUI는 Docker를 직접 시작하지 않습니다. 엔진이 응답하지 않으
 2. **엔진**을 고르고 **연결**을 고릅니다.
 3. 엔진을 고릅니다. **사용자 지정 Unix 소켓…**은 소켓 경로를 묻습니다.
 
-![podbag tui의 엔진 목록: podbag, docker, podman, kiri, Docker 컨텍스트, 사용자 지정 Unix 소켓](tui-engine-ko.png)
+![podbag tui의 엔진 목록: podbag, docker, podman, kiri, Docker 컨텍스트들, 사용자 지정 Unix 소켓](tui-engine-ko.png)
 
 **설정 → 엔진 → 자세히**는 엔진의 버전을 보여줍니다.
 
 ## docker 명령을 podbag으로 돌리기
 
-`docker` 명령이 설치되어 있으면 맨 윗줄에 명령이 가는 곳이 나옵니다. 예: `docker → Docker Desktop`. `D`를 누르면 `docker` 명령이 podbag을 씁니다. TUI가 먼저 묻습니다. `D`를 다시 누르면 원래대로 돌아갑니다.
+`docker` 명령이 설치되어 있으면 맨 윗줄에 명령이 가는 곳이 나옵니다. 예: `docker → Docker Desktop`. `D`를 누르거나 `docker → …`를 누르면 `docker` 명령이 podbag을 씁니다. TUI가 먼저 묻습니다. `D`를 다시 누르면 원래대로 돌아갑니다.
 
 ## 다른 엔진으로 복사하기
 

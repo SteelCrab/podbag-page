@@ -22,6 +22,8 @@ Gumagana ang Podbag Desktop sa podbag at sa iba pang engine na may Docker API, g
 
 Pagkatapos, ipinapakita ng mga listahan ang engine na iyon. Pareho ang pinili ng TUI. Ipinapakita rin ng **Engine** ang socket at bersyon ng engine.
 
+Sa podbag, may **I-edit ang file** ang **Configuration ng engine**. Binubuksan nito ang `config.toml` ng engine. Sinusuri ng **Suriin** ang text. Sinusuri at sine-save ito ng **Ilapat**.
+
 ![Ang bahaging Engine ng mga setting ng Podbag Desktop](gui-engine-fil.png)
 
 ## Ipadala ang docker command sa podbag

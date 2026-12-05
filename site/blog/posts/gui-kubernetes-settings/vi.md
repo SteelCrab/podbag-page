@@ -4,7 +4,7 @@ date: 2026-11-27
 author: team
 categories: [how-to]
 tags: [desktop, gui, kubernetes, settings]
-summary: "Xem Pod, Service, Deployment, yêu cầu ổ đĩa và Route của OpenShift trong một cụm, rồi đặt khởi động, ngôn ngữ, giao diện, VM, cập nhật và lệnh terminal."
+summary: "Chọn một cụm, tạo cụm cục bộ, xem Pod, Service, Deployment, yêu cầu ổ đĩa và Route của OpenShift trong cụm, rồi đặt khởi động, ngôn ngữ, giao diện, VM, cập nhật và lệnh terminal."
 image: gui-settings-vi.png
 image_alt: "Trang Cài đặt của Podbag Desktop"
 outline: "Trong hướng dẫn này"
@@ -19,14 +19,28 @@ Podbag Desktop hiện các cụm Kubernetes bên cạnh container của bạn. *
 
 Ứng dụng dùng `kubectl` và các ngữ cảnh (context) của nó. Hãy cài `kubectl` trước.
 
-1. Nhấp vào **Kubernetes** trên thanh bên. Mục này mở ra **Pod**, **Service**, **Deployment** và **Yêu cầu ổ đĩa**, mỗi mục kèm số lượng.
-2. Chọn một danh sách. Trang cũng có một tab cho mỗi danh sách.
-3. Chọn ngữ cảnh trong **Ngữ cảnh cụm**. **Ngữ cảnh hiện tại** là ngữ cảnh mà `kubectl` đang dùng.
+1. Nhấp vào **Kubernetes** trên thanh bên. Danh sách **Cụm** hiện cụm cục bộ và các ngữ cảnh trong kubeconfig của bạn. **Trạng thái** hiện **Đã kết nối** hoặc **Không kết nối được**. **Ngữ cảnh hiện tại** là ngữ cảnh mà `kubectl` đang dùng.
+2. Nhấp vào một cụm. Trang hiện **Pod**, **Service**, **Deployment** và **Yêu cầu ổ đĩa**, mỗi mục trong một tab. Thanh bên liệt kê các mục này dưới **Kubernetes**, mỗi mục kèm số lượng.
+3. Chọn cụm khác trong **Ngữ cảnh cụm**. Để quay lại danh sách, nhấp vào **Kubernetes** trên thanh bên.
 4. Đánh dấu **Tất cả namespace** để xem mọi namespace. Nếu không, bạn chỉ thấy namespace của ngữ cảnh.
+
+![Danh sách Cụm của Podbag Desktop với các ngữ cảnh dev, staging và ocp](gui-clusters-vi.png)
 
 ![Danh sách Pod của ngữ cảnh dev trong Podbag Desktop](gui-kubernetes-vi.png)
 
-Nhấp vào một mục để xem toàn bộ mục đó ở dạng JSON. Trang Kubernetes chỉ đọc. Trang này không thay đổi gì trong cụm.
+Nhấp vào một mục để xem toàn bộ mục đó ở dạng JSON. Trang Kubernetes chỉ đọc. Trang này không thay đổi gì trong cụm. Một cụm không phản hồi sẽ hiện thông báo của `kubectl` và nút **Cụm** để quay lại danh sách.
+
+## Tạo cụm cục bộ
+
+Các gói Desktop có sẵn Kind. Hãy cài cả `kubectl` và Docker CLI.
+
+1. Trong danh sách **Cụm**, nhấp vào **Thêm cụm**. **Cài đặt Kubernetes cục bộ** mở ra. Khi bạn đã có cụm cục bộ, nút này là **Quản lý cụm cục bộ**.
+2. Chọn engine. Trên macOS, **Máy ảo Podbag** là mặc định.
+3. Chọn **Phiên bản Kubernetes** và **Số nút**.
+4. Trong **Runtime của pod**, giữ **containerd** hoặc chọn **Podbag (thử nghiệm)**.
+5. Nhấp vào **Tạo cụm**. Bạn có thể đóng cửa sổ. Việc tạo cụm vẫn tiếp tục.
+
+**Đặt lại cụm** tạo lại cụm với cùng cài đặt. **Xóa** xóa cụm. Cả hai đều xóa workload và dữ liệu của cụm. **Cài đặt** › **Cụm cục bộ** mở cùng cửa sổ này.
 
 ## Xem Route của OpenShift
 
@@ -44,24 +58,30 @@ Mở **Cài đặt** trên thanh bên, hoặc nhấn `⌘,` (`Ctrl+,` trên Linu
 
 ![Trang Cài đặt của Podbag Desktop](gui-settings-vi.png)
 
+- **Tìm cài đặt:** gõ tên một cài đặt hoặc một từ liên quan.
 - **Khởi động:** **Mở Podbag Desktop khi tôi đăng nhập**.
-- **Ngôn ngữ:** **Theo hệ thống** hoặc một trong bảy ngôn ngữ.
+- **Ngôn ngữ:** **Theo hệ thống** hoặc một trong tám ngôn ngữ.
 - **Giao diện:** **Theo hệ thống**, **Sáng** hoặc **Tối**.
 - **Engine:** xem [Engine, lệnh docker và di chuyển](../gui-engines/).
-- **Máy ảo:** có trên macOS và Windows. Xem phần bên dưới.
+- **Mạng**, **Proxy kho đăng ký** và **Trình dựng:** các mặc định mạng của engine, các proxy tới registry image và các builder của Buildx.
+- **Cụm cục bộ:** xem phần bên trên.
+- **Máy ảo:** có trên macOS và Windows. Xem phần bên dưới. Trên macOS, **Lưu trữ của VM** và **Thư mục đồng bộ** cũng ở đây.
+- **Thông báo:** chọn việc các tác vụ thường ngày có hiện cửa sổ bật lên hay không. Lỗi luôn hiện. Chuông trên thanh tiêu đề liệt kê các thông báo mới nhất.
 - **Cập nhật:** xem phần bên dưới.
 - **Lệnh terminal:** chương trình mà terminal chạy khi bạn gõ `podbag`. Khi terminal không tìm thấy lệnh này, nút **Cài đặt** sẽ thêm lệnh. Lệnh dùng podbag của ứng dụng, nên được cập nhật cùng ứng dụng.
 - **Giới thiệu:** podbag là gì.
 
 ## Đặt máy ảo
 
-**Máy ảo** hiện trạng thái VM, tài nguyên đang dùng, thời gian VM đã chạy và ổ đĩa của nó. **Bật VM**, **Dừng VM** và **Khởi động lại VM** cũng có ở đây.
+**Máy ảo** hiện trạng thái VM, tài nguyên đang dùng, thời gian VM đã chạy và ổ đĩa của nó. **Bật VM**, **Dừng VM** và **Khởi động lại VM** cũng có ở đây. Khi VM đã tắt vì rảnh, trạng thái là **Chế độ ngủ**. Lệnh container tiếp theo sẽ bật lại VM.
 
 ![Mục Máy ảo trong cài đặt của Podbag Desktop](gui-vm-vi.png)
 
 1. Thay đổi **Số CPU**, **Bộ nhớ (GB)** hoặc **Tắt khi rảnh (phút)**. `0` nghĩa là không bao giờ tắt.
 2. Nhấp vào **Áp dụng**.
 3. Khi VM đang chạy, ứng dụng hỏi khi nào dùng cài đặt mới: **Khởi động lại ngay** hoặc **Ở lần khởi động sau**. Ứng dụng cũng cho biết bao nhiêu container sẽ dừng.
+
+**Thư mục được chia sẻ** liệt kê các thư mục trên Mac mà container có thể mount. Chỉ những thư mục này mới dùng được làm bind mount.
 
 ## Cập nhật podbag
 
@@ -72,7 +92,7 @@ Mở **Cài đặt** trên thanh bên, hoặc nhấn `⌘,` (`Ctrl+,` trên Linu
 - **Kiểm tra cập nhật** tìm phiên bản mới. Ứng dụng cũng tự tìm mỗi ngày một lần.
 - **Cập nhật podbag** cập nhật podbag trong terminal và ứng dụng. Sau đó, ứng dụng khởi động lại.
 
-Khi có phiên bản mới, thanh trạng thái cũng hiện nó. Nhấp vào đó để mở **Cập nhật**.
+Khi có phiên bản mới, thanh trạng thái cũng hiện nó. Nhấp vào đó, hoặc vào **Cập nhật** trên thanh tiêu đề, để mở **Cập nhật**.
 
 ## Xem thêm
 

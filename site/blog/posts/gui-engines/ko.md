@@ -22,6 +22,8 @@ Podbag Desktop은 podbag과 함께, Docker API를 쓰는 다른 엔진에서도 
 
 그러면 목록에 그 엔진이 보입니다. TUI도 같은 선택을 씁니다. **엔진**에는 엔진의 소켓과 버전도 보입니다.
 
+podbag을 쓰면 **엔진 설정 파일**에 **파일 편집**이 있습니다. 엔진의 `config.toml`을 엽니다. **검증**은 내용을 확인합니다. **적용**은 내용을 확인하고 저장합니다.
+
 ![Podbag Desktop 설정의 엔진 항목](gui-engine-ko.png)
 
 ## docker 명령을 podbag으로 보내기

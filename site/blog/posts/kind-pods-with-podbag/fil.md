@@ -12,7 +12,7 @@ draft: false
 
 Container ang isang Kind node. Sa loob nito, pinapatakbo ng containerd ang mga pod. May sariling CRI server ang Podbag, ang `podbag cri serve`. Ang CRI ay ang interface na ginagamit ng kubelet para magsimula ng mga pod. Kaya isang tanong ang itinanong namin: ano ang mangyayari kapag ang Podbag ang nagpatakbo ng mga pod ng isang Kind node?
 
-Una naming sinukat ang memory. Pagkatapos, sinuri namin kung mapagkakatiwalaan ang resulta. Isa na ngayong eksperimental na setting ang opsyong ito sa main branch ng podbag, at darating ito sa susunod na release.
+Una naming sinukat ang memory. Pagkatapos, sinuri namin kung mapagkakatiwalaan ang resulta. Isang eksperimental na setting ang opsyong ito sa Podbag 0.5.0.
 
 ## Ang nagbabago sa node
 

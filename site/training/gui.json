@@ -75,14 +75,14 @@
         "ru": "Образы"
       },
       "words": {
-        "en": "Pull images from registries, import them from Docker and remove them.",
-        "ko": "레지스트리에서 이미지를 받고, Docker에서 가져오고, 삭제합니다.",
-        "ja": "レジストリからイメージを取得し、Docker から取り込み、削除します。",
-        "zh-CN": "从镜像仓库拉取镜像，从 Docker 导入镜像，并删除镜像。",
-        "fil": "Kumuha ng mga image mula sa mga registry, i-import ang mga ito mula sa Docker at alisin ang mga ito.",
-        "es": "Descarga imágenes de registros, impórtalas de Docker y elimínalas.",
-        "vi": "Tải image từ registry, nhập image từ Docker và xóa image.",
-        "ru": "Загружайте образы из реестров, импортируйте их из Docker и удаляйте их."
+        "en": "Pull images from registries, import them from Docker and remove them. See which layer added each file.",
+        "ko": "레지스트리에서 이미지를 받고, Docker에서 가져오고, 삭제합니다. 각 파일을 추가한 레이어를 봅니다.",
+        "ja": "レジストリからイメージを取得し、Docker から取り込み、削除します。各ファイルを追加したレイヤーも確認できます。",
+        "zh-CN": "从镜像仓库拉取镜像，从 Docker 导入镜像，并删除镜像。查看每个文件来自哪一层。",
+        "fil": "Kumuha ng mga image mula sa mga registry, i-import ang mga ito mula sa Docker at alisin ang mga ito. Tingnan kung aling layer ang nagdagdag ng bawat file.",
+        "es": "Descarga imágenes de registros, impórtalas de Docker y elimínalas. Mira qué capa añadió cada archivo.",
+        "vi": "Tải image từ registry, nhập image từ Docker và xóa image. Xem lớp nào đã thêm từng tệp.",
+        "ru": "Загружайте образы из реестров, импортируйте их из Docker и удаляйте их. Смотрите, какой слой добавил каждый файл."
       }
     },
     {
@@ -132,6 +132,52 @@
       }
     },
     {
+      "label": "nav.models",
+      "names": {
+        "en": "Models",
+        "ko": "모델",
+        "ja": "モデル",
+        "zh-CN": "模型",
+        "fil": "Mga modelo",
+        "es": "Modelos",
+        "vi": "Mô hình",
+        "ru": "Модели"
+      },
+      "words": {
+        "en": "Run local models with Ollama: pull a model and generate text.",
+        "ko": "Ollama로 로컬 모델을 실행합니다. 모델을 받고 텍스트를 생성합니다.",
+        "ja": "Ollama でローカルモデルを実行します。モデルを取得し、テキストを生成します。",
+        "zh-CN": "用 Ollama 运行本地模型：拉取模型并生成文本。",
+        "fil": "Magpatakbo ng mga lokal na modelo gamit ang Ollama: kumuha ng modelo at gumawa ng teksto.",
+        "es": "Ejecuta modelos locales con Ollama: descarga un modelo y genera texto.",
+        "vi": "Chạy mô hình cục bộ bằng Ollama: tải mô hình và tạo văn bản.",
+        "ru": "Запускайте локальные модели с Ollama: загрузите модель и создайте текст."
+      }
+    },
+    {
+      "label": "nav.extensions",
+      "names": {
+        "en": "Extensions",
+        "ko": "확장 기능",
+        "ja": "拡張機能",
+        "zh-CN": "扩展",
+        "fil": "Mga extension",
+        "es": "Extensiones",
+        "vi": "Tiện ích mở rộng",
+        "ru": "Расширения"
+      },
+      "words": {
+        "en": "Install, turn on and remove extensions from a JSON manifest.",
+        "ko": "JSON 매니페스트로 확장 기능을 설치하고, 켜고, 삭제합니다.",
+        "ja": "JSON マニフェストから拡張機能をインストール、有効化、削除します。",
+        "zh-CN": "通过 JSON 清单安装、启用和删除扩展。",
+        "fil": "Mag-install, i-on at alisin ang mga extension mula sa isang JSON manifest.",
+        "es": "Instala, activa y elimina extensiones desde un manifiesto JSON.",
+        "vi": "Cài đặt, bật và xóa tiện ích mở rộng từ tệp kê khai JSON.",
+        "ru": "Устанавливайте, включайте и удаляйте расширения из JSON-манифеста."
+      }
+    },
+    {
       "label": "nav.tutorials",
       "names": {
         "en": "Training",
@@ -144,14 +190,14 @@
         "ru": "Training"
       },
       "words": {
-        "en": "Install and start the hands-on modules of GUI practice.",
-        "ko": "GUI 실습의 모듈을 설치하고 시작합니다.",
-        "ja": "GUI 実習のモジュールをインストールして始めます。",
-        "zh-CN": "安装并启动 GUI 实训的实操模块。",
-        "fil": "I-install at simulan ang mga hands-on module ng Pagsasanay sa GUI.",
-        "es": "Instala e inicia los módulos prácticos de Práctica con GUI.",
-        "vi": "Cài và bắt đầu các mô-đun thực hành của Thực hành GUI.",
-        "ru": "Устанавливайте и запускайте практические модули по GUI."
+        "en": "Search, install and start the hands-on modules of GUI practice.",
+        "ko": "GUI 실습의 모듈을 검색하고, 설치하고, 시작합니다.",
+        "ja": "GUI 実習のモジュールを検索し、インストールして始めます。",
+        "zh-CN": "搜索、安装并启动 GUI 实训的实操模块。",
+        "fil": "Hanapin, i-install at simulan ang mga hands-on module ng Pagsasanay sa GUI.",
+        "es": "Busca, instala e inicia los módulos prácticos de Práctica con GUI.",
+        "vi": "Tìm, cài và bắt đầu các mô-đun thực hành của Thực hành GUI.",
+        "ru": "Ищите, устанавливайте и запускайте практические модули по GUI."
       }
     },
     {
@@ -167,14 +213,14 @@
         "ru": "Kubernetes"
       },
       "words": {
-        "en": "See the pods, services, deployments and volume claims of a cluster.",
-        "ko": "클러스터의 파드, 서비스, 디플로이먼트, 볼륨 클레임을 봅니다.",
-        "ja": "クラスタの Pod、Service、デプロイメント、ボリューム要求を見ます。",
-        "zh-CN": "查看集群中的 Pod、Service、部署和持久卷申领。",
-        "fil": "Tingnan ang mga pod, service, deployment at volume claim ng isang cluster.",
-        "es": "Mira los pods, servicios, despliegues y solicitudes de volumen de un clúster.",
-        "vi": "Xem Pod, Service, Deployment và yêu cầu ổ đĩa của một cụm.",
-        "ru": "Смотрите поды, сервисы, развёртывания и заявки на тома кластера."
+        "en": "See your clusters and their state, add a local cluster, and see the pods, services, deployments and volume claims of a cluster.",
+        "ko": "클러스터와 그 상태를 보고 로컬 클러스터를 추가합니다. 클러스터의 파드, 서비스, 디플로이먼트, 볼륨 클레임을 봅니다.",
+        "ja": "クラスタとその状態を見て、ローカルクラスタを追加します。クラスタの Pod、Service、デプロイメント、ボリューム要求を見ます。",
+        "zh-CN": "查看集群及其状态，添加本地集群，并查看集群中的 Pod、Service、部署和持久卷申领。",
+        "fil": "Tingnan ang mga cluster at ang kalagayan nila, magdagdag ng lokal na cluster, at tingnan ang mga pod, service, deployment at volume claim ng isang cluster.",
+        "es": "Mira tus clústeres y su estado, añade un clúster local y mira los pods, servicios, despliegues y solicitudes de volumen de un clúster.",
+        "vi": "Xem các cụm và trạng thái của chúng, thêm cụm cục bộ, rồi xem Pod, Service, Deployment và yêu cầu ổ đĩa của một cụm.",
+        "ru": "Смотрите кластеры и их состояние, добавляйте локальный кластер и смотрите поды, сервисы, развёртывания и заявки на тома кластера."
       }
     },
     {
@@ -213,14 +259,14 @@
         "ru": "ВМ Linux"
       },
       "words": {
-        "en": "On macOS and Windows: see the VM's CPU and memory, and start or stop the VM.",
-        "ko": "macOS와 Windows: VM의 CPU와 메모리를 보고, VM을 시작하거나 멈춥니다.",
-        "ja": "macOS と Windows: VM の CPU とメモリを見て、VM を開始、停止します。",
-        "zh-CN": "在 macOS 和 Windows 上：查看 VM 的 CPU 和内存，并启动或停止 VM。",
-        "fil": "Sa macOS at Windows: tingnan ang CPU at memory ng VM, at simulan o ihinto ang VM.",
-        "es": "En macOS y Windows: mira la CPU y la memoria de la VM, e inicia o detén la VM.",
-        "vi": "Trên macOS và Windows: xem CPU và bộ nhớ của VM, bật hoặc dừng VM.",
-        "ru": "В macOS и Windows: смотрите CPU и память ВМ, запускайте и останавливайте ВМ."
+        "en": "On macOS and Windows: see the VM's CPU and memory, and start or stop the VM. An idle VM shows Sleep mode.",
+        "ko": "macOS와 Windows: VM의 CPU와 메모리를 보고, VM을 시작하거나 멈춥니다. 유휴 VM은 수면 모드로 표시됩니다.",
+        "ja": "macOS と Windows: VM の CPU とメモリを見て、VM を開始、停止します。 アイドル状態の VM はスリープモードと表示されます。",
+        "zh-CN": "在 macOS 和 Windows 上：查看 VM 的 CPU 和内存，并启动或停止 VM。空闲的 VM 显示为睡眠模式。",
+        "fil": "Sa macOS at Windows: tingnan ang CPU at memory ng VM, at simulan o ihinto ang VM. Sleep mode ang ipinapakita ng VM na walang ginagawa.",
+        "es": "En macOS y Windows: mira la CPU y la memoria de la VM, e inicia o detén la VM. Una VM inactiva muestra Modo de reposo.",
+        "vi": "Trên macOS và Windows: xem CPU và bộ nhớ của VM, bật hoặc dừng VM. VM không hoạt động hiển thị Chế độ ngủ.",
+        "ru": "В macOS и Windows: смотрите CPU и память ВМ, запускайте и останавливайте ВМ. Простаивающая ВМ показывает «Спящий режим»."
       }
     }
   ]

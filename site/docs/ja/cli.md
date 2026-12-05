@@ -1,4 +1,4 @@
-Podbag 0.4.0 の公開コマンドを作業別に説明します。表のコマンドの前に `podbag` を付けます。`<名前>` などは実際の値に置き換えます。引数とオプションの全一覧は、インストール済みのバージョンのヘルプで確認します。
+Podbag 0.5.0 の公開コマンドを作業別に説明します。表のコマンドの前に `podbag` を付けます。`<名前>` などは実際の値に置き換えます。引数とオプションの全一覧は、インストール済みのバージョンのヘルプで確認します。
 
 ```sh
 podbag --help
@@ -27,7 +27,7 @@ podbag vm --help
 | 名前と実行方法 | `--name`、`-d`、`-i`、`-t`、`--rm`、`--rootfs`。 |
 | コマンドの環境 | `--entrypoint`、`-e`、`-w`、`-u`、`--hostname`。 |
 | ファイル | `-v` でボリュームやホストパスをマウントします。`--tmpfs` でメモリ上のファイルシステムを使います。`--read-only` でルートファイルシステムを読み取り専用にします。 |
-| リソースと権限 | `-m`、`--cpus`、`--pids-limit`、`--cap-add`、`--cap-drop`、`--security-opt`、`--privileged`、`--device`、`--gpus`。デバイスと GPU には Linux の root 権限とドライバーが必要です。 |
+| リソースと権限 | `-m`、`--cpus`、`--pids-limit`、`--cap-add`、`--cap-drop`、`--security-opt`、`--privileged`、`--device`、`--device-cgroup-rule`、`--gpus`。デバイスと GPU には Linux の root 権限とドライバーが必要です。 |
 | ネットワーク | `-p`、`--network`、`--network-alias`、`--ip`、`--ip6`、`--add-host`、`--dns`、`--dns-search`、`--dns-option`。 |
 | 再起動とヘルスチェック | `--restart`、`--health-cmd`、`--health-interval`、`--health-timeout`、`--health-retries`、`--health-start-period`、`--health-start-interval`、`--no-healthcheck`。 |
 | ログ | `--log-driver` で `json-file`、`syslog`、`journald` を選びます。`--log-opt` でドライバーの設定やタグを指定します。 |
@@ -76,15 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI、Compose、buildx {#docker}
 
+Linux と macOS では、`compose` が Podbag のソケットに対して Docker Compose を実行します。`docker` のコンテキストは変わりません。先に Docker CLI と Compose プラグインを入れます。Linux では別のターミナルで `podbag system service --timeout 0` を実行するか、その systemd ソケットを有効にします。macOS では Podbag VM がソケットを提供します。
+
+```sh
+# Compose コマンドは compose.yaml のあるプロジェクトで実行します。
+podbag compose up -d
+podbag compose ps
+podbag compose down
+```
+
 `system service` は Unix ソケットで Docker Engine API を提供します。`--socket` でパス、`--timeout` で待機時間を設定します。`--print-units` で systemd のソケット起動用ユニットを出力します。Linux では `--buildkit` で BuildKit を有効にします。`system dial-stdio` は標準入出力をソケットに接続します。
 
 ```sh
 podbag system docker status
 podbag system docker use
 docker ps
-# Compose コマンドは compose.yaml のあるプロジェクトで実行します。
-docker compose up -d
-docker compose down
 podbag system docker restore
 ```
 
@@ -109,27 +115,69 @@ podbag engine --target docker list container
 podbag migrate --from docker --to podbag image alpine:latest
 ```
 
-## Kubernetes、Swarm、Training、設定 {#tools}
+## コーディング作業用サンドボックス {#sandbox}
+
+`sandbox` は、ワークスペースの専用コピーを持つコンテナでコマンドを実行します。作業ごとにサンドボックスを一つ作ります。`--network` を付けない限り、サンドボックスにはネットワークがありません。すべてのケーパビリティを外します。既定の制限は CPU 1 個、メモリ 1 GiB、プロセス 256 個です。
 
 | コマンド | 操作 |
 |---|---|
+| `sandbox create` | ディレクトリを新しいサンドボックスの `/workspace` にコピーします。`--name`、`--image`、`--workspace` を指定します。制限は `--cpus`、`--memory`、`--pids-limit` で変えます。 |
+| `sandbox exec` | ワークスペースでコマンドを実行します。Podbag はその終了コードを返します。標準入力を渡すには `--interactive` を使います。 |
+| `sandbox stop`, `sandbox start` | ファイルを残したままサンドボックスを停止するか、再び開始します。 |
+| `sandbox export`, `sandbox rm` | ワークスペースを tar アーカイブとして標準出力に書き出すか、サンドボックスを削除します。元のディレクトリは変わりません。 |
+
+```sh
+podbag sandbox create --name agent-tests --image node:22 --workspace .
+podbag sandbox exec agent-tests -- npm test
+podbag sandbox stop agent-tests
+podbag sandbox export agent-tests > agent-tests.tar
+podbag sandbox rm agent-tests
+```
+
+ワークスペースのコピーには隠しファイルも含まれます。秘密の情報はこのディレクトリの外に置きます。[サンドボックスの詳細](/docs/reference/#coding-task-sandboxes)
+
+## Swarm {#swarm}
+
+| コマンド | 操作 |
+|---|---|
+| `swarm init`, `swarm join`, `swarm join-token`, `swarm leave` | マネージャーを作成するか、Docker Engine または Podbag のマネージャーに参加します。ワーカーまたはマネージャーのトークンを表示するか、Swarm から抜けます。マネージャーには `leave --force` が必要です。 |
+| `swarm unlock`, `swarm unlock-key`, `swarm ca`, `swarm update` | 再起動したマネージャーのロックを解除します。鍵と CA を表示またはローテーションするか、クラスターの設定を更新します。 |
+| `service`, `node`, `stack`, `secret`, `config` | サービスとそのタスク、ノード、スタック、シークレット、コンフィグを管理します。オプションは `--help` を付けて確認します。 |
+| `swarm worker-add` | 信頼できる SSH 鍵とホスト鍵で Linux ワーカーを登録します。 |
+
+```sh
+podbag swarm init
+podbag service create --name web --replicas 1 nginx:alpine
+podbag service scale web=3
+podbag service ls
+podbag swarm leave --force
+```
+
+ホストをまたぐサービスネットワークとイングレスルーティングメッシュには、root で動く Linux ノードが必要です。[Swarm モード](/docs/reference/#swarm-mode)
+
+## Kubernetes、Training、設定 {#tools}
+
+| コマンド | 操作 |
+|---|---|
+| `kube status`, `kube create`, `kube reset`, `kube delete` | Desktop と TUI も使うローカルの Kind クラスターを管理します。`create --nodes` でノード数を指定します。`create --runtime podbag` では Podbag が Pod を実行します（試験的）。リセットと削除はクラスターのワークロードとデータを消します。 |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | `kubectl` でコンテキストとリソースを確認します。単独の Pod、Service、Deployment、ファイルシステムの PVC をコピーします。対応コマンドで `--context`、`--namespace`、`-A` を指定できます。 |
-| `cri serve` | Linux で root として kubelet 用の CRI Unix ソケットを提供します。ソケット、CNI の設定と実行ファイルのパス、cgroup ドライバーを指定できます。 |
-| `swarm worker-add` | 信頼できる SSH 鍵とホスト鍵で Linux ワーカーを登録します。Docker CLI を Podbag API に接続して Swarm サービスを管理します。 |
+| `cri serve` | Linux で root として kubelet 用の CRI Unix ソケットを提供します。ソケット、CNI の設定と実行ファイルのパス、cgroup ドライバー、RuntimeClass ハンドラーを指定できます。 |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Training の一覧を同期し、モジュールを導入し、別環境で開始するか進捗ごと削除します。対応課題では `start --tui` で TUI を開きます。 |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | ボリュームと HTTP のチュートリアルを導入、確認、実行、自動化、削除します。`run --input` は JSON ファイルまたは標準入力を読みます。`session` は行ごとの JSON 操作を受け付けます。 |
 | `settings show`, `settings language`, `settings theme`, `settings sidebar` | ダッシュボードの設定を表示し、言語、テーマ、TUI のサイドバーを変更します。 |
 | `settings startup status`, `settings startup enable`, `settings startup disable` | ログイン時に Desktop を起動する設定を確認または変更します。 |
 | `settings registry list`, `settings registry show`, `settings registry host` | レジストリのプリセットとアカウントを一覧表示するか、変更可能なプリセットのホストを設定します。 |
-| `tui` | ターミナルのダッシュボードを開きます。`--engine` と `--no-mouse` を指定できます。 |
+| `tui` | ターミナルのダッシュボードを開きます。`--engine`、`--settings`、`--no-mouse` を指定できます。 |
 
-[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [TUI のショートカット](/docs/tui/#keys)
+[ローカルクラスター](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [TUI のショートカット](/docs/tui/#keys)
 
 ## 診断、ストレージ、更新、仮想マシン {#system}
 
 | コマンド | 操作 |
 |---|---|
+| `info` | エンジンのバージョン、状態別のコンテナ数、イメージ数、ストレージ、システムリソースを表示します。`info --json` は Docker 互換のレポートを出力します。 |
 | `check`, `check-image` | ホストの動作条件やイメージ内プログラムの CPU と C ライブラリの互換性を確認します。Linux で `check --apparmor-profile` を使うとプロファイルが出力されます。 |
+| `completions` | `bash`、`zsh`、`fish`、`powershell` などのシェル用の Tab 補完ルールを出力します。 |
 | `system df`, `system prune`, `system verify` | ディスク使用量を表示し、未使用イメージを削除し、保存ファイルのハッシュを検査します。`verify --fix` は破損ファイルを使う未使用イメージを削除します。その後、再取得または再読み込みします。 |
 | `system compression`, `system compress`, `system decompress` | 自動圧縮の読み取りと変更、圧縮と事前展開を行います。`compression --after` で未使用期間を指定します。 |
 | `system config show`, `system config check`, `system config apply` | `config.toml` を JSON で表示し、標準入力から設定を検証するか、検証済みの編集を保存します。 |
