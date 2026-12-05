@@ -1,8 +1,12 @@
-本页说明 Podbag 0.4.0 的引擎设置和兼容范围。完整的 API 项目和示例见[英语原文](https://podbag.dev/docs/reference/)。
+本页说明 Podbag 0.5.0 的引擎设置和兼容范围。完整的 API 项目和示例见[英语原文](https://podbag.dev/docs/reference/)。
 
 ## 查找命令 {#commands}
 
 [CLI 指南](/docs/cli/)列出了公开命令与常用选项。用 `podbag <command> --help` 查看已安装版本的详细参数。虚拟机命令见 `podbag vm --help`。
+
+## 编码任务沙箱 {#coding-task-sandboxes}
+
+`podbag sandbox create --name <name> --image <image> --workspace <dir>` 将目录复制到新容器的 `/workspace`。每个任务创建一个沙箱。`podbag sandbox exec <name> -- <command>` 在其中运行命令并返回退出码。除非添加 `--network`，沙箱没有网络。它默认移除所有 capability，并限制为 1 个 CPU、1 GiB 内存和 256 个进程。副本包含隐藏文件，请将机密放在该目录之外。`sandbox stop` 保留文件，`sandbox export` 将文件写成 tar 包，`sandbox rm` 删除沙箱。源目录不会改变。
 
 ## 容器的运行方式 {#how-containers-run}
 
@@ -32,7 +36,7 @@
 
 ## 诊断 {#checks}
 
-`podbag check` 检查主机能否运行容器。`podbag check-image <image>` 检查程序的 CPU 和 C 库兼容性。如果存储文件损坏，可用 `system verify --fix` 移除引用这些文件的未用镜像，再重新拉取或加载。
+`podbag info` 显示引擎版本、按状态统计的容器数、镜像数、存储和系统资源。`podbag info --json` 输出与 Docker API 的 `GET /info` 相同的报告。`podbag check` 检查主机能否运行容器。`podbag check-image <image>` 检查程序的 CPU 和 C 库兼容性。如果存储文件损坏，可用 `system verify --fix` 移除引用这些文件的未用镜像，再重新拉取或加载。
 
 ## 卷和驱动 {#volumes}
 
@@ -42,7 +46,7 @@
 
 ## 资源限制和安全 {#limits-and-security}
 
-`--memory`、`--cpus`、`--pids-limit` 通过 Linux cgroup 生效。无 root 模式需要 systemd 用户会话的资源委派。`--read-only`、`--cap-drop` 和 `--security-opt no-new-privileges` 可以降低权限。`--privileged` 放宽隔离，仅用于需要它的容器。设备和 GPU 需要 Linux root 权限和兼容驱动。
+`--memory`、`--cpus`、`--pids-limit` 通过 Linux cgroup 生效。无 root 模式需要 systemd 用户会话的资源委派。`--read-only`、`--cap-drop` 和 `--security-opt no-new-privileges` 可以降低权限。`--privileged` 放宽隔离，仅用于需要它的容器。设备和 GPU 需要 Linux root 权限和兼容驱动。`--device-cgroup-rule 'c 189:* rmw'` 按类型和编号允许设备，例如之后才连接的 USB 设备。它需要以 root 运行的 Linux 引擎。
 
 ## 查看和更改运行中的容器 {#watch-and-change-containers}
 
@@ -60,7 +64,7 @@
 
 `podbag system service` 在 Unix 套接字上提供 Docker Engine API 1.47，并兼容 1.24 以上的客户端。空闲 60 秒后默认只停止 API 服务。`--timeout 0` 关闭空闲退出。用 `system docker use` 切换上下文，用 `system docker restore` 恢复。`DOCKER_HOST` 优先。Windows 上的 Docker CLI 不能通过套接字直接连接 WSL 引擎。
 
-支持常见的 Compose 服务、镜像、容器、卷和网络操作。用 `docker cp` 复制文件。Docker 插件、主机 PID 模式和端口范围等功能受限。
+在 Linux 和 macOS 上，`podbag compose` 在 Podbag 套接字上运行 Docker Compose，不会更改 Docker 上下文。请先安装 Docker CLI 及其 Compose 插件。`up`、`down`、`ps`、`logs`、`exec`、`run` 和 `build` 可用，并支持项目的网络、卷、健康检查和重启策略。用 `docker cp` 复制文件。Docker 插件、主机 PID 模式和端口范围受限。部署前请检查实际 Compose 文件用到的功能。
 
 ### buildx {#buildx}
 
@@ -76,7 +80,7 @@ GUI 和 TUI 通过 Docker API 工作，可连接 Podbag、Docker、Podman、Kiri
 
 ### 本地开发集群 {#local-development-cluster}
 
-在主机安装 `kind`、`kubectl` 和 Docker CLI。在桌面应用的 **本地集群** 中选择节点数和 Kubernetes 标签。API 监听回环地址，应用管理专用 kubeconfig。macOS 可用 Podbag 虚拟机。Windows 需使用另一个本地 Docker 引擎。重置或移除会删除集群数据。
+桌面软件包自带 Kind。在主机上安装 `kubectl`，macOS 上还需安装 Docker CLI。在桌面应用中打开 **Kubernetes** 并选择 **添加集群**。在 TUI 中按 `F6`。在 CLI 中运行 `podbag kube create`。选择 Kubernetes 版本和节点数。API 监听回环地址，Podbag 保留专用 kubeconfig。macOS 上默认引擎是 Podbag 虚拟机。在 **Pod 运行时** 中，默认使用 containerd。**Podbag（实验性）** 用 `podbag cri serve` 运行 Pod。它在 macOS 上需要 Podbag 虚拟机，在 Linux 上需要以 root 运行的 Podbag 引擎。每次创建都会下载约 560 MB 的系统镜像。重置或移除会删除集群数据。
 
 ### 镜像安全分析 {#image-security-analysis}
 
@@ -92,15 +96,15 @@ GUI 和 TUI 通过 Docker API 工作，可连接 Podbag、Docker、Podman、Kiri
 
 ## Swarm 模式 {#swarm-mode}
 
-用 `docker swarm init` 和 `docker service` 管理单一管理节点的服务。用 `podbag swarm worker-add` 通过 SSH 登记受信任的 Linux 工作节点。root 模式的发布端口可分发给多个任务，无 root 模式会发送给第一个任务。多管理节点、工作节点故障转移及跨节点滚动更新受限。
+`podbag swarm init` 创建管理节点，`podbag service create` 和 `podbag service scale` 以容器运行副本。Podbag 和 Docker Engine 节点可以作为管理节点或工作节点加入同一个 Swarm。工作节点停止后，其任务会在其他节点上启动。其余部分由 `podbag node`、`podbag stack`、`podbag secret` 和 `podbag config` 管理。跨主机的服务网络和 ingress 路由网格需要以 root 运行的 Linux 节点。`podbag swarm worker-add` 仍可通过 SSH 登记 Linux 工作节点。
 
 ## Kubernetes 节点运行时 {#kubernetes}
 
-在 root Linux 上运行 `podbag cri serve`，将 kubelet 连接到 CRI Unix 套接字。CNI 插件负责 Pod 网络。支持 Pod 和容器的生命周期、`kubectl logs`、`exec`、探针和统计。Pod 用户命名空间、部分安全配置和双向挂载传播受限。
+在 root Linux 上运行 `podbag cri serve`，将 kubelet 连接到 CRI Unix 套接字。CNI 插件负责 Pod 网络。支持 Pod 和容器的生命周期、`kubectl logs`、`exec`、`attach -it`、健康检查和统计。在 Linux 6.15 或更高版本上，`hostUsers: false` 的 Pod 拥有自己的用户命名空间。seccomp、AppArmor 和 SELinux 配置、`Bidirectional` 挂载、镜像卷、runc 或 crun 等 RuntimeClass 处理程序以及 CRIU 检查点也可用。部分 Pod 的检查点和 OCI 检查点镜像不受支持。
 
 ## macOS 的 Linux 虚拟机 {#macos}
 
-Apple 芯片使用 `linux/arm64` 镜像，Intel 使用 `linux/amd64`。用 `podbag vm start`、`stop`、`restart` 和 `status` 管理。用 `vm set` 设置 CPU、内存、空闲时间和共享目录。用 `vm storage` 查看磁盘，并用 `grow` 或 `move` 扩容或移动。
+Apple 芯片使用 `linux/arm64` 镜像，Intel 使用 `linux/amd64`。用 `podbag vm start`、`stop`、`restart` 和 `status` 管理。用 `vm set` 设置 CPU、内存、空闲时间和共享目录。用 `vm storage` 查看磁盘，并用 `grow` 或 `move` 扩容或移动。最后一个容器结束 60 秒后，虚拟机关机。Podbag Desktop 和 TUI 随后显示 **睡眠模式**，下一条容器命令会再次启动虚拟机。Docker Desktop 等只监听事件的应用不会让虚拟机保持开启。
 
 ### 同步共享文件夹 {#synchronized-shares}
 

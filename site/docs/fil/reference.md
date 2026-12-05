@@ -1,8 +1,12 @@
-Sinasaklaw ng sangguniang ito ang mga setting at pagiging tugma ng engine ng Podbag 0.4.0. Nasa [orihinal na sanggunian sa English](https://podbag.dev/docs/reference/) ang buong detalye ng API at karagdagang halimbawa.
+Sinasaklaw ng sangguniang ito ang mga setting at pagiging tugma ng engine ng Podbag 0.5.0. Nasa [orihinal na sanggunian sa English](https://podbag.dev/docs/reference/) ang buong detalye ng API at karagdagang halimbawa.
 
 ## Hanapin ang command {#commands}
 
 Nasa [gabay ng CLI](/docs/cli/) ang mga pampublikong command at pangunahing opsyon. Gamitin ang `podbag <command> --help` para makita ang mga argument ng naka-install na bersyon. Nasa `podbag vm --help` ang mga command para sa VM.
+
+## Mga sandbox para sa coding task {#coding-task-sandboxes}
+
+Kinokopya ng `podbag sandbox create --name <pangalan> --image <image> --workspace <dir>` ang isang directory sa `/workspace` ng bagong container. Gumawa ng isang sandbox para sa bawat gawain. Pinapatakbo ng `podbag sandbox exec <pangalan> -- <command>` ang command doon at ibinabalik ang exit code nito. Walang network ang sandbox maliban kung idagdag mo ang `--network`. Inaalis nito ang lahat ng capability at nakakakuha ito ng isang CPU, 1 GiB na memory at 256 na proseso bilang default. Kasama sa kopya ang mga nakatagong file, kaya ilagay ang mga sikreto sa labas ng directory. Pinapanatili ng `sandbox stop` ang mga file, isinusulat ito ng `sandbox export` bilang tar archive, at inaalis ng `sandbox rm` ang sandbox. Hindi nagbabago ang pinagmulang directory.
 
 ## Paano tumatakbo ang mga container {#how-containers-run}
 
@@ -32,7 +36,7 @@ Ginagamit ng `podbag build -t app:1 .` ang Dockerfile sa kasalukuyang directory.
 
 ## Pagsusuri {#checks}
 
-Sinusuri ng `podbag check` kung handa ang host. Hinahanap ng `podbag check-image <image>` ang mga programang hindi tugma sa CPU o C library. Kapag may sirang file sa storage, gamitin ang `system verify --fix` para alisin ang hindi ginagamit na image na umaasa rito. Kunin o i-load muli ang mga image.
+Ipinapakita ng `podbag info` ang bersyon ng engine, ang bilang ng container ayon sa estado, ang bilang ng image, ang storage at ang mga resource ng system. Ipi-print ng `podbag info --json` ang parehong ulat gaya ng `GET /info` ng Docker API. Sinusuri ng `podbag check` kung handa ang host. Hinahanap ng `podbag check-image <image>` ang mga programang hindi tugma sa CPU o C library. Kapag may sirang file sa storage, gamitin ang `system verify --fix` para alisin ang hindi ginagamit na image na umaasa rito. Kunin o i-load muli ang mga image.
 
 ## Mga volume at driver {#volumes}
 
@@ -42,7 +46,7 @@ Sa root Linux na may NFS client sa kernel, maaaring gumamit ng `volume create --
 
 ## Mga limitasyon at seguridad {#limits-and-security}
 
-Gumagamit ang `--memory`, `--cpus` at `--pids-limit` ng Linux cgroup. Kailangan sa rootless mode ang delegation mula sa systemd user session. Nililimitahan ng `--read-only`, `--cap-drop` at `--security-opt no-new-privileges` ang mga pahintulot. Binabawasan ng `--privileged` ang isolation. Gamitin ito sa container na nangangailangan nito. Kailangan ang Linux root at mga driver para sa device at GPU.
+Gumagamit ang `--memory`, `--cpus` at `--pids-limit` ng Linux cgroup. Kailangan sa rootless mode ang delegation mula sa systemd user session. Nililimitahan ng `--read-only`, `--cap-drop` at `--security-opt no-new-privileges` ang mga pahintulot. Binabawasan ng `--privileged` ang isolation. Gamitin ito sa container na nangangailangan nito. Kailangan ang Linux root at mga driver para sa device at GPU. Pinapayagan ng `--device-cgroup-rule 'c 189:* rmw'` ang mga device ayon sa uri at numero, halimbawa ang USB device na ikakabit mo mamaya. Kailangan nito ang Linux engine na tumatakbo bilang root.
 
 ## Tingnan at baguhin ang aktibong container {#watch-and-change-containers}
 
@@ -60,7 +64,7 @@ Sa lokal na Podbag engine, buksan ang **Mga setting → Network**. Itakda ang de
 
 Naghahain ang `podbag system service` ng API 1.47 sa Unix socket at tumatanggap ng mga client mula 1.24. Nagsasara ang service kapag walang koneksyon sa loob ng 60 segundo bilang default. Ino-off ng `--timeout 0` ang paghihintay. Lumipat ng context gamit ang `system docker use` at bumalik gamit ang `system docker restore`. Nauuna ang `DOCKER_HOST`. Walang direktang socket access ang Windows Docker CLI sa WSL engine ng Podbag.
 
-Suportado ang karaniwang serbisyo ng Compose at mga operasyon sa image, container, volume at network. Gamitin ang `docker cp` para sa mga file. May limitasyon sa mga Docker plugin, host PID mode at port range.
+Sa Linux at macOS, pinapatakbo ng `podbag compose` ang Docker Compose sa socket ng Podbag nang hindi binabago ang Docker context. I-install muna ang Docker CLI at ang Compose plugin nito. Gumagana ang `up`, `down`, `ps`, `logs`, `exec`, `run` at `build`, kasama ang mga network, volume, health check at patakaran sa pag-restart ng proyekto. Gamitin ang `docker cp` para sa mga file. May limitasyon sa mga Docker plugin, host PID mode at port range. Suriin ang mga feature ng tunay mong Compose file bago mag-deploy.
 
 ### buildx {#buildx}
 
@@ -76,7 +80,7 @@ Kopyahin ang tagged image, lokal na volume o nakahintong container sa pagitan ng
 
 ### Lokal na development cluster {#local-development-cluster}
 
-I-install ang `kind`, `kubectl` at Docker CLI. Sa **Lokal na cluster**, piliin ang bilang ng node at tag. Nakikinig ang API sa loopback at gumagamit ng sariling kubeconfig. Sa macOS, maaaring gamitin ang Podbag VM. Sa Windows, gumamit ng ibang lokal na Docker engine. Binubura ng pag-reset o pag-alis ng cluster ang data nito.
+Kasama na ang Kind sa mga Desktop package. I-install ang `kubectl` sa host, at ang Docker CLI sa macOS. Sa Desktop, buksan ang **Kubernetes** at piliin ang **Magdagdag ng cluster**. Sa TUI, pindutin ang `F6`. Sa CLI, patakbuhin ang `podbag kube create`. Piliin ang bersyon ng Kubernetes at ang bilang ng node. Nakikinig ang API sa loopback, at may sariling kubeconfig ang Podbag. Sa macOS, ang Podbag VM ang default na engine. Sa **Runtime ng pod**, containerd ang default. Pinapatakbo ng **Podbag (eksperimental)** ang mga pod gamit ang `podbag cri serve`. Kailangan nito ang Podbag VM sa macOS o rootful na Podbag engine sa Linux, at nagda-download ang bawat paggawa ng mga 560 MB na system image. Binubura ng pag-reset o pag-alis ng cluster ang data nito.
 
 ### Seguridad ng image {#image-security-analysis}
 
@@ -92,15 +96,15 @@ I-install ang Ollama at simulan ang runner sa **Mga modelo**. Kunin ang modelo a
 
 ## Swarm mode {#swarm-mode}
 
-Gamitin ang `docker swarm init` at `docker service` para sa mga serbisyo sa iisang manager. Irehistro ang pinagkakatiwalaang Linux worker sa SSH gamit ang `podbag swarm worker-add`. Sa root mode, maaaring ipamahagi ang koneksyon sa maraming task. Sa rootless mode, sa unang task ito napupunta. May limitasyon sa pagdagdag ng manager, failover at rolling update sa maraming worker.
+Gumagawa ng manager ang `podbag swarm init`, at pinapatakbo ng `podbag service create` at `podbag service scale` ang mga replica bilang container. Puwedeng sumali ang mga node ng Podbag at Docker Engine sa iisang Swarm bilang manager o worker. Kapag huminto ang isang worker, magsisimula ang mga task nito sa ibang node. Pinamamahalaan ng `podbag node`, `podbag stack`, `podbag secret` at `podbag config` ang iba pa. Kailangan ng rootful na Linux node ang mga service network sa pagitan ng mga host at ang ingress routing mesh. Nagpaparehistro pa rin ang `podbag swarm worker-add` ng Linux worker sa SSH.
 
 ## Runtime ng Kubernetes node {#kubernetes}
 
-Patakbuhin ang `podbag cri serve` bilang root sa Linux. Ikonekta ang kubelet sa CRI Unix socket. Itinatakda ng CNI ang network ng mga Pod. Suportado ang lifecycle, `kubectl logs`, `exec`, probe at stats. May limitasyon sa user namespace ng Pod, ilang security profile at bidirectional mount propagation.
+Sa Linux na may root, patakbuhin ang `podbag cri serve` at ikonekta ang kubelet sa CRI Unix socket nito. Itinatakda ng mga CNI plugin ang network ng mga Pod. Gumagana ang lifecycle ng Pod at container, `kubectl logs`, `exec`, `attach -it`, health check at stats. Nakakakuha ng sariling user namespace ang mga Pod na may `hostUsers: false` sa Linux 6.15 o mas bago. Gumagana rin ang mga profile ng seccomp, AppArmor at SELinux, mga `Bidirectional` mount, image volume, mga RuntimeClass handler gaya ng runc o crun, at mga CRIU checkpoint. Hindi suportado ang checkpoint ng ilang Pod at ang mga OCI checkpoint image.
 
 ## Linux VM sa macOS {#macos}
 
-Gumamit ng `linux/arm64` sa Apple silicon at `linux/amd64` sa Intel. Gamitin ang `podbag vm start`, `stop`, `restart` at `status`. Itakda ang CPU, memory, idle time at shared folder sa `vm set`. Tingnan ang disk sa `vm storage` o gamitin ang `grow` at `move`.
+Gumamit ng `linux/arm64` sa Apple silicon at `linux/amd64` sa Intel. Gamitin ang `podbag vm start`, `stop`, `restart` at `status`. Itakda ang CPU, memory, idle time at shared folder sa `vm set`. Tingnan ang disk sa `vm storage` o gamitin ang `grow` at `move`. Namamatay ang VM 60 segundo pagkatapos ng huling container. Ipapakita ng Podbag Desktop at ng TUI ang **Sleep mode**, at sisimulan muli ng susunod na container command ang VM. Hindi pinapanatiling bukas ng app na nagbabantay lang ng mga event, gaya ng Docker Desktop, ang VM.
 
 ### Mga naka-sync na folder {#synchronized-shares}
 

@@ -22,6 +22,8 @@ Podbag Desktop dùng được với podbag và với các engine khác có Docke
 
 Sau đó, các danh sách hiện nội dung của engine đó. TUI cũng dùng lựa chọn này. **Engine** cũng hiện socket và phiên bản của engine.
 
+Với podbag, **Cấu hình engine** có nút **Sửa tệp**. Nút này mở tệp `config.toml` của engine. **Xác thực** kiểm tra nội dung. **Áp dụng** kiểm tra rồi lưu nội dung.
+
 ![Mục Engine trong cài đặt của Podbag Desktop](gui-engine-vi.png)
 
 ## Trỏ lệnh docker về podbag

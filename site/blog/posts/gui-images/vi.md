@@ -4,14 +4,16 @@ date: 2026-11-27
 author: team
 categories: [how-to]
 tags: [desktop, gui, images, registry]
-summary: "Tìm trên Docker Hub, tải image từ các registry khác, đăng nhập, nhập image từ Docker và xóa những image bạn không cần."
+summary: "Tìm trên Docker Hub, tải image từ các registry khác, đăng nhập, nhập image từ Docker, xem bên trong một image và xóa những image bạn không cần."
 image: gui-pull-vi.png
 image_alt: "Bảng Tải image của Podbag Desktop với kết quả cho nginx"
 outline: "Trong hướng dẫn này"
 draft: false
 ---
 
-Mở **Image** trên thanh bên. Danh sách hiện tên, ID, dung lượng và ngày tạo của mỗi image. Image đã nén hiện dung lượng trên đĩa và mức nhỏ đi. Xem [Nén image không dùng](../idle-image-compression/).
+Mở **Image** trên thanh bên. Danh sách hiện mỗi image một lần, theo ID. **Tên** hiện các tên repository của image và **Thẻ** hiện các tag của chúng. Danh sách cũng hiện ID, dung lượng và ngày tạo. Image đã nén hiện dung lượng trên đĩa và mức nhỏ đi. Xem [Nén image không dùng](../idle-image-compression/).
+
+**Tìm kiếm** tìm theo tên, tag, ID và digest.
 
 ![Danh sách Image của Podbag Desktop](gui-images-vi.png)
 
@@ -29,7 +31,7 @@ Dòng đầu tiên tải đúng tên bạn đã gõ. Bạn cũng có thể dán 
 
 ## Tải từ registry khác
 
-Nhấp vào nút registry ở bên phải ô tìm kiếm. Lúc đầu, nút hiện **Docker Hub**. Menu **Kéo từ** liệt kê GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry và nhiều registry khác. Gõ vào **Tìm kiếm** để tìm một registry.
+Nhấp vào nút registry ở bên phải ô tìm kiếm. Lúc đầu, nút hiện **Docker Hub**. Menu **Kéo từ** liệt kê GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry và nhiều registry khác. Gõ vào **Tìm kiếm** để tìm một registry. Với registry khác, chọn **Registry của tôi…** và gõ địa chỉ của nó.
 
 Một số registry cần địa chỉ, ví dụ `contoso.azurecr.io`. Bảng hỏi địa chỉ một lần và nhớ nó.
 
@@ -51,7 +53,19 @@ Khi engine là podbag và máy có cài Docker, trang **Image** có nút **Nhậ
 
 ## Xem và xóa image
 
-Nhấp vào một image để xem tag, dung lượng và các container đang dùng nó. **Xóa** xóa image. **Dọn dẹp** xóa tất cả image không có container nào dùng. Ứng dụng hỏi trước.
+Nhấp vào một image để mở phần chi tiết. Phần chi tiết có năm tab.
+
+- **Thông tin:** tag, dung lượng và các container đang dùng image.
+- **Dữ liệu đầy đủ:** mọi thông tin engine có về image, ở dạng JSON.
+- **Bảo mật:** **Quét ảnh** liệt kê các gói và các lỗ hổng đã biết. Tính năng này cần [Trivy](https://trivy.dev/).
+- **Tệp:** từng tệp và dung lượng của nó. Nhấp vào một tệp để xem các image dùng chung tệp đó, lớp chứa tệp đó và lệnh build của lớp đó.
+- **Các lớp:** chọn một lớp để xem các tệp mà lớp đó đã thêm hoặc sửa.
+
+**Tệp** và **Các lớp** chỉ hiện khi engine hỗ trợ. podbag có hỗ trợ.
+
+![Tab Tệp của image nginx:alpine trong Podbag Desktop](gui-image-files-vi.png)
+
+**Xóa** xóa image. **Dọn dẹp** xóa tất cả image không có container nào dùng. Ứng dụng hỏi trước.
 
 ## Tiếp theo
 

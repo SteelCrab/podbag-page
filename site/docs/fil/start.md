@@ -1,4 +1,4 @@
-Para sa Podbag 0.4.0 ang gabay na ito. Subukang magpatakbo at magpatigil muna ng isang container.
+Para sa Podbag 0.5.0 ang gabay na ito. Subukang magpatakbo at magpatigil muna ng isang container.
 
 ## Pumili ng interface {#choose}
 
@@ -6,7 +6,7 @@ Para sa Podbag 0.4.0 ang gabay na ito. Subukang magpatakbo at magpatigil muna ng
 |---|---|---|
 | [Desktop (GUI)](/docs/gui/) | Window ng Podbag | Pamahalaan ang mga container gamit ang mga button at form. |
 | [Command line (CLI)](/docs/cli/) | Terminal ng system | Magpatakbo ng mga command at gumamit ng script para sa paulit-ulit na gawain. |
-| [Terminal UI (TUI)](/docs/tui/) | `podbag tui` | Tingnan at pamahalaan ang mga resource gamit ang keyboard o mouse. |
+| [Terminal UI (TUI)](/docs/tui/) | `podbag tui` | Magpatakbo at pamahalaan ang mga container gamit ang keyboard o mouse. |
 
 Nasa **image** ang mga file na kailangan ng app. Ang **container** ay kapaligirang binubuo mula sa image. Nananatili ang mga file sa **volume** kahit alisin ang container. Sa **network** nag-uusap ang mga container.
 
@@ -22,6 +22,8 @@ Para sa CLI lang sa Linux o macOS, patakbuhin ang mga command sa ibaba. Kung nak
 curl -fsSL https://podbag.dev/install.sh | sh
 podbag --version
 ```
+
+Inihahanda rin ng install script ang Tab completion para sa Bash, Zsh at Fish. Ganoon din ang mga Desktop package sa Linux at ang **Mga setting → Command sa terminal** sa macOS. Para sa ibang shell, patakbuhin ang `podbag completions --help`.
 
 ## Patakbuhin ang unang container {#first-container}
 
@@ -43,13 +45,13 @@ podbag stop podbag-web
 podbag rm podbag-web
 ```
 
-Para sa **TUI**, patakbuhin ang unang linya ng halimbawa sa CLI at buksan ang `podbag tui`. Pindutin ang `1` at piliin ang `podbag-web`. Pindutin ang `Enter` para sa mga detalye o `l` para sa mga log. Pindutin ang `x` upang ihinto, `d` upang alisin, at `?` para sa mga shortcut.
+Sa **TUI**, buksan ang `podbag tui` at pindutin ang `R` para buksan ang **Patakbuhin ang container**. Ilagay ang `nginx:alpine` bilang image at `podbag-web` bilang pangalan. Sa **Mga port**, ilagay ang host port na `8080` at ang port na `80` ng container. Bubukas ang bagong container sa mga log nito. Pindutin ang `Esc`, piliin ang `podbag-web`, at pindutin ang `Enter` para sa mga detalye. Pindutin ang `x` upang ihinto, `d` upang alisin, at `?` para sa mga shortcut.
 
 ## Tingnan ang parehong resource sa bawat interface {#engine}
 
-Tingnan ang napiling engine sa itaas ng GUI o TUI. Ang `podbag ps` ay kumukuha sa Podbag engine. Kung nakakonekta ang app sa Docker o ibang engine, ang mga resource ng engine na iyon ang makikita. Patakbuhin ang `podbag engine status` para makita ang napiling engine.
+Tingnan ang napiling engine sa itaas ng GUI o TUI. Ang `podbag ps` ay kumukuha sa Podbag engine. Kung nakakonekta ang app sa Docker o ibang engine, ang mga resource ng engine na iyon ang makikita. Patakbuhin ang `podbag engine status` para makita ang napiling engine. Patakbuhin ang `podbag info` para makita ang bersyon ng Podbag engine, ang bilang ng container at image, at ang storage.
 
-May sariling destinasyon ang `docker` command. Tingnan ito gamit ang `podbag system docker status`. Nasa [gabay ng CLI](/docs/cli/#docker) ang paglipat at pagbabalik sa dating konteksto.
+May sariling destinasyon ang `docker` command. Tingnan ito gamit ang `podbag system docker status`. Nasa [gabay ng CLI](/docs/cli/#docker) ang paglipat at pagbabalik sa dating konteksto. Pinapatakbo ng `podbag compose` ang Docker Compose sa Podbag nang hindi binabago ang destinasyong iyon.
 
 ## Mga susunod na hakbang {#next}
 

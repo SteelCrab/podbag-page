@@ -1,4 +1,4 @@
-Hướng dẫn này dùng Podbag 0.4.0. Hãy bắt đầu bằng cách chạy và dừng một container.
+Hướng dẫn này dùng Podbag 0.5.0. Hãy bắt đầu bằng cách chạy và dừng một container.
 
 ## Chọn cách sử dụng {#choose}
 
@@ -6,7 +6,7 @@ Hướng dẫn này dùng Podbag 0.4.0. Hãy bắt đầu bằng cách chạy v�
 |---|---|---|
 | [Ứng dụng (GUI)](/docs/gui/) | Cửa sổ Podbag | Quản lý container bằng nút và biểu mẫu. |
 | [Dòng lệnh (CLI)](/docs/cli/) | Terminal của hệ thống | Chạy lệnh và tự động hóa công việc lặp lại. |
-| [Giao diện terminal (TUI)](/docs/tui/) | `podbag tui` | Xem và quản lý tài nguyên bằng bàn phím hoặc chuột. |
+| [Giao diện terminal (TUI)](/docs/tui/) | `podbag tui` | Chạy và quản lý container bằng bàn phím hoặc chuột. |
 
 **Image** chứa các tệp cần để chạy ứng dụng. **Container** là môi trường được tạo từ image. **Volume** giữ lại tệp sau khi xóa container. **Mạng** cho phép các container giao tiếp.
 
@@ -22,6 +22,8 @@ Hướng dẫn này dùng Podbag 0.4.0. Hãy bắt đầu bằng cách chạy v�
 curl -fsSL https://podbag.dev/install.sh | sh
 podbag --version
 ```
+
+Script cài đặt cũng thiết lập tự hoàn thành bằng phím Tab cho Bash, Zsh và Fish. Các gói Desktop cho Linux và **Cài đặt → Lệnh terminal** trên macOS cũng làm việc này. Với shell khác, chạy `podbag completions --help`.
 
 ## Chạy container đầu tiên {#first-container}
 
@@ -43,13 +45,13 @@ podbag stop podbag-web
 podbag rm podbag-web
 ```
 
-Để dùng **TUI**, chạy dòng đầu tiên của ví dụ CLI rồi mở `podbag tui`. Nhấn `1` để mở danh sách container và chọn `podbag-web`. Nhấn `Enter` để xem chi tiết, `l` để xem nhật ký, `x` để dừng, `d` để xóa và `?` để xem phím tắt.
+Trong **TUI**, mở `podbag tui` rồi nhấn `R` để mở **Chạy container**. Nhập image `nginx:alpine` và tên `podbag-web`. Trong **Cổng**, nhập cổng máy `8080` và cổng container `80`. Container mới mở ở phần nhật ký. Nhấn `Esc`, chọn `podbag-web` rồi nhấn `Enter` để xem chi tiết. Nhấn `x` để dừng và `d` để xóa container. Nhấn `?` để xem phím tắt.
 
 ## Xem cùng tài nguyên trong các giao diện {#engine}
 
-Kiểm tra engine đang dùng ở đầu GUI hoặc TUI. `podbag ps` truy vấn engine Podbag. Nếu ứng dụng kết nối với Docker hoặc engine khác, ứng dụng hiển thị tài nguyên của engine đó. Dùng `podbag engine status` để kiểm tra.
+Kiểm tra engine đang dùng ở đầu GUI hoặc TUI. `podbag ps` truy vấn engine Podbag. Nếu ứng dụng kết nối với Docker hoặc engine khác, ứng dụng hiển thị tài nguyên của engine đó. Dùng `podbag engine status` để kiểm tra. Chạy `podbag info` để xem phiên bản, số container, số image và dung lượng lưu trữ của engine Podbag.
 
-Lệnh `docker` có đích kết nối riêng. Dùng `podbag system docker status` để kiểm tra. Xem cách đổi và khôi phục đích trong [hướng dẫn CLI](/docs/cli/#docker).
+Lệnh `docker` có đích kết nối riêng. Dùng `podbag system docker status` để kiểm tra. Xem cách đổi và khôi phục đích trong [hướng dẫn CLI](/docs/cli/#docker). `podbag compose` chạy Docker Compose với Podbag mà không đổi đích này.
 
 ## Các bước tiếp theo {#next}
 

@@ -114,6 +114,21 @@
     },
     {
       "keys": [
+        "R"
+      ],
+      "words": {
+        "en": "Run a container",
+        "ko": "컨테이너를 실행합니다",
+        "ja": "コンテナを実行します",
+        "zh-CN": "运行容器",
+        "fil": "Magpatakbo ng container",
+        "es": "Ejecuta un contenedor",
+        "vi": "Chạy container",
+        "ru": "Запустить контейнер"
+      }
+    },
+    {
+      "keys": [
         "l"
       ],
       "words": {
@@ -155,6 +170,22 @@
         "es": "Descarga una imagen (en Imágenes)",
         "vi": "Tải image (trong danh sách Image)",
         "ru": "Загрузить образ (в Образах)"
+      }
+    },
+    {
+      "keys": [
+        "I",
+        "S"
+      ],
+      "words": {
+        "en": "Show an image's tags, files and layers, or scan it (in Images)",
+        "ko": "이미지의 태그, 파일, 레이어를 보거나 검사합니다 (이미지 목록)",
+        "ja": "イメージのタグ、ファイル、レイヤーを表示するか、スキャンします（イメージの一覧）",
+        "zh-CN": "查看镜像的标签、文件和层，或扫描镜像（在镜像列表中）",
+        "fil": "Ipakita ang mga tag, file at layer ng image, o i-scan ito (sa Mga image)",
+        "es": "Muestra las etiquetas, archivos y capas de una imagen, o analízala (en Imágenes)",
+        "vi": "Xem thẻ, tệp và lớp của image, hoặc quét image (trong danh sách Image)",
+        "ru": "Показать теги, файлы и слои образа или сканировать его (в Образах)"
       }
     },
     {
@@ -221,17 +252,50 @@
       "keys": [
         "F6",
         "F7",
+        "F8",
         "F9"
       ],
       "words": {
-        "en": "Open Kubernetes, migration or settings",
-        "ko": "쿠버네티스, 마이그레이션, 설정을 엽니다",
-        "ja": "Kubernetes、移行、設定を開きます",
-        "zh-CN": "打开 Kubernetes、迁移或设置",
-        "fil": "Buksan ang Kubernetes, Ilipat o Mga setting",
-        "es": "Abre Kubernetes, Migrar o Ajustes",
-        "vi": "Mở Kubernetes, Di chuyển hoặc Cài đặt",
-        "ru": "Открыть Kubernetes, миграцию или настройки"
+        "en": "Open Kubernetes, migration, tutorials or settings",
+        "ko": "쿠버네티스, 마이그레이션, 튜토리얼, 설정을 엽니다",
+        "ja": "Kubernetes、移行、チュートリアル、設定を開きます",
+        "zh-CN": "打开 Kubernetes、迁移、教程或设置",
+        "fil": "Buksan ang Kubernetes, Ilipat, Mga tutorial o Mga setting",
+        "es": "Abre Kubernetes, Migrar, Tutoriales o Ajustes",
+        "vi": "Mở Kubernetes, Di chuyển, Hướng dẫn hoặc Cài đặt",
+        "ru": "Открыть Kubernetes, миграцию, уроки или настройки"
+      }
+    },
+    {
+      "keys": [
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "words": {
+        "en": "Open models, extensions or builders",
+        "ko": "모델, 확장 기능, 빌더를 엽니다",
+        "ja": "モデル、拡張機能、ビルダーを開きます",
+        "zh-CN": "打开模型、扩展或构建器",
+        "fil": "Buksan ang Mga modelo, Mga extension o Mga builder",
+        "es": "Abre Modelos, Extensiones o Constructores",
+        "vi": "Mở Mô hình, Tiện ích mở rộng hoặc Trình dựng",
+        "ru": "Открыть модели, расширения или сборщики"
+      }
+    },
+    {
+      "keys": [
+        "V"
+      ],
+      "words": {
+        "en": "Start or stop the Podbag VM (it asks before stopping)",
+        "ko": "Podbag VM을 시작하거나 중지합니다 (중지하기 전에 묻습니다)",
+        "ja": "Podbag VM を開始または停止します（停止の前に確認します）",
+        "zh-CN": "启动或停止 Podbag VM（停止前会确认）",
+        "fil": "Simulan o ihinto ang Podbag VM (nagtatanong muna bago ihinto)",
+        "es": "Inicia o detén la VM de Podbag (pregunta antes de detenerla)",
+        "vi": "Chạy hoặc dừng VM Podbag (hỏi trước khi dừng)",
+        "ru": "Запустить или остановить ВМ Podbag (перед остановкой спрашивает)"
       }
     },
     {

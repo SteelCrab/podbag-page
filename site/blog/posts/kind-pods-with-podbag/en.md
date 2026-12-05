@@ -12,7 +12,7 @@ draft: false
 
 A Kind node is a container. Inside it, containerd runs the pods. Podbag has its own CRI server, `podbag cri serve`. CRI is the interface the kubelet uses to start pods. So we asked one question: what happens when Podbag runs the pods of a Kind node?
 
-We measured the memory first. Then we tested if the result can be trusted. The choice is now an experimental setting on podbag's main branch, and it comes with the next release.
+We measured the memory first. Then we tested if the result can be trusted. The choice is an experimental setting in Podbag 0.5.0.
 
 ## What changes in the node
 

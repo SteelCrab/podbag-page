@@ -4,14 +4,16 @@ date: 2026-11-27
 author: team
 categories: [how-to]
 tags: [desktop, gui, images, registry]
-summary: "Busca en Docker Hub, descarga de otros registros, inicia sesión, importa imágenes de Docker y elimina las imágenes que no necesitas."
+summary: "Busca en Docker Hub, descarga de otros registros, inicia sesión, importa imágenes de Docker, mira dentro de una imagen y elimina las imágenes que no necesitas."
 image: gui-pull-es.png
 image_alt: "El panel Descargar imagen de Podbag Desktop con los resultados para nginx"
 outline: "En esta guía"
 draft: false
 ---
 
-Abre **Imágenes** en la barra lateral. La lista muestra el nombre, el ID, el tamaño y la fecha de creación de cada imagen. Una imagen comprimida muestra su tamaño en disco y cuánto se redujo. Consulta [Comprimir imágenes sin uso](../idle-image-compression/).
+Abre **Imágenes** en la barra lateral. La lista muestra cada imagen una sola vez, por su ID. **Nombre** muestra sus nombres de repositorio y **Etiquetas** muestra sus etiquetas. La lista también muestra el ID, el tamaño y la fecha de creación. Una imagen comprimida muestra su tamaño en disco y cuánto se redujo. Consulta [Comprimir imágenes sin uso](../idle-image-compression/).
+
+**Buscar** encuentra nombres, etiquetas, ID y digests.
 
 ![La lista Imágenes de Podbag Desktop](gui-images-es.png)
 
@@ -29,7 +31,7 @@ La primera fila descarga exactamente lo que escribiste. También puedes pegar un
 
 ## Descarga de otro registro
 
-Haz clic en el botón del registro, a la derecha del cuadro de búsqueda. Al principio muestra **Docker Hub**. El menú **Descargar de** muestra GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry y muchos más. Escribe en **Buscar** para encontrar uno.
+Haz clic en el botón del registro, a la derecha del cuadro de búsqueda. Al principio muestra **Docker Hub**. El menú **Descargar de** muestra GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry y muchos más. Escribe en **Buscar** para encontrar uno. Para cualquier otro registro, elige **Mi registro…** y escribe su dirección.
 
 Algunos registros necesitan una dirección, por ejemplo `contoso.azurecr.io`. El panel la pide una vez y la recuerda.
 
@@ -51,7 +53,19 @@ Cuando el motor es podbag y Docker está instalado, **Imágenes** tiene **Import
 
 ## Mira y elimina imágenes
 
-Haz clic en una imagen para ver sus etiquetas, su tamaño y los contenedores que la usan. **Eliminar** elimina la imagen. **Limpiar** elimina todas las imágenes que ningún contenedor usa. La app pregunta antes.
+Haz clic en una imagen para abrir sus detalles. Tienen cinco pestañas.
+
+- **Información:** las etiquetas, el tamaño y los contenedores que usan la imagen.
+- **Datos completos:** todo lo que el motor sabe de la imagen, en JSON.
+- **Seguridad:** **Analizar imagen** muestra los paquetes y las vulnerabilidades conocidas. Necesita [Trivy](https://trivy.dev/).
+- **Archivos:** cada archivo y su tamaño. Haz clic en un archivo para ver las imágenes que lo comparten, la capa de la que viene y el comando de compilación de esa capa.
+- **Capas:** elige una capa para ver los archivos que añadió o modificó.
+
+**Archivos** y **Capas** aparecen cuando el motor puede hacerlo. podbag puede.
+
+![La pestaña Archivos de la imagen nginx:alpine en Podbag Desktop](gui-image-files-es.png)
+
+**Eliminar** elimina la imagen. **Limpiar** elimina todas las imágenes que ningún contenedor usa. La app pregunta antes.
 
 ## Siguiente
 

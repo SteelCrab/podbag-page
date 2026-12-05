@@ -1,4 +1,4 @@
-Esta guía corresponde a Podbag 0.4.0. Para empezar, ejecuta y detén un contenedor.
+Esta guía corresponde a Podbag 0.5.0. Para empezar, ejecuta y detén un contenedor.
 
 ## Elige una interfaz {#choose}
 
@@ -6,7 +6,7 @@ Esta guía corresponde a Podbag 0.4.0. Para empezar, ejecuta y detén un contene
 |---|---|---|
 | [Escritorio (GUI)](/docs/gui/) | Ventana de Podbag | Gestionar contenedores con botones y formularios. |
 | [Línea de comandos (CLI)](/docs/cli/) | Terminal del sistema | Ejecutar comandos y automatizar tareas. |
-| [Interfaz de terminal (TUI)](/docs/tui/) | `podbag tui` | Consultar y gestionar recursos con el teclado o el ratón. |
+| [Interfaz de terminal (TUI)](/docs/tui/) | `podbag tui` | Ejecutar y gestionar contenedores con el teclado o el ratón. |
 
 Una **imagen** contiene los archivos de una aplicación. Un **contenedor** es un entorno creado a partir de una imagen. Un **volumen** conserva archivos cuando eliminas un contenedor. Una **red** permite que los contenedores se comuniquen.
 
@@ -22,6 +22,8 @@ Para instalar solo la CLI en Linux o macOS, ejecuta lo siguiente. Si ya instalas
 curl -fsSL https://podbag.dev/install.sh | sh
 podbag --version
 ```
+
+El script de instalación también configura el autocompletado con Tab para Bash, Zsh y Fish. Los paquetes de Desktop para Linux y **Ajustes → Comando de terminal** en macOS también lo hacen. Para otro shell, ejecuta `podbag completions --help`.
 
 ## Ejecuta tu primer contenedor {#first-container}
 
@@ -43,13 +45,13 @@ podbag stop podbag-web
 podbag rm podbag-web
 ```
 
-Para usar la **TUI**, ejecuta la primera línea del ejemplo anterior y abre `podbag tui`. Pulsa `1` para ver Contenedores y elige `podbag-web`. Pulsa `Enter` para ver detalles o `l` para leer los registros. Pulsa `x` para detener, `d` para eliminar y `?` para ver los atajos.
+En la **TUI**, abre `podbag tui` y pulsa `R` para abrir **Ejecutar contenedor**. Introduce `nginx:alpine` como imagen y `podbag-web` como nombre. En **Puertos**, introduce el puerto `8080` del equipo y el puerto `80` del contenedor. El contenedor nuevo se abre en sus registros. Pulsa `Esc`, elige `podbag-web` y pulsa `Enter` para ver detalles. Pulsa `x` para detener, `d` para eliminar y `?` para ver los atajos.
 
 ## Consulta los mismos recursos en cada interfaz {#engine}
 
-Mira el motor indicado arriba en la GUI o la TUI. `podbag ps` consulta el motor Podbag. Cuando la aplicación está conectada a Docker u otro motor, muestra los recursos de ese motor. Ejecuta `podbag engine status` para ver el motor elegido.
+Mira el motor indicado arriba en la GUI o la TUI. `podbag ps` consulta el motor Podbag. Cuando la aplicación está conectada a Docker u otro motor, muestra los recursos de ese motor. Ejecuta `podbag engine status` para ver el motor elegido. Ejecuta `podbag info` para ver la versión del motor Podbag, el número de contenedores e imágenes y el almacenamiento.
 
-El comando `docker` tiene su propio destino. Consúltalo con `podbag system docker status`. La [guía de la CLI](/docs/cli/#docker) explica cómo cambiarlo y restaurarlo.
+El comando `docker` tiene su propio destino. Consúltalo con `podbag system docker status`. La [guía de la CLI](/docs/cli/#docker) explica cómo cambiarlo y restaurarlo. `podbag compose` ejecuta Docker Compose con Podbag sin cambiar ese destino.
 
 ## Siguientes pasos {#next}
 

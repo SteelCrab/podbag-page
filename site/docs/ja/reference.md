@@ -1,8 +1,12 @@
-Podbag 0.4.0 のエンジン設定と互換性をまとめます。API の全項目と追加の使用例は[英語の完全版](https://podbag.dev/docs/reference/)で確認できます。
+Podbag 0.5.0 のエンジン設定と互換性をまとめます。API の全項目と追加の使用例は[英語の完全版](https://podbag.dev/docs/reference/)で確認できます。
 
 ## コマンドを探す {#commands}
 
 [CLI ガイド](/docs/cli/)に公開コマンドと主なオプションがあります。詳細はインストールしたバージョンの `podbag <command> --help` を参照します。VM の操作は `podbag vm --help` に表示されます。
+
+## コーディング作業用サンドボックス {#coding-task-sandboxes}
+
+`podbag sandbox create --name <name> --image <image> --workspace <dir>` は、ディレクトリを新しいコンテナの `/workspace` にコピーします。作業ごとにサンドボックスを一つ作ります。`podbag sandbox exec <name> -- <command>` はそこでコマンドを実行し、その終了コードを返します。`--network` を付けない限り、サンドボックスにはネットワークがありません。既定ではすべてのケーパビリティを外し、CPU 1 個、メモリ 1 GiB、プロセス 256 個を割り当てます。コピーには隠しファイルも含まれるため、秘密の情報はディレクトリの外に置きます。`sandbox stop` はファイルを残します。`sandbox export` はファイルを tar アーカイブとして書き出します。`sandbox rm` はサンドボックスを削除します。元のディレクトリは変わりません。
 
 ## コンテナの実行方式 {#how-containers-run}
 
@@ -32,7 +36,7 @@ Linux と macOS でローカル Podbag を選び、設定のレジストリプ�
 
 ## 診断 {#checks}
 
-`podbag check` はホストがコンテナを実行できるか確認します。`podbag check-image <image>` は CPU や C ライブラリが合わないプログラムを調べます。壊れたファイルを使う未使用イメージは `system verify --fix` で削除し、取得または読み込みをやり直します。
+`podbag info` は、エンジンのバージョン、状態別のコンテナ数、イメージ数、ストレージ、システムリソースを表示します。`podbag info --json` は同じ内容を Docker API の `GET /info` と同じ形式で出力します。`podbag check` はホストがコンテナを実行できるか確認します。`podbag check-image <image>` は CPU や C ライブラリが合わないプログラムを調べます。壊れたファイルを使う未使用イメージは `system verify --fix` で削除し、取得または読み込みをやり直します。
 
 ## ボリュームとドライバー {#volumes}
 
@@ -42,7 +46,7 @@ Linux と macOS でローカル Podbag を選び、設定のレジストリプ�
 
 ## リソース制限とセキュリティ {#limits-and-security}
 
-`--memory`、`--cpus`、`--pids-limit` は Linux cgroup で制限します。root 権限なしでは systemd ユーザーセッションの委譲が必要です。`--read-only`、`--cap-drop`、`--security-opt no-new-privileges` で権限を制限できます。`--privileged` は隔離を緩めるため、必要なコンテナにだけ使います。デバイスと GPU には Linux の root 権限と対応ドライバーが必要です。
+`--memory`、`--cpus`、`--pids-limit` は Linux cgroup で制限します。root 権限なしでは systemd ユーザーセッションの委譲が必要です。`--read-only`、`--cap-drop`、`--security-opt no-new-privileges` で権限を制限できます。`--privileged` は隔離を緩めるため、必要なコンテナにだけ使います。デバイスと GPU には Linux の root 権限と対応ドライバーが必要です。`--device-cgroup-rule 'c 189:* rmw'` は種類と番号でデバイスを許可します。たとえば後から接続する USB デバイスに使います。root で動く Linux エンジンが必要です。
 
 ## 実行中のコンテナの確認と変更 {#watch-and-change-containers}
 
@@ -60,7 +64,7 @@ Linux と macOS でローカル Podbag を選び、設定のレジストリプ�
 
 `podbag system service` が Unix ソケットで API 1.47 を提供します。1.24 以降のクライアントをサポートします。接続がない場合、標準ではサービスだけが 60 秒で終了します。`--timeout 0` で無効にできます。`system docker use` で Docker コンテキストを切り替え、`system docker restore` で戻します。`DOCKER_HOST` が優先します。Windows の Docker CLI からは WSL エンジンのソケットに接続できません。
 
-Compose の基本的な操作、イメージ、コンテナ、ボリューム、ネットワークをサポートします。ファイルのコピーは `docker cp` を使います。Docker プラグイン、ホスト PID モード、ポート範囲には制限があります。
+Linux と macOS では、`podbag compose` が Docker コンテキストを変えずに Podbag のソケットに対して Docker Compose を実行します。先に Docker CLI と Compose プラグインを入れます。`up`、`down`、`ps`、`logs`、`exec`、`run`、`build` が使え、プロジェクトのネットワーク、ボリューム、ヘルスチェック、再起動ポリシーも動きます。ファイルのコピーは `docker cp` を使います。Docker プラグイン、ホスト PID モード、ポート範囲には制限があります。デプロイの前に、実際の Compose ファイルが使う機能を確認します。
 
 ### buildx {#buildx}
 
@@ -76,7 +80,7 @@ Compose の基本的な操作、イメージ、コンテナ、ボリューム、
 
 ### ローカル開発クラスター {#local-development-cluster}
 
-ホストに `kind`、`kubectl`、Docker CLI を入れます。Desktop の **ローカルクラスター** でノード数とタグを選びます。API はループバックで待ち受け、専用 kubeconfig を使います。macOS では Podbag VM も使用できます。Windows は別のローカル Docker エンジンを使います。初期化や削除でデータが消えます。
+Desktop のパッケージには Kind が含まれます。ホストに `kubectl` を入れ、macOS では Docker CLI も入れます。Desktop では **Kubernetes** を開き、**クラスターを追加** を選びます。TUI では `F6` を押します。CLI では `podbag kube create` を実行します。Kubernetes のバージョンとノード数を選びます。API はループバックで待ち受け、Podbag が専用の kubeconfig を管理します。macOS では Podbag VM が既定のエンジンです。**Pod ランタイム** の既定は containerd です。**Podbag（試験的）** は `podbag cri serve` で Pod を実行します。macOS では Podbag VM、Linux では root で動く Podbag エンジンが必要です。作成のたびに約 560 MB のシステムイメージをダウンロードします。リセットや削除でクラスターのデータが消えます。
 
 ### イメージのセキュリティ分析 {#image-security-analysis}
 
@@ -92,15 +96,15 @@ Ollama を入れてモデルページでランナーを開始します。モデ�
 
 ## Swarm モード {#swarm-mode}
 
-`docker swarm init` と `docker service` で単一マネージャーのサービスを管理します。`podbag swarm worker-add` で信頼する Linux ワーカーを SSH 登録できます。root では公開ポートを複数レプリカに振り分け、root 権限なしでは最初のタスクに送ります。複数マネージャー、ワーカー障害時のフェイルオーバー、複数ワーカーにまたがるローリング更新には制限があります。
+`podbag swarm init` でマネージャーを作成します。`podbag service create` と `podbag service scale` はレプリカをコンテナとして実行します。Podbag と Docker Engine のノードは、同じ Swarm にマネージャーまたはワーカーとして参加できます。ワーカーが止まると、そのタスクはほかのノードで開始します。残りは `podbag node`、`podbag stack`、`podbag secret`、`podbag config` で管理します。ホストをまたぐサービスネットワークとイングレスルーティングメッシュには、root で動く Linux ノードが必要です。`podbag swarm worker-add` で SSH を使って Linux ワーカーを登録することもできます。
 
 ## Kubernetes ノードランタイム {#kubernetes}
 
-root Linux で `podbag cri serve` を起動し、kubelet を CRI Unix ソケットに接続します。CNI が Pod ネットワークを構成します。Pod やコンテナの起動と停止、`kubectl logs`、`exec`、プローブ、統計に対応します。Pod のユーザー名前空間、一部のセキュリティプロファイル、双方向マウント伝播には制限があります。
+root Linux で `podbag cri serve` を起動し、kubelet を CRI Unix ソケットに接続します。CNI が Pod ネットワークを構成します。Pod やコンテナのライフサイクル、`kubectl logs`、`exec`、`attach -it`、ヘルスチェック、統計に対応します。`hostUsers: false` の Pod は、Linux 6.15 以降で専用のユーザー名前空間を使います。seccomp、AppArmor、SELinux のプロファイル、`Bidirectional` マウント、イメージボリューム、runc や crun などの RuntimeClass ハンドラー、CRIU のチェックポイントも動きます。一部の Pod のチェックポイントと OCI チェックポイントイメージには対応していません。
 
 ## macOS の Linux VM {#macos}
 
-Apple silicon は `linux/arm64`、Intel は `linux/amd64` のイメージを使います。`podbag vm start`、`stop`、`restart`、`status` で操作します。`vm set` で CPU、メモリ、待機時間、共有フォルダーを設定します。`vm storage` でディスクを確認し、`grow` と `move` で拡張または移動します。
+Apple silicon は `linux/arm64`、Intel は `linux/amd64` のイメージを使います。`podbag vm start`、`stop`、`restart`、`status` で操作します。`vm set` で CPU、メモリ、待機時間、共有フォルダーを設定します。`vm storage` でディスクを確認し、`grow` と `move` で拡張または移動します。最後のコンテナが終わって 60 秒後に VM の電源が切れます。そのとき Podbag Desktop と TUI には **スリープモード** と表示され、次のコンテナコマンドで VM がまた起動します。Docker Desktop のようにイベントを監視するだけのアプリでは、VM は起動したままになりません。
 
 ### 同期フォルダー {#synchronized-shares}
 

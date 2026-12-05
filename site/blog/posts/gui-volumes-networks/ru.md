@@ -5,7 +5,7 @@ author: team
 categories: [how-to]
 tags: [desktop, gui, volumes, networks]
 summary: "Создавайте, проверяйте и удаляйте тома, смотрите сети и их подсети и очищайте те, которые не использует ни один контейнер."
-image: gui-volumes-en.png
+image: gui-volumes-ru.png
 image_alt: "Список «Тома» в Podbag Desktop"
 outline: "В этом руководстве"
 draft: false
@@ -19,7 +19,7 @@ draft: false
 
 Откройте **Тома**. Список показывает имя, драйвер и время создания каждого тома.
 
-![Список «Тома» в Podbag Desktop](gui-volumes-en.png)
+![Список «Тома» в Podbag Desktop](gui-volumes-ru.png)
 
 Нажмите на том, чтобы увидеть его путь в движке.
 
@@ -29,7 +29,7 @@ draft: false
 2. Введите имя, например `uploads`.
 3. Нажмите **Создать том**.
 
-![Окно «Создать том» с именем uploads](gui-create-volume-en.png)
+![Окно «Создать том» с именем uploads](gui-create-volume-ru.png)
 
 Новый том появится в списке.
 
@@ -42,7 +42,7 @@ draft: false
 
 Откройте **Сети**. Список показывает имя, драйвер, подсеть и ID каждой сети. `bridge`, `host` и `none` встроены. У них нет кнопки **Удалить**.
 
-![Список «Сети» в Podbag Desktop](gui-networks-en.png)
+![Список «Сети» в Podbag Desktop](gui-networks-ru.png)
 
 Нажмите на сеть, чтобы увидеть её подсеть, шлюз и область действия.
 

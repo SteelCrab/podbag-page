@@ -1,4 +1,4 @@
-Dùng Podbag Desktop để quản lý container, image, volume, mạng và Kubernetes. Hướng dẫn này dùng Podbag 0.4.0.
+Dùng Podbag Desktop để quản lý container, image, volume, mạng và Kubernetes. Hướng dẫn này dùng Podbag 0.5.0.
 
 ![Danh sách container, engine và thanh bên trong Podbag Desktop](/home/desktop-vi-light.png)
 
@@ -7,7 +7,8 @@ Dùng Podbag Desktop để quản lý container, image, volume, mạng và Kuber
 - Mở trang từ thanh bên. Mỗi danh sách có ô tìm kiếm và nút làm mới. Dùng nút quay lại hoặc tiến tới để duyệt lịch sử. Nhấn `Command+K` trên macOS hoặc `Ctrl+K` trên Linux và Windows để vào ô tìm kiếm.
 - Kéo cạnh thanh bên để đổi độ rộng. Bấm đúp vào cạnh để khôi phục độ rộng mặc định. Thu gọn hoặc mở rộng bằng nút trên thanh công cụ, `Control+Command+S` trên macOS hoặc `Ctrl+B` trên Linux và Windows.
 - Trong **Cài đặt → Engine**, chọn Podbag, Docker, Podman, Kiri, Docker context hoặc socket. TUI dùng chung lựa chọn đã lưu. Thao tác khả dụng tùy thuộc engine.
-- Từ khay hệ thống hoặc thanh menu trên macOS, mở cửa sổ và xem trạng thái engine cùng số container đang chạy. Khi đóng cửa sổ, ứng dụng ngừng hỏi engine. Chọn thoát để đóng hẳn ứng dụng. Thanh trạng thái hiển thị phiên bản, cập nhật và lệnh terminal. Mở Cài đặt bằng `Command+,` hoặc `Ctrl+,`.
+- Từ khay hệ thống hoặc thanh menu trên macOS, mở cửa sổ và xem trạng thái engine cùng số container đang chạy. Trên macOS, mục này cũng bật hoặc tắt VM. Khi đóng cửa sổ, ứng dụng ngừng hỏi engine. Chọn thoát để đóng hẳn ứng dụng. Thanh trạng thái hiển thị phiên bản, cập nhật và lệnh terminal. Mở Cài đặt bằng `Command+,` hoặc `Ctrl+,`.
+- Trên macOS, VM tự tắt khi nhàn rỗi. Khi đó, thanh bên, khay hệ thống và thanh trạng thái hiển thị **Chế độ ngủ**. Lệnh container tiếp theo sẽ bật lại VM. Bạn cũng có thể chọn **Bật VM**.
 
 ## Chạy và quản lý container {#containers}
 
@@ -23,7 +24,9 @@ Từ danh sách, khởi động, dừng, khởi động lại hoặc xóa contai
 - Mở **Image → Tải image**. Dùng `Command+Shift+P` trên macOS hoặc `Ctrl+Shift+P` trên Linux và Windows. Nếu engine hỗ trợ tìm kiếm Docker Hub, chọn kết quả và tag. Cũng có thể nhập tham chiếu đầy đủ như `ghcr.io/owner/app:1` hoặc chọn registry đã định sẵn.
 - Chọn **Đăng nhập** rồi nhập tài khoản và mật khẩu hoặc token. Với ECR, Google Artifact Registry và ACR, dùng lệnh đăng nhập được hiển thị. Với registry riêng, nhập máy chủ và cổng nếu cần.
 - Khi Podbag là engine hiện tại, chọn **Nhập từ Docker** để sao chép image có tag từ Docker cục bộ.
+- **Image** hiển thị mỗi image một lần. Tên repository và tag nằm ở hai cột riêng. Tìm kiếm khớp với tên, tag, ID image và digest.
 - Mở image để xem chi tiết, kích thước và trạng thái nén. Chạy container từ image hoặc xóa image. Thiết lập nén tự động trong **Cài đặt → Engine**.
+- Với Podbag, mở một image rồi chọn **Tệp**. Chọn một tệp để xem kích thước, các image dùng chung tệp đó và lớp đã thêm tệp. Chọn **Các lớp** để xem mỗi lớp đã thêm hoặc sửa những tệp nào.
 - Cài Trivy rồi chọn **Bảo mật → Quét ảnh** trong chi tiết image để xem gói và lỗ hổng. Lần quét đầu tiên và lúc cập nhật cơ sở dữ liệu cần mạng. [Chi tiết quét image](/docs/reference/#image-security-analysis)
 
 ## Volume và mạng {#storage}
@@ -34,15 +37,19 @@ Từ danh sách, khởi động, dừng, khởi động lại hoặc xóa contai
 
 ## Kubernetes và di chuyển {#kubernetes}
 
-Cài `kubectl` trên máy. Trong **Kubernetes**, chọn context và namespace, rồi xem Pod, Service, Deployment và PVC. Mở tài nguyên để xem JSON. OpenShift còn hiển thị Route.
+1. Cài `kubectl` trên máy. Mở **Kubernetes** để xem **Cụm**: cụm cục bộ và các context trong kubeconfig. **Trạng thái** hiển thị **Đã kết nối** hoặc **Không kết nối được**.
+2. Chọn một cụm và namespace, rồi xem Pod, Service, Deployment hoặc PVC. Mở tài nguyên để xem JSON. OpenShift còn hiển thị Route. Chọn **Kubernetes** ở thanh bên để quay lại danh sách cụm.
+3. Chọn **Thêm cụm** để mở **Cài đặt Kubernetes cục bộ**. Các gói Desktop có sẵn Kind. Trên macOS, cài thêm Docker CLI. Chọn engine, phiên bản Kubernetes và số nút, rồi chọn **Tạo cụm**. Bạn có thể đóng hộp thoại trong khi cụm đang được tạo. [Điều kiện theo nền tảng](/docs/reference/#local-development-cluster)
+4. Khi đã có cụm cục bộ, nút này có tên **Quản lý cụm cục bộ**. Đặt lại hoặc xóa cụm sẽ xóa các ứng dụng đang chạy và dữ liệu trong cụm.
 
-Cài `kind`, `kubectl` và Docker CLI để tạo **Cụm cục bộ**. Đặt lại hoặc xóa cụm sẽ xóa các ứng dụng đang chạy và dữ liệu trong cụm. [Điều kiện theo nền tảng](/docs/reference/#local-development-cluster)
+Trong **Runtime của pod**, containerd là mặc định. **Podbag (thử nghiệm)** để Podbag chạy pod bằng `podbag cri serve`. Tùy chọn này cần VM Podbag trên macOS hoặc engine Podbag chạy bằng root trên Linux. Mỗi lần tạo sẽ tải các image hệ thống (khoảng 560 MB).
 
 Trong **Di chuyển**, chọn engine hoặc Kubernetes. Chọn nguồn, tài nguyên và đích. Sau khi sao chép, kiểm tra kết quả xác minh đích. Giữa các engine có thể sao chép image, volume và container đã dừng. Giữa các cụm có thể sao chép Pod độc lập, Service, Deployment và PVC kiểu hệ thống tệp. Kiểm tra đích có tài nguyên trùng tên hay chưa. [Giới hạn di chuyển](/docs/reference/#migrate-between-engines-or-kubernetes-clusters)
 
 ## Training, mô hình và tiện ích mở rộng {#tools}
 
 - Trong **Training**, chọn bài thực hành. Container và volume của bài nằm trong không gian riêng. Làm từng bước rồi kiểm tra kết quả. [Thực hành trên Desktop](/training/gui/)
+- Tìm trong **Training** theo tiêu đề mô-đun, tên bước hoặc lệnh như `podbag logs`. Khi một phiên thực hành đang chạy, thanh bên hiển thị **Đang thực hiện** bên cạnh **Training**. **Container thực hành** và **Volume thực hành** nằm bên dưới mục này.
 - Để dùng **Mô hình**, cài Ollama rồi chọn **Khởi động trình chạy**. Nhập tên mô hình và tải xuống. Dùng biểu mẫu để tạo văn bản. Dỡ mô hình để giải phóng bộ nhớ. Dừng trình chạy sẽ kết thúc công việc đang chạy. [Mô hình cục bộ](/docs/reference/#local-models)
 - Vào **Tiện ích mở rộng → Cài tệp kê khai** và chọn tệp JSON của Podbag. Có thể bật, tắt hoặc xóa tiện ích đã cài. Tiện ích cần quyền riêng để hiện số lượng tài nguyên engine. [Ví dụ tệp kê khai](/docs/reference/#desktop-extensions)
 
@@ -54,7 +61,7 @@ Trong **Di chuyển**, chọn engine hoặc Kubernetes. Chọn nguồn, tài ngu
 | Khởi động và thông báo | Mở ứng dụng khi đăng nhập. Hiện hoặc ẩn thông báo thường. Lỗi luôn hiển thị. |
 | Cấu hình engine | Đọc và sửa `config.toml` cục bộ. Xác thực bản nháp hoặc xác thực rồi lưu. |
 | Proxy registry | Thiết lập nơi chuyển tiếp yêu cầu registry. [Chi tiết proxy](/docs/reference/#registry-proxies) |
-| Linux VM | Trên macOS, chạy, dừng, khởi động lại VM và đặt CPU, bộ nhớ, thời gian chờ, thư mục chia sẻ và đĩa. Trên Windows, xem, chạy hoặc dừng WSL. [Chi tiết VM](/docs/reference/#macos) |
+| Linux VM | Trên macOS, chạy, dừng, khởi động lại VM và đặt CPU, bộ nhớ, thời gian chờ, thư mục chia sẻ và đĩa. Sau khi VM tự tắt vì nhàn rỗi, trạng thái là **Chế độ ngủ**. Trên Windows, xem, chạy hoặc dừng WSL. [Chi tiết VM](/docs/reference/#macos) |
 | Thư mục đồng bộ | Trên macOS, đồng bộ thư mục giữa máy và VM. Thêm thư mục hoặc đồng bộ ngay. [Chi tiết đồng bộ](/docs/reference/#synchronized-shares) |
 | Giới thiệu và cập nhật | Xem phiên bản ứng dụng và CLI. Có thể cập nhật từ Cài đặt nếu đã cài ứng dụng bằng gói phát hành. |
 | Lệnh terminal | Dùng `podbag` đi kèm trong terminal. Xem đường dẫn của CLI được cài riêng. |

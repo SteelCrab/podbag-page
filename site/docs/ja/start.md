@@ -1,4 +1,4 @@
-このガイドは Podbag 0.4.0 に対応しています。まずコンテナを一つ実行して、停止してみましょう。
+このガイドは Podbag 0.5.0 に対応しています。まずコンテナを一つ実行して、停止してみましょう。
 
 ## 操作方法を選ぶ {#choose}
 
@@ -6,7 +6,7 @@
 |---|---|---|
 | [デスクトップ (GUI)](/docs/gui/) | Podbag のウィンドウ | ボタンやフォームでコンテナを管理します。 |
 | [コマンドライン (CLI)](/docs/cli/) | システムのターミナル | コマンドを実行し、作業を自動化します。 |
-| [ターミナル UI (TUI)](/docs/tui/) | `podbag tui` | ターミナルで一覧を開き、キーボードやマウスで操作します。 |
+| [ターミナル UI (TUI)](/docs/tui/) | `podbag tui` | キーボードやマウスでコンテナを実行・管理します。 |
 
 **イメージ**にはアプリの実行に必要なファイルが入っています。**コンテナ**はイメージから作る実行環境です。**ボリューム**のファイルはコンテナを削除しても残ります。**ネットワーク**を使うとコンテナ同士が通信できます。
 
@@ -22,6 +22,8 @@ Linux と macOS で CLI のみを入れるには、次のコマンドを実行�
 curl -fsSL https://podbag.dev/install.sh | sh
 podbag --version
 ```
+
+インストールスクリプトは Bash、Zsh、Fish の Tab 補完も設定します。Linux の Desktop パッケージと macOS の **設定 → ターミナルコマンド** でも設定されます。ほかのシェルでは `podbag completions --help` を実行します。
 
 ## 最初のコンテナを実行する {#first-container}
 
@@ -43,13 +45,13 @@ podbag stop podbag-web
 podbag rm podbag-web
 ```
 
-**TUI** では CLI の例の最初の行を実行してから `podbag tui` を開きます。`1` でコンテナ一覧を開き、`podbag-web` を選びます。`Enter` で詳細、`l` でログを開きます。`x` で停止、`d` で削除します。`?` でキー一覧が表示されます。
+**TUI** では `podbag tui` を開き、`R` で **コンテナを実行** を開きます。イメージに `nginx:alpine`、名前に `podbag-web` を入力します。**ポート** にホストのポート `8080` とコンテナのポート `80` を入力します。新しいコンテナはログの画面で開きます。`Esc` を押して `podbag-web` を選び、`Enter` で詳細を開きます。`x` で停止、`d` で削除します。`?` でキー一覧が表示されます。
 
 ## 同じリソースを表示する {#engine}
 
-GUI と TUI の上部で選択中のエンジンを確認します。`podbag ps` は Podbag エンジンを参照します。アプリで Docker など別のエンジンに接続している場合、そのエンジンのリソースが表示されます。`podbag engine status` でアプリの接続先を確認します。
+GUI と TUI の上部で選択中のエンジンを確認します。`podbag ps` は Podbag エンジンを参照します。アプリで Docker など別のエンジンに接続している場合、そのエンジンのリソースが表示されます。`podbag engine status` でアプリの接続先を確認します。`podbag info` では Podbag エンジンのバージョン、コンテナとイメージの数、ストレージを確認できます。
 
-`docker` コマンドの接続先は `podbag system docker status` で確認します。[CLI ガイド](/docs/cli/#docker)に切り替えと復元方法があります。
+`docker` コマンドの接続先は `podbag system docker status` で確認します。[CLI ガイド](/docs/cli/#docker)に切り替えと復元方法があります。`podbag compose` は、この接続先を変えずに Podbag で Docker Compose を実行します。
 
 ## 次に試すこと {#next}
 

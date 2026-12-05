@@ -1,4 +1,4 @@
-This guide describes the public commands in Podbag 0.4.0. Prefix the commands in the tables with `podbag`. Replace placeholders such as `<name>` with your own values. For all arguments and options, use the help in your installed version.
+This guide describes the public commands in Podbag 0.5.0. Prefix the commands in the tables with `podbag`. Replace placeholders such as `<name>` with your own values. For all arguments and options, use the help in your installed version.
 
 ```sh
 podbag --help
@@ -27,7 +27,7 @@ Put `run` and `create` options before the image name.
 | Name and launch mode | `--name`, `-d`, `-i`, `-t`, `--rm`, `--rootfs`. |
 | Command environment | `--entrypoint`, `-e`, `-w`, `-u`, `--hostname`. |
 | Files | Mount volumes or host paths with `-v`. Use `--tmpfs` for an in-memory filesystem or `--read-only` for a read-only root filesystem. |
-| Resources and permissions | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--gpus`. Check Linux root and driver requirements for devices and GPUs. |
+| Resources and permissions | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--device-cgroup-rule`, `--gpus`. Check Linux root and driver requirements for devices and GPUs. |
 | Networking | `-p`, `--network`, `--network-alias`, `--ip`, `--ip6`, `--add-host`, `--dns`, `--dns-search`, `--dns-option`. |
 | Restarts and health checks | `--restart`, `--health-cmd`, `--health-interval`, `--health-timeout`, `--health-retries`, `--health-start-period`, `--health-start-interval`, `--no-healthcheck`. |
 | Logging | Use `--log-driver` for `json-file`, `syslog`, or `journald`. Use `--log-opt` to set driver options and tags. |
@@ -76,15 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI, Compose, and buildx {#docker}
 
+On Linux and macOS, `compose` runs Docker Compose against the Podbag socket. It does not change the `docker` context. Install the Docker CLI and its Compose plugin first. On Linux, run `podbag system service --timeout 0` in another terminal or enable its systemd socket. On macOS, the Podbag VM provides the socket.
+
+```sh
+# Run Compose commands from a project with compose.yaml.
+podbag compose up -d
+podbag compose ps
+podbag compose down
+```
+
 `system service` serves the Docker Engine API on a Unix socket. Set the path with `--socket` and the idle time with `--timeout`. Use `--print-units` to generate systemd units for socket activation. On Linux, `--buildkit` enables the BuildKit build path. `system dial-stdio` connects standard input and output to the socket.
 
 ```sh
 podbag system docker status
 podbag system docker use
 docker ps
-# Run Compose commands from a project with compose.yaml.
-docker compose up -d
-docker compose down
 podbag system docker restore
 ```
 
@@ -109,27 +115,69 @@ podbag engine --target docker list container
 podbag migrate --from docker --to podbag image alpine:latest
 ```
 
-## Kubernetes, Swarm, Training, and preferences {#tools}
+## Coding task sandboxes {#sandbox}
+
+`sandbox` runs commands in a container with its own copy of a workspace. Create one sandbox for each task. The sandbox has no network unless you add `--network`. It drops all capabilities. The default limits are one CPU, 1 GiB of memory, and 256 processes.
 
 | Command | Action |
 |---|---|
+| `sandbox create` | Copy a directory into `/workspace` of a new sandbox. Set `--name`, `--image`, and `--workspace`. Change limits with `--cpus`, `--memory`, and `--pids-limit`. |
+| `sandbox exec` | Run a command in the workspace. Podbag returns its exit code. Use `--interactive` to pass standard input. |
+| `sandbox stop`, `sandbox start` | Stop a sandbox and keep its files, or start it again. |
+| `sandbox export`, `sandbox rm` | Write the workspace as a tar archive to standard output, or remove the sandbox. The source directory does not change. |
+
+```sh
+podbag sandbox create --name agent-tests --image node:22 --workspace .
+podbag sandbox exec agent-tests -- npm test
+podbag sandbox stop agent-tests
+podbag sandbox export agent-tests > agent-tests.tar
+podbag sandbox rm agent-tests
+```
+
+The workspace copy includes hidden files. Keep secrets outside the directory. [Sandbox details](/docs/reference/#coding-task-sandboxes)
+
+## Swarm {#swarm}
+
+| Command | Action |
+|---|---|
+| `swarm init`, `swarm join`, `swarm join-token`, `swarm leave` | Create a manager, join a Docker Engine or Podbag manager, show the worker or manager token, or leave. A manager needs `leave --force`. |
+| `swarm unlock`, `swarm unlock-key`, `swarm ca`, `swarm update` | Unlock a restarted manager, show or rotate keys and the CA, or update the cluster settings. |
+| `service`, `node`, `stack`, `secret`, `config` | Manage services and their tasks, nodes, stacks, secrets, and configs. Add `--help` to see the options. |
+| `swarm worker-add` | Enroll a Linux worker with a trusted SSH key and host key. |
+
+```sh
+podbag swarm init
+podbag service create --name web --replicas 1 nginx:alpine
+podbag service scale web=3
+podbag service ls
+podbag swarm leave --force
+```
+
+Cross-host service networks and the ingress routing mesh need rootful Linux nodes. [Swarm mode](/docs/reference/#swarm-mode)
+
+## Kubernetes, Training, and preferences {#tools}
+
+| Command | Action |
+|---|---|
+| `kube status`, `kube create`, `kube reset`, `kube delete` | Manage the local Kind cluster that Desktop and the TUI also use. `create --nodes` sets the node count. `create --runtime podbag` lets Podbag run the pods (experimental). Reset and delete erase the cluster's workloads and data. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Use `kubectl` to query contexts and resources. Copy standalone Pods, Services, Deployments, and filesystem PVCs. Use `--context`, `--namespace`, or `-A` with the supported queries to set scope. |
-| `cri serve` | Serve a CRI Unix socket for kubelet as root on Linux. Set the socket path, CNI configuration and binary paths, or cgroup driver. |
-| `swarm worker-add` | Enroll a Linux worker with a trusted SSH key and host key. Use the Docker CLI against the Podbag API to manage Swarm services. |
+| `cri serve` | Serve a CRI Unix socket for kubelet as root on Linux. Set the socket path, CNI configuration and binary paths, cgroup driver, or RuntimeClass handlers. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Sync the Training list, install a local module, start an isolated exercise, or remove a module and its progress. Use `start --tui` for a supported module's TUI track. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | Install, check, run, automate, or remove the volume and HTTP exercise. `run --input` reads JSON from a file or standard input. `session` reads one JSON action per line. |
 | `settings show`, `settings language`, `settings theme`, `settings sidebar` | Read dashboard preferences or change the language, theme, or TUI sidebar. |
 | `settings startup status`, `settings startup enable`, `settings startup disable` | Read or configure Desktop startup when you sign in. |
 | `settings registry list`, `settings registry show`, `settings registry host` | List registry presets and accounts, or set the host of a configurable preset. |
-| `tui` | Open the terminal dashboard. Use `--engine` or `--no-mouse` as needed. |
+| `tui` | Open the terminal dashboard. Use `--engine`, `--settings`, or `--no-mouse` as needed. |
 
-[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [TUI shortcuts](/docs/tui/#keys)
+[Local cluster](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [TUI shortcuts](/docs/tui/#keys)
 
 ## Diagnostics, storage, updates, and VM {#system}
 
 | Command | Action |
 |---|---|
+| `info` | Show the engine version, container counts by state, image count, storage, and system resources. `info --json` prints the Docker-compatible report. |
 | `check`, `check-image` | Check host requirements or inspect programs in an image for CPU and C library compatibility. Use `check --apparmor-profile` on Linux to print a profile. |
+| `completions` | Print Tab completion rules for a shell, such as `bash`, `zsh`, `fish`, or `powershell`. |
 | `system df`, `system prune`, `system verify` | Show disk usage, remove unused images, or check stored file hashes. `verify --fix` removes unused images that use damaged files. Pull or load them again afterward. |
 | `system compression`, `system compress`, `system decompress` | Read or change the automatic compression mode, compress unused images, or decompress before the next run. Set the idle age with `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Read `config.toml` as JSON, validate configuration from standard input, or save a validated edit. |

@@ -50,7 +50,7 @@ Lumalabas ang **I-pause**, **Ituloy** at **Palitan ang pangalan** kapag kaya ng 
 
 I-click ang row. May tatlong tab ang mga detalye.
 
-- **Impormasyon:** ang ID, ang image, ang command, ang status, ang mga port at kung kailan ginawa ang container.
+- **Impormasyon:** ang ID, ang image, ang command, ang status, ang mga port at kung kailan ginawa ang container. Kapag kaya ng engine, nasa ibaba ang mga proseso nito.
 - **Mga log:** ang output ng container. Kapag naka-on ang **Sundan**, lumalabas ang mga bagong linya sa ibaba.
 - **Buong data:** lahat ng alam ng engine tungkol sa container, bilang JSON.
 

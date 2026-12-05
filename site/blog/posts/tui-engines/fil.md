@@ -38,13 +38,13 @@ Pindutin ang `E`. Lilipat ang TUI mula podbag papuntang Docker, o mula Docker pa
 2. Piliin ang **Engine**, saka ang **Kumonekta**.
 3. Piliin ang engine. Humihingi ng path ng socket ang **Pasadyang Unix socket…**.
 
-![Ang listahan ng engine ng podbag tui: podbag, docker, podman, kiri, isang Docker context at isang pasadyang Unix socket](tui-engine-fil.png)
+![Ang listahan ng engine ng podbag tui: podbag, docker, podman, kiri, ang mga Docker context at isang pasadyang Unix socket](tui-engine-fil.png)
 
 Ipinapakita ng **Mga setting → Engine → Mga detalye** ang bersyon ng engine.
 
 ## Ituro ang command na docker sa podbag
 
-Kapag naka-install ang command na `docker`, ipinapakita ng itaas na linya kung saan ito pumupunta, halimbawa `docker → Docker Desktop`. Pindutin ang `D` para ituro ito sa podbag. Nagtatanong muna ang TUI. Pindutin ulit ang `D` para ibalik ito.
+Kapag naka-install ang command na `docker`, ipinapakita ng itaas na linya kung saan ito pumupunta, halimbawa `docker → Docker Desktop`. Pindutin ang `D` para ituro ito sa podbag, o i-click ang `docker → …`. Nagtatanong muna ang TUI. Pindutin ulit ang `D` para ibalik ito.
 
 ## Kopyahin sa ibang engine
 

@@ -1,4 +1,4 @@
-This guide is based on Podbag 0.4.0. Start by running and stopping one container.
+This guide is based on Podbag 0.5.0. Start by running and stopping one container.
 
 ## Choose an interface {#choose}
 
@@ -6,7 +6,7 @@ This guide is based on Podbag 0.4.0. Start by running and stopping one container
 |---|---|---|
 | [Desktop app (GUI)](/docs/gui/) | Podbag window | Manage containers with buttons and forms. |
 | [Command line (CLI)](/docs/cli/) | Your system terminal | Run commands and automate repeated work. |
-| [Terminal UI (TUI)](/docs/tui/) | `podbag tui` | Browse and manage resources with the keyboard or mouse. |
+| [Terminal UI (TUI)](/docs/tui/) | `podbag tui` | Run and manage containers with the keyboard or mouse. |
 
 An **image** contains files needed to run an app. A **container** is an environment created from the image. A **volume** keeps files after you remove a container. A **network** lets containers communicate.
 
@@ -22,6 +22,8 @@ For the CLI alone on Linux or macOS, run these commands. If you installed the ap
 curl -fsSL https://podbag.dev/install.sh | sh
 podbag --version
 ```
+
+The install script also sets up Tab completion for Bash, Zsh, and Fish. So do the Linux Desktop packages and **Settings → Terminal command** on macOS. For another shell, run `podbag completions --help`.
 
 ## Run your first container {#first-container}
 
@@ -43,13 +45,13 @@ podbag stop podbag-web
 podbag rm podbag-web
 ```
 
-For the **TUI**, run the first line of the CLI example and open `podbag tui`. Press `1` to open Containers. Select `podbag-web`. Press `Enter` for details or `l` for logs. Press `x` to stop and `d` to remove the container. Press `?` for the keys.
+In the **TUI**, open `podbag tui` and press `R` to open **Run container**. Enter `nginx:alpine` for the image and `podbag-web` for the name. Under **Ports**, enter host port `8080` and container port `80`. The new container opens in its logs. Press `Esc`, select `podbag-web`, and press `Enter` for details. Press `x` to stop and `d` to remove the container. Press `?` for the keys.
 
 ## Find the same resources in each interface {#engine}
 
-Check the selected engine at the top of the GUI or TUI. `podbag ps` queries the Podbag engine. If the app is connected to Docker or another engine, it shows resources on that engine. Run `podbag engine status` to check the selected engine.
+Check the selected engine at the top of the GUI or TUI. `podbag ps` queries the Podbag engine. If the app is connected to Docker or another engine, it shows resources on that engine. Run `podbag engine status` to check the selected engine. Run `podbag info` to see the Podbag engine's version, container and image counts, and storage.
 
-The `docker` command has its own target. Run `podbag system docker status` to check it. The [command-line guide](/docs/cli/#docker) explains how to switch and restore it.
+The `docker` command has its own target. Run `podbag system docker status` to check it. The [command-line guide](/docs/cli/#docker) explains how to switch and restore it. `podbag compose` runs Docker Compose against Podbag without changing that target.
 
 ## Next steps {#next}
 

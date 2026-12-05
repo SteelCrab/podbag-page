@@ -23,7 +23,7 @@ Nhấn `3`. Danh sách Volume hiện tên, driver và ngày tạo của mỗi vo
 
 ## Tạo volume
 
-1. Trong danh sách Volume, nhấn `v`. Menu Thao tác (`a`) cũng có mục **Tạo ổ đĩa**.
+1. Trong danh sách Volume, nhấn `v` hoặc bấm **Tạo ổ đĩa**. Menu Thao tác (`a`) cũng có mục **Tạo ổ đĩa**.
 2. Gõ tên, ví dụ `uploads`.
 3. Nhấn `Enter`.
 
@@ -42,7 +42,7 @@ Nhấn `4`. Danh sách Mạng hiện tên, driver, mạng con (subnet) và ID c�
 
 ![Danh sách Mạng của podbag tui](tui-networks-vi.png)
 
-Các mạng `bridge`, `host` và `none` có sẵn trong engine. Chúng có màu xám, và bạn không thể xóa chúng.
+Các mạng `bridge`, `host` và `none` có sẵn trong engine. Bạn không thể xóa chúng.
 
 ## Xóa mạng
 

@@ -23,7 +23,7 @@ draft: false
 
 ## 创建卷
 
-1. 在卷列表中按 `v`。操作菜单（`a`）中的**创建卷**也可以。
+1. 在卷列表中按 `v`，或点击 **创建卷**。操作菜单（`a`）中的**创建卷**也可以。
 2. 输入名称，例如 `uploads`。
 3. 按 `Enter`。
 
@@ -42,7 +42,7 @@ draft: false
 
 ![podbag tui 的网络列表](tui-networks-zh-CN.png)
 
-`bridge`、`host` 和 `none` 是引擎自带的网络。它们显示为灰色，不能删除。
+`bridge`、`host` 和 `none` 是引擎自带的网络。你不能删除它们。
 
 ## 删除网络
 

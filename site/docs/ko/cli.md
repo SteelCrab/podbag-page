@@ -1,4 +1,4 @@
-Podbag 0.4.0의 공개 명령을 작업별로 설명합니다. 표의 명령 앞에는 `podbag`을 붙입니다. `<이름>` 같은 표시는 내가 사용하는 이름으로 바꿉니다. 인수와 옵션의 전체 목록은 설치한 버전의 도움말에서 확인합니다.
+Podbag 0.5.0의 공개 명령을 작업별로 설명합니다. 표의 명령 앞에는 `podbag`을 붙입니다. `<이름>` 같은 표시는 내가 사용하는 이름으로 바꿉니다. 인수와 옵션의 전체 목록은 설치한 버전의 도움말에서 확인합니다.
 
 ```sh
 podbag --help
@@ -27,7 +27,7 @@ podbag vm --help
 | 이름·실행 방식 | `--name`, `-d`, `-i`, `-t`, `--rm`, `--rootfs`. |
 | 명령 환경 | `--entrypoint`, `-e`, `-w`, `-u`, `--hostname`. |
 | 파일 | `-v`로 볼륨이나 호스트 경로를 연결합니다. `--tmpfs`는 메모리 파일시스템입니다. `--read-only`는 컨테이너의 루트 파일시스템을 읽기 전용으로 엽니다. |
-| 리소스와 권한 | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--gpus`. 장치와 GPU는 Linux의 root 권한과 필요한 드라이버를 확인합니다. |
+| 리소스와 권한 | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--device-cgroup-rule`, `--gpus`. 장치와 GPU는 Linux의 root 권한과 필요한 드라이버를 확인합니다. |
 | 네트워크 | `-p`, `--network`, `--network-alias`, `--ip`, `--ip6`, `--add-host`, `--dns`, `--dns-search`, `--dns-option`. |
 | 재시작과 상태 검사 | `--restart`, `--health-cmd`, `--health-interval`, `--health-timeout`, `--health-retries`, `--health-start-period`, `--health-start-interval`, `--no-healthcheck`. |
 | 로그 | `--log-driver`는 `json-file`, `syslog`, `journald`를 선택합니다. `--log-opt`에 전달 방식과 태그를 지정합니다. |
@@ -76,15 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI, Compose, buildx {#docker}
 
+Linux와 macOS에서 `compose`는 Podbag 소켓으로 Docker Compose를 실행합니다. `docker` 컨텍스트는 바꾸지 않습니다. 먼저 Docker CLI와 Compose 플러그인을 설치합니다. Linux에서는 다른 터미널에서 `podbag system service --timeout 0`을 실행하거나 systemd 소켓을 켭니다. macOS에서는 Podbag VM이 소켓을 제공합니다.
+
+```sh
+# compose.yaml이 있는 프로젝트에서 실행합니다.
+podbag compose up -d
+podbag compose ps
+podbag compose down
+```
+
 `system service`는 Unix 소켓에서 Docker Engine API를 엽니다. `--socket`과 `--timeout`으로 위치와 유휴 종료 시간을 지정합니다. `--print-units`는 소켓으로 시작할 systemd 유닛을 출력합니다. `--buildkit`은 Linux에서 BuildKit 빌드 경로를 활성화합니다. `system dial-stdio`는 표준 입출력을 Docker API 소켓에 연결합니다.
 
 ```sh
 podbag system docker status
 podbag system docker use
 docker ps
-# compose.yaml이 있는 프로젝트에서 실행합니다.
-docker compose up -d
-docker compose down
 podbag system docker restore
 ```
 
@@ -109,27 +115,69 @@ podbag engine --target docker list container
 podbag migrate --from docker --to podbag image alpine:latest
 ```
 
-## Kubernetes, Swarm, 실습, 화면 설정 {#tools}
+## 코딩 작업 샌드박스 {#sandbox}
+
+`sandbox`는 작업 공간의 별도 복사본이 있는 컨테이너에서 명령을 실행합니다. 작업마다 샌드박스를 하나씩 만듭니다. `--network`를 추가하지 않으면 샌드박스에는 네트워크가 없습니다. 모든 권한(capability)을 제거합니다. 기본 제한은 CPU 1개, 메모리 1 GiB, 프로세스 256개입니다.
 
 | 명령 | 동작 |
 |---|---|
+| `sandbox create` | 폴더를 새 샌드박스의 `/workspace`로 복사합니다. `--name`, `--image`, `--workspace`를 지정합니다. 제한은 `--cpus`, `--memory`, `--pids-limit`으로 바꿉니다. |
+| `sandbox exec` | 작업 공간에서 명령을 실행합니다. Podbag은 그 명령의 종료 코드를 돌려줍니다. 표준 입력을 전달하려면 `--interactive`를 사용합니다. |
+| `sandbox stop`, `sandbox start` | 파일을 유지한 채 샌드박스를 중지하거나 다시 시작합니다. |
+| `sandbox export`, `sandbox rm` | 작업 공간을 tar 아카이브로 표준 출력에 씁니다. 또는 샌드박스를 제거합니다. 원본 폴더는 바뀌지 않습니다. |
+
+```sh
+podbag sandbox create --name agent-tests --image node:22 --workspace .
+podbag sandbox exec agent-tests -- npm test
+podbag sandbox stop agent-tests
+podbag sandbox export agent-tests > agent-tests.tar
+podbag sandbox rm agent-tests
+```
+
+작업 공간 복사본에는 숨김 파일도 들어갑니다. 비밀 정보는 이 폴더 밖에 둡니다. [샌드박스 정보](/docs/reference/#coding-task-sandboxes)
+
+## Swarm {#swarm}
+
+| 명령 | 동작 |
+|---|---|
+| `swarm init`, `swarm join`, `swarm join-token`, `swarm leave` | 매니저를 만들거나 Docker Engine 또는 Podbag 매니저에 참여합니다. 워커나 매니저 토큰을 보거나 Swarm에서 나갑니다. 매니저는 `leave --force`가 필요합니다. |
+| `swarm unlock`, `swarm unlock-key`, `swarm ca`, `swarm update` | 재시작한 매니저의 잠금을 풉니다. 키와 CA를 보거나 교체합니다. 클러스터 설정을 바꿉니다. |
+| `service`, `node`, `stack`, `secret`, `config` | 서비스와 그 작업, 노드, 스택, 시크릿, 구성을 관리합니다. 옵션은 `--help`를 붙여 확인합니다. |
+| `swarm worker-add` | 신뢰하는 SSH 키와 호스트 키가 있는 Linux 워커를 등록합니다. |
+
+```sh
+podbag swarm init
+podbag service create --name web --replicas 1 nginx:alpine
+podbag service scale web=3
+podbag service ls
+podbag swarm leave --force
+```
+
+호스트 사이의 서비스 네트워크와 인그레스 라우팅 메시에는 root로 실행하는 Linux 노드가 필요합니다. [Swarm 모드](/docs/reference/#swarm-mode)
+
+## Kubernetes, 실습, 화면 설정 {#tools}
+
+| 명령 | 동작 |
+|---|---|
+| `kube status`, `kube create`, `kube reset`, `kube delete` | Desktop과 TUI도 사용하는 로컬 Kind 클러스터를 관리합니다. `create --nodes`로 노드 수를 정합니다. `create --runtime podbag`을 쓰면 Podbag이 파드를 실행합니다(실험 기능). 재설정과 삭제는 클러스터의 워크로드와 데이터를 지웁니다. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | `kubectl`로 컨텍스트와 리소스를 조회합니다. 독립 파드, 서비스, 디플로이먼트, 파일시스템 PVC를 복사합니다. `--context`, `--namespace`, `-A`는 해당 조회 명령에서 범위를 고릅니다. |
-| `cri serve` | Linux에서 root로 실행해 kubelet용 CRI Unix 소켓을 제공합니다. 소켓, CNI 설정과 실행 파일 경로, cgroup 드라이버를 지정할 수 있습니다. |
-| `swarm worker-add` | 신뢰하는 SSH 키와 호스트 키가 있는 Linux 워커를 등록합니다. Swarm 서비스 관리는 Docker CLI를 Podbag API에 연결해 수행합니다. |
+| `cri serve` | Linux에서 root로 실행해 kubelet용 CRI Unix 소켓을 제공합니다. 소켓, CNI 설정과 실행 파일 경로, cgroup 드라이버, RuntimeClass 핸들러를 지정할 수 있습니다. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | 트레이닝 목록을 동기화하거나 로컬 모듈을 설치합니다. 별도 실습 환경을 열거나 모듈과 진도를 제거합니다. `start --tui`로 지원 모듈의 TUI 트랙을 엽니다. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | 볼륨과 HTTP 실습을 설치하고 결과를 확인합니다. `run --input`으로 JSON 파일 또는 표준 입력을 읽습니다. `session`은 줄 단위 JSON 작업을 받습니다. |
 | `settings show`, `settings language`, `settings theme`, `settings sidebar` | 대시보드 설정을 읽고 언어, 테마, TUI 사이드바를 바꿉니다. |
 | `settings startup status`, `settings startup enable`, `settings startup disable` | 로그인할 때 Desktop을 여는지 확인하거나 변경합니다. |
 | `settings registry list`, `settings registry show`, `settings registry host` | 레지스트리 프리셋 및 계정을 확인합니다. 호스트를 지정할 수 있는 프리셋의 주소를 바꿉니다. |
-| `tui` | 터미널 대시보드를 엽니다. `--engine`과 `--no-mouse`를 사용할 수 있습니다. |
+| `tui` | 터미널 대시보드를 엽니다. `--engine`, `--settings`, `--no-mouse`를 사용할 수 있습니다. |
 
-[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [TUI 단축키](/ko/docs/tui/#keys)
+[로컬 클러스터](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [TUI 단축키](/ko/docs/tui/#keys)
 
 ## 진단, 저장소, 업데이트, VM {#system}
 
 | 명령 | 동작 |
 |---|---|
+| `info` | 엔진 버전, 상태별 컨테이너 수, 이미지 수, 저장 공간, 시스템 리소스를 봅니다. `info --json`은 Docker 호환 보고서를 출력합니다. |
 | `check`, `check-image` | 호스트 실행 요건과 이미지 안 프로그램의 CPU 및 C 라이브러리 호환성을 확인합니다. Linux에서 AppArmor 프로필을 출력하려면 `check --apparmor-profile`을 실행합니다. |
+| `completions` | `bash`, `zsh`, `fish`, `powershell` 같은 셸의 Tab 자동 완성 규칙을 출력합니다. |
 | `system df`, `system prune`, `system verify` | 디스크 사용량을 봅니다. 미사용 이미지를 정리하거나 파일 해시를 검사합니다. `verify --fix`는 손상된 파일을 사용하는 미사용 이미지를 제거합니다. 그 뒤 이미지를 다시 받습니다. |
 | `system compression`, `system compress`, `system decompress` | 자동 압축 정책을 읽거나 끄고 켭니다. 미사용 이미지를 압축하거나 미리 해제합니다. `compression --after`로 유휴 기간을 지정합니다. |
 | `system config show`, `system config check`, `system config apply` | `config.toml`을 JSON으로 읽습니다. 표준 입력의 설정을 검사하거나 편집 내용을 검증해 저장합니다. |

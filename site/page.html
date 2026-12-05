@@ -223,19 +223,18 @@
           <p>{{f5_d}}</p>
           <p class="scene-more"><a href="install/#install-desktop">{{nav_install}} <span aria-hidden="true">→</span></a></p>
         </div>
-        <div class="scene-art docker-art" role="img" aria-label="{{f5_t|attr}}: podbag system service, export DOCKER_HOST, docker compose up -d, podbag ps">
-          <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span></div><pre class="term-body"><code><span class="line a" style="--k:in;--at:.04;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.04;--for:.1;--n:23">podbag system service &amp;</span></span>
-<span class="line a" style="--k:in;--at:.16;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.16;--for:.14;--n:46">export DOCKER_HOST=unix://…/podbag/docker.sock</span></span>
-<span class="line a" style="--k:in;--at:.32;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.32;--for:.08;--n:20">docker compose up -d</span></span>
-<span class="line out a" style="--k:in;--at:.44;--for:.03"> ✔ Container web  <em>Started</em></span>
-<span class="line out a" style="--k:in;--at:.47;--for:.03"> ✔ Container api  <em>Started</em></span>
-<span class="line out a" style="--k:in;--at:.5;--for:.03"> ✔ Container db   <em>Started</em></span>
-<span class="line a" style="--k:in;--at:.56;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.56;--for:.05;--n:9">podbag ps</span></span>
-<span class="line out a" style="--k:in;--at:.64;--for:.03">NAME  IMAGE            STATUS</span>
-<span class="line out a" style="--k:in;--at:.66;--for:.03">web   nginx:alpine     Up 2 seconds</span>
-<span class="line out a" style="--k:in;--at:.68;--for:.03">api   node:22-alpine   Up 2 seconds</span>
-<span class="line out a" style="--k:in;--at:.7;--for:.03">db    postgres:17      Up 2 seconds</span></code></pre></div>
-          <p class="tools"><span class="a" style="--k:pop;--at:.76;--for:.05">docker CLI</span><span class="a" style="--k:pop;--at:.8;--for:.05">Compose</span><span class="a" style="--k:pop;--at:.84;--for:.05">buildx</span></p>
+        <div class="scene-art docker-art" role="img" aria-label="{{f5_t|attr}}: podbag compose up -d, podbag ps">
+          <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span></div><pre class="term-body"><code><span class="line a" style="--k:in;--at:.04;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.04;--for:.12;--n:20">podbag compose up -d</span></span>
+<span class="line out a" style="--k:in;--at:.22;--for:.03"> ✔ Network demo_default  <em>Created</em></span>
+<span class="line out a" style="--k:in;--at:.28;--for:.03"> ✔ Container web  <em>Started</em></span>
+<span class="line out a" style="--k:in;--at:.31;--for:.03"> ✔ Container api  <em>Started</em></span>
+<span class="line out a" style="--k:in;--at:.34;--for:.03"> ✔ Container db   <em>Started</em></span>
+<span class="line a" style="--k:in;--at:.42;--for:.01"><span class="p">$ </span><span class="type a" style="--k:type;--at:.42;--for:.06;--n:9">podbag ps</span></span>
+<span class="line out a" style="--k:in;--at:.52;--for:.03">NAME  IMAGE            STATUS</span>
+<span class="line out a" style="--k:in;--at:.54;--for:.03">web   nginx:alpine     Up 2 seconds</span>
+<span class="line out a" style="--k:in;--at:.56;--for:.03">api   node:22-alpine   Up 2 seconds</span>
+<span class="line out a" style="--k:in;--at:.58;--for:.03">db    postgres:17      Up 2 seconds</span></code></pre></div>
+          <p class="tools"><span class="a" style="--k:pop;--at:.68;--for:.05">docker CLI</span><span class="a" style="--k:pop;--at:.72;--for:.05">Compose</span><span class="a" style="--k:pop;--at:.76;--for:.05">buildx</span><span class="a" style="--k:pop;--at:.8;--for:.05">Swarm</span></p>
         </div>
       </div></div>
     </section>
@@ -268,7 +267,7 @@
             <p class="bar"><span>containerd</span><i><u class="a" style="--k:grow;--at:.6;--for:.26"></u></i><b><span data-to="{{s_kind_containerd_raw}}" data-at=".6" data-for=".26" data-dec="1">{{s_kind_containerd}}</span> MiB</b></p>
             <p class="bar podbag" style="--w:{{s_kind_share}}"><span>podbag</span><i><u class="a" style="--k:grow;--at:.6;--for:.26"></u></i><b><span data-to="{{s_kind_podbag_raw}}" data-at=".6" data-for=".26" data-dec="1">{{s_kind_podbag}}</span> MiB</b></p>
           </div>
-          <p class="tools"><span class="a" style="--k:pop;--at:.86;--for:.05">kubelet</span><span class="a" style="--k:pop;--at:.89;--for:.05">k3s</span><span class="a" style="--k:pop;--at:.92;--for:.05">{{scene_k8s_critest}}</span></p>
+          <p class="tools"><span class="a" style="--k:pop;--at:.84;--for:.05">kubelet</span><span class="a" style="--k:pop;--at:.87;--for:.05">k3s</span><span class="a" style="--k:pop;--at:.9;--for:.05">Kind</span><span class="a" style="--k:pop;--at:.93;--for:.05">{{scene_k8s_critest}}</span></p>
         </div>
       </div></div>
     </section>
@@ -332,8 +331,10 @@
     <section class="block more" id="more">
       <h2 class="reveal">{{scene_more}}</h2>
       <div class="more-cards">
-        <div class="card reveal"><b>{{f12_t}}</b><span>{{f12_d}}</span></div>
-        <div class="card reveal" style="--d:1"><b>{{f8_t}}</b><span>{{f8_d}}</span></div>
+        <div class="card reveal"><b>{{f13_t}}</b><span>{{f13_d}}</span></div>
+        <div class="card reveal" style="--d:1"><b>{{f14_t}}</b><span>{{f14_d}}</span></div>
+        <div class="card reveal" style="--d:2"><b>{{f12_t}}</b><span>{{f12_d}}</span></div>
+        <div class="card reveal" style="--d:3"><b>{{f8_t}}</b><span>{{f8_d}}</span></div>
       </div>
     </section>
 

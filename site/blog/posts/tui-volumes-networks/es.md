@@ -23,7 +23,7 @@ Pulsa `3`. La lista Volúmenes muestra el nombre, el controlador y la antigüeda
 
 ## Crea un volumen
 
-1. En la lista Volúmenes, pulsa `v`. El menú **Acciones** (`a`) también tiene **Crear volumen**.
+1. En la lista Volúmenes, pulsa `v` o haz clic en **Crear volumen**. El menú **Acciones** (`a`) también tiene **Crear volumen**.
 2. Escribe el nombre, por ejemplo `uploads`.
 3. Pulsa `Enter`.
 
@@ -42,7 +42,7 @@ Pulsa `4`. La lista Redes muestra el nombre, el controlador, la subred y el ID d
 
 ![La lista Redes de podbag tui](tui-networks-es.png)
 
-Las redes `bridge`, `host` y `none` vienen con el motor. Aparecen en gris y no puedes eliminarlas.
+Las redes `bridge`, `host` y `none` vienen con el motor. No puedes eliminarlas.
 
 ## Elimina redes
 

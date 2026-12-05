@@ -22,6 +22,8 @@ Podbag Desktop funciona con podbag y con otros motores que tienen la API de Dock
 
 Las listas muestran entonces ese motor. La TUI usa la misma elección. **Motor** también muestra el socket y la versión del motor.
 
+Con podbag, **Configuración del motor** tiene **Editar archivo**. Abre el `config.toml` del motor. **Validar** revisa el texto. **Aplicar** lo revisa y lo guarda.
+
 ![La sección Motor de los ajustes de Podbag Desktop](gui-engine-es.png)
 
 ## Envía el comando docker a podbag

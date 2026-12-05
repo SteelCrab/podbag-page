@@ -38,13 +38,13 @@ TUI が Docker を起動することはありません。エンジンが応答�
 2. **エンジン**を選び、**接続**を選びます。
 3. エンジンを選びます。**カスタム Unix ソケット…** を選ぶと、ソケットのパスを尋ねます。
 
-![podbag tui のエンジンの一覧: podbag、docker、podman、kiri、Docker コンテキスト、カスタム Unix ソケット](tui-engine-ja.png)
+![podbag tui のエンジンの一覧: podbag、docker、podman、kiri、複数の Docker コンテキスト、カスタム Unix ソケット](tui-engine-ja.png)
 
 **設定 → エンジン → 詳細**で、エンジンのバージョンが表示されます。
 
 ## docker コマンドの行き先を podbag にする
 
-`docker` コマンドがインストールされていると、一番上の行に行き先が表示されます。例: `docker → Docker Desktop`。`D` を押すと、`docker` コマンドが podbag を使うようになります。TUI は先に確認します。もう一度 `D` を押すと、元に戻ります。
+`docker` コマンドがインストールされていると、一番上の行に行き先が表示されます。例: `docker → Docker Desktop`。`D` を押すか、`docker → …` をクリックすると、`docker` コマンドが podbag を使うようになります。TUI は先に確認します。もう一度 `D` を押すと、元に戻ります。
 
 ## 別のエンジンにコピーする
 

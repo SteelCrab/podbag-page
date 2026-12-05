@@ -12,7 +12,7 @@ draft: false
 
 Kind 节点是一个容器。在它里面，由 containerd 运行 Pod。Podbag 有自己的 CRI 服务器 `podbag cri serve`。CRI 是 kubelet 启动 Pod 时使用的接口。所以我们提出一个问题：如果由 Podbag 运行 Kind 节点的 Pod，会怎样？
 
-我们先测量了内存。然后检验了这个结果是否可信。这个选项现在是 podbag main 分支上的实验性设置，会随下一个版本发布。
+我们先测量了内存。然后检验了这个结果是否可信。这个选项是 Podbag 0.5.0 中的实验性设置。
 
 ## 节点中有什么变化
 

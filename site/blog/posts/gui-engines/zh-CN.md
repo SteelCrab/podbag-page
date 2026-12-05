@@ -22,6 +22,8 @@ Podbag Desktop 可用于 podbag，也可用于其他提供 Docker API 的引擎�
 
 之后，列表会显示这个引擎的内容。TUI 使用同一个选择。**引擎**还会显示引擎的套接字和版本。
 
+使用 podbag 时，**引擎配置**中有**编辑文件**。它会打开引擎的 `config.toml`。**验证**会检查文本。**应用**会检查文本并保存它。
+
 ![Podbag Desktop 设置中的引擎部分](gui-engine-zh-CN.png)
 
 ## 让 docker 命令使用 podbag

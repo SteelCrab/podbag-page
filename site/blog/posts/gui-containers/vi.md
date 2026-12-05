@@ -50,7 +50,7 @@ Các nút ở cuối một dòng thay đổi theo trạng thái của container.
 
 Nhấp vào một dòng. Phần chi tiết có ba tab.
 
-- **Thông tin:** ID, image, lệnh, trạng thái, cổng và ngày tạo container.
+- **Thông tin:** ID, image, lệnh, trạng thái, cổng và ngày tạo container. Nếu engine hỗ trợ, các tiến trình của container hiện ở bên dưới.
 - **Nhật ký:** đầu ra của container. Khi bật **Theo dõi**, các dòng mới hiện ở dưới cùng.
 - **Dữ liệu đầy đủ:** mọi thông tin engine có về container, ở dạng JSON.
 

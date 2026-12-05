@@ -1,8 +1,12 @@
-Trang này tóm tắt cấu hình và phạm vi tương thích của engine Podbag 0.4.0. Xem bảng API đầy đủ và ví dụ bổ sung trong [bản tham khảo tiếng Anh](https://podbag.dev/docs/reference/).
+Trang này tóm tắt cấu hình và phạm vi tương thích của engine Podbag 0.5.0. Xem bảng API đầy đủ và ví dụ bổ sung trong [bản tham khảo tiếng Anh](https://podbag.dev/docs/reference/).
 
 ## Tra cứu lệnh {#commands}
 
 [Hướng dẫn CLI](/docs/cli/) liệt kê các lệnh công khai và tùy chọn chính. Dùng `podbag <lệnh> --help` để xem đối số của phiên bản đã cài. Dùng `podbag vm --help` để xem lệnh máy ảo.
+
+## Sandbox cho tác vụ lập trình {#coding-task-sandboxes}
+
+`podbag sandbox create --name <name> --image <image> --workspace <dir>` sao chép một thư mục vào `/workspace` của container mới. Tạo một sandbox cho mỗi tác vụ. `podbag sandbox exec <name> -- <command>` chạy lệnh trong đó và trả về mã thoát. Sandbox không có mạng trừ khi bạn thêm `--network`. Theo mặc định, sandbox bỏ mọi capability và có một CPU, 1 GiB bộ nhớ và 256 tiến trình. Bản sao gồm cả tệp ẩn, nên hãy để bí mật bên ngoài thư mục. `sandbox stop` giữ lại tệp, `sandbox export` ghi tệp thành tar và `sandbox rm` xóa sandbox. Thư mục nguồn không thay đổi.
 
 ## Cách container chạy {#how-containers-run}
 
@@ -32,7 +36,7 @@ Chọn engine Podbag cục bộ trên Linux hoặc macOS và mở cấu hình pr
 
 ## Chẩn đoán {#checks}
 
-`podbag check` kiểm tra máy có thể chạy container. `podbag check-image <image>` kiểm tra mức tương thích CPU và thư viện C của chương trình. Khi tệp lưu trữ bị hỏng, `system verify --fix` xóa image không dùng có tham chiếu tệp đó. Sau đó tải hoặc nạp lại image.
+`podbag info` hiện phiên bản engine, số container theo trạng thái, số image, lưu trữ và tài nguyên hệ thống. `podbag info --json` in cùng báo cáo như `GET /info` của Docker API. `podbag check` kiểm tra máy có thể chạy container. `podbag check-image <image>` kiểm tra mức tương thích CPU và thư viện C của chương trình. Khi tệp lưu trữ bị hỏng, `system verify --fix` xóa image không dùng có tham chiếu tệp đó. Sau đó tải hoặc nạp lại image.
 
 ## Volume và trình điều khiển {#volumes}
 
@@ -42,7 +46,7 @@ Với quyền root và máy khách NFS trong kernel, `volume create --opt type=n
 
 ## Giới hạn tài nguyên và bảo mật {#limits-and-security}
 
-`--memory`, `--cpus` và `--pids-limit` dùng cgroup Linux. Ở chế độ không root, cần ủy quyền cgroup từ phiên người dùng systemd. `--read-only`, `--cap-drop` và `--security-opt no-new-privileges` giúp giới hạn quyền. `--privileged` giảm cách ly. Chỉ dùng cho container cần chế độ này. Thiết bị và GPU cần quyền root trên Linux cùng trình điều khiển phù hợp.
+`--memory`, `--cpus` và `--pids-limit` dùng cgroup Linux. Ở chế độ không root, cần ủy quyền cgroup từ phiên người dùng systemd. `--read-only`, `--cap-drop` và `--security-opt no-new-privileges` giúp giới hạn quyền. `--privileged` giảm cách ly. Chỉ dùng cho container cần chế độ này. Thiết bị và GPU cần quyền root trên Linux cùng trình điều khiển phù hợp. `--device-cgroup-rule 'c 189:* rmw'` cho phép thiết bị theo loại và số, ví dụ thiết bị USB cắm vào sau. Tùy chọn này cần engine Linux chạy bằng root.
 
 ## Theo dõi và thay đổi container đang chạy {#watch-and-change-containers}
 
@@ -60,7 +64,7 @@ Chọn Podbag cục bộ và mở **Cài đặt → Mạng**. Đặt subnet IPv4
 
 `podbag system service` phục vụ API 1.47 trên Unix socket và hỗ trợ máy khách từ 1.24. Dịch vụ tự đóng sau 60 giây không có kết nối theo mặc định. `--timeout 0` tắt thời gian chờ này. Dùng `system docker use` để đổi context và `system docker restore` để khôi phục. `DOCKER_HOST` có ưu tiên cao hơn. Docker CLI trên Windows chưa kết nối được qua socket với engine WSL của Podbag.
 
-Có thể dùng các dịch vụ Compose cơ bản và thao tác phổ biến với image, container, volume và mạng. Dùng `docker cp` để sao chép tệp. Docker plugin, PID của máy chủ và dải cổng có giới hạn.
+Trên Linux và macOS, `podbag compose` chạy Docker Compose với socket của Podbag mà không đổi Docker context. Hãy cài Docker CLI và plugin Compose trước. `up`, `down`, `ps`, `logs`, `exec`, `run` và `build` hoạt động, cùng với mạng, volume, kiểm tra tình trạng và chính sách khởi động lại của dự án. Dùng `docker cp` để sao chép tệp. Docker plugin, chế độ PID của máy chủ và dải cổng có giới hạn. Kiểm tra các tính năng mà tệp Compose thật của bạn dùng trước khi triển khai.
 
 ### buildx {#buildx}
 
@@ -76,7 +80,7 @@ Có thể sao chép image có tag, volume cục bộ và container đã dừng g
 
 ### Cụm phát triển cục bộ {#local-development-cluster}
 
-Cài `kind`, `kubectl` và Docker CLI. Chọn số nút và tag trong **Cụm cục bộ**. API lắng nghe trên loopback và dùng kubeconfig riêng. Trên macOS có thể dùng Podbag VM. Trên Windows dùng engine Docker cục bộ khác. Đặt lại hoặc xóa cụm sẽ xóa dữ liệu.
+Các gói Desktop có sẵn Kind. Cài `kubectl` trên máy, và cài Docker CLI trên macOS. Trong Desktop, mở **Kubernetes** rồi chọn **Thêm cụm**. Trong TUI, nhấn `F6`. Trong CLI, chạy `podbag kube create`. Chọn phiên bản Kubernetes và số nút. API lắng nghe trên loopback và Podbag giữ kubeconfig riêng. Trên macOS, VM Podbag là engine mặc định. Trong **Runtime của pod**, containerd là mặc định. **Podbag (thử nghiệm)** chạy pod bằng `podbag cri serve`. Tùy chọn này cần VM Podbag trên macOS hoặc engine Podbag chạy bằng root trên Linux, và mỗi lần tạo sẽ tải khoảng 560 MB image hệ thống. Đặt lại hoặc xóa cụm sẽ xóa dữ liệu.
 
 ### Phân tích bảo mật image {#image-security-analysis}
 
@@ -92,15 +96,15 @@ Cài Ollama và khởi động trình chạy trong **Mô hình**. Tải mô hìn
 
 ## Chế độ Swarm {#swarm-mode}
 
-Quản lý dịch vụ trên một nút quản lý bằng `docker swarm init` và `docker service`. Đăng ký nút Linux tin cậy qua SSH với `podbag swarm worker-add`. Khi có root, cổng đã mở có thể phân phối kết nối tới nhiều tác vụ. Khi không có root, kết nối vào tác vụ đầu tiên. Có giới hạn với nhiều nút quản lý, chuyển đổi dự phòng và cập nhật cuốn chiếu qua nhiều nút.
+`podbag swarm init` tạo một nút quản lý. `podbag service create` và `podbag service scale` chạy các bản sao dưới dạng container. Nút Podbag và Docker Engine có thể tham gia cùng một Swarm với vai trò nút quản lý hoặc worker. Khi một worker dừng, tác vụ của nó khởi động trên các nút khác. `podbag node`, `podbag stack`, `podbag secret` và `podbag config` quản lý phần còn lại. Mạng dịch vụ giữa các máy và ingress routing mesh cần nút Linux chạy bằng root. `podbag swarm worker-add` vẫn đăng ký worker Linux qua SSH.
 
 ## Runtime nút Kubernetes {#kubernetes}
 
-Chạy `podbag cri serve` với quyền root trên Linux và nối kubelet tới Unix socket CRI. CNI tạo mạng cho Pod. Hỗ trợ vòng đời Pod và container, `kubectl logs`, `exec`, probe và thống kê. Có giới hạn với namespace người dùng của Pod, một số cấu hình bảo mật và lan truyền mount hai chiều.
+Chạy `podbag cri serve` với quyền root trên Linux và nối kubelet tới Unix socket CRI. CNI tạo mạng cho Pod. Hỗ trợ vòng đời Pod và container, `kubectl logs`, `exec`, `attach -it`, kiểm tra tình trạng và thống kê. Pod có `hostUsers: false` có namespace người dùng riêng trên Linux 6.15 trở lên. Hồ sơ seccomp, AppArmor và SELinux, mount `Bidirectional`, image volume, handler RuntimeClass như runc hoặc crun, và checkpoint CRIU cũng hoạt động. Chưa hỗ trợ checkpoint của một số pod và image checkpoint OCI.
 
 ## Máy ảo Linux trên macOS {#macos}
 
-Dùng image `linux/arm64` trên Apple silicon và `linux/amd64` trên Intel. Quản lý VM bằng `podbag vm start`, `stop`, `restart` và `status`. Dùng `vm set` để đặt CPU, bộ nhớ, thời gian chờ và thư mục chia sẻ. Dùng `vm storage` để xem đĩa, `grow` để mở rộng và `move` để di chuyển.
+Dùng image `linux/arm64` trên Apple silicon và `linux/amd64` trên Intel. Quản lý VM bằng `podbag vm start`, `stop`, `restart` và `status`. Dùng `vm set` để đặt CPU, bộ nhớ, thời gian chờ và thư mục chia sẻ. Dùng `vm storage` để xem đĩa, `grow` để mở rộng và `move` để di chuyển. VM tắt 60 giây sau khi container cuối cùng dừng. Khi đó Podbag Desktop và TUI hiển thị **Chế độ ngủ**, và lệnh container tiếp theo sẽ bật lại VM. Ứng dụng chỉ theo dõi sự kiện, như Docker Desktop, không giữ VM chạy.
 
 ### Thư mục đồng bộ {#synchronized-shares}
 

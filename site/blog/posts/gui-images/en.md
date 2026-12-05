@@ -4,14 +4,16 @@ date: 2026-11-27
 author: team
 categories: [how-to]
 tags: [desktop, gui, images, registry]
-summary: "Search Docker Hub, pull from other registries, log in, import images from Docker and remove the images you do not need."
+summary: "Search Docker Hub, pull from other registries, log in, import images from Docker, look inside an image and remove the images you do not need."
 image: gui-pull-en.png
 image_alt: "The Pull image panel of Podbag Desktop with the results for nginx"
 outline: "In this guide"
 draft: false
 ---
 
-Open **Images** in the sidebar. The list shows each image's name, ID, size and creation time. A compressed image shows its size on disk and how much smaller it got. See [Compress idle images](../idle-image-compression/).
+Open **Images** in the sidebar. The list shows each image once, by its ID. **Name** shows its repository names and **Tags** shows their tags. The list also shows the ID, the size and the creation time. A compressed image shows its size on disk and how much smaller it got. See [Compress idle images](../idle-image-compression/).
+
+**Search** finds names, tags, IDs and digests.
 
 ![The Images list of Podbag Desktop](gui-images-en.png)
 
@@ -29,7 +31,7 @@ The first row pulls exactly what you typed. You can also paste a full reference,
 
 ## Pull from another registry
 
-Click the registry button at the right of the search box. It shows **Docker Hub** at first. The **Pull from** menu lists GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry and many more. Type in **Search** to find one.
+Click the registry button at the right of the search box. It shows **Docker Hub** at first. The **Pull from** menu lists GitHub, Amazon ECR, Quay.io, Google Artifact Registry, GitLab, Azure Container Registry and many more. Type in **Search** to find one. For any other registry, choose **My registry…** and type its address.
 
 Some registries need an address, for example `contoso.azurecr.io`. The panel asks for it once and remembers it.
 
@@ -51,7 +53,19 @@ When the engine is podbag and Docker is installed, **Images** has **Import from 
 
 ## See and remove images
 
-Click an image to see its tags, its size and the containers that use it. **Remove** removes the image. **Clean up** removes all images that no container uses. The app asks first.
+Click an image to open its details. They have five tabs.
+
+- **Info:** the tags, the size and the containers that use the image.
+- **Inspect:** all that the engine knows about the image, as JSON.
+- **Security:** **Scan image** lists the packages and the known vulnerabilities. It needs [Trivy](https://trivy.dev/).
+- **Files:** each file and its size. Click a file to see the images that share it, the layer it came from and the build command of that layer.
+- **Layers:** choose a layer to see the files that it added or modified.
+
+**Files** and **Layers** show when the engine can do them. podbag can.
+
+![The Files tab of the nginx:alpine image in Podbag Desktop](gui-image-files-en.png)
+
+**Remove** removes the image. **Clean up** removes all images that no container uses. The app asks first.
 
 ## Next
 

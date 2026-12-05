@@ -38,13 +38,13 @@ Nhấn `E`. TUI đổi từ podbag sang Docker, hoặc từ Docker sang podbag. 
 2. Chọn **Engine**, rồi chọn **Kết nối**.
 3. Chọn engine. **Socket Unix tùy chỉnh…** sẽ hỏi đường dẫn socket.
 
-![Danh sách engine của podbag tui: podbag, docker, podman, kiri, một Docker context và một socket Unix tùy chỉnh](tui-engine-vi.png)
+![Danh sách engine của podbag tui: podbag, docker, podman, kiri, các Docker context và một socket Unix tùy chỉnh](tui-engine-vi.png)
 
 **Cài đặt → Engine → Chi tiết** hiện phiên bản của engine.
 
 ## Trỏ lệnh docker về podbag
 
-Khi lệnh `docker` đã được cài, dòng trên cùng hiện nơi lệnh này gửi tới, ví dụ `docker → Docker Desktop`. Nhấn `D` để trỏ lệnh về podbag. TUI hỏi trước. Nhấn `D` lần nữa để trỏ lệnh về như cũ.
+Khi lệnh `docker` đã được cài, dòng trên cùng hiện nơi lệnh này gửi tới, ví dụ `docker → Docker Desktop`. Nhấn `D` hoặc bấm vào `docker → …` để trỏ lệnh về podbag. TUI hỏi trước. Nhấn `D` lần nữa để trỏ lệnh về như cũ.
 
 ## Sao chép sang engine khác
 

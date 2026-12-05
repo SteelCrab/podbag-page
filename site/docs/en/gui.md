@@ -1,4 +1,4 @@
-Use Podbag Desktop to manage containers, images, volumes, networks, and Kubernetes. This guide is based on Podbag 0.4.0.
+Use Podbag Desktop to manage containers, images, volumes, networks, and Kubernetes. This guide is based on Podbag 0.5.0.
 
 ![Podbag Desktop showing the container list, engine, and sidebar](/home/desktop-en-light.png)
 
@@ -7,7 +7,8 @@ Use Podbag Desktop to manage containers, images, volumes, networks, and Kubernet
 - Open a page from the sidebar. Each resource list has search and refresh. The Back and Forward buttons move through visited pages. Use `Command+K` on macOS or `Ctrl+K` on Linux and Windows to focus search.
 - Drag the sidebar edge to resize it. Double-click the edge to reset its width. Use the toolbar button to collapse or expand it. The keyboard shortcut is `Control+Command+S` on macOS or `Ctrl+B` on Linux and Windows.
 - In **Settings → Engine**, choose Podbag, Docker, Podman, Kiri, a Docker context, or a socket. The TUI reads the same choice. The available actions depend on the selected engine.
-- Use the tray or macOS menu bar item to open the window, see the engine status, and check the running container count. Closing the window stops polling. **Quit** ends the app.
+- Use the tray or macOS menu bar item to open the window, see the engine status, and check the running container count. On macOS it can also start or stop the VM. Closing the window stops polling. **Quit** ends the app.
+- On macOS, the VM powers off when it is idle. The sidebar, the tray, and the status bar then show **Sleep mode**. The next container command starts the VM again. You can also select **Start VM**.
 - The status bar shows engine version, updates, and the terminal command. Open Settings with `Command+,` on macOS or `Ctrl+,` on Linux and Windows.
 
 ## Run and manage containers {#containers}
@@ -25,7 +26,9 @@ Use the list actions to start, stop, restart, or remove a container. Use pause, 
 - Search Docker Hub and select a tag if your engine supports search. For another registry, enter a full reference such as `ghcr.io/owner/app:1` or select a registry preset.
 - Use **Log in** to enter a user and password or token. For ECR, Google Artifact Registry, and ACR, use the displayed cloud login command. For a private registry, enter the server and optional port.
 - With Podbag selected, **Import from Docker** copies selected tagged images from the local Docker engine.
+- **Images** shows each image once. Its repository names and tags are in separate columns. Search matches names, tags, image IDs, and digests.
 - Open an image to inspect it, run a container, or remove it. Podbag also shows compressed size and status. Configure automatic compression in **Settings → Engine**.
+- With Podbag, open an image and select **Files**. Select a file to see its size, the images that share it, and the layer that added it. Select **Layers** to see which files each layer added or modified.
 - Under **Security**, select **Scan image** to view packages and vulnerabilities with local Trivy. Install Trivy first. The first scan and database updates need network access. [Image scanning details](/docs/reference/#image-security-analysis)
 
 ## Volumes and networks {#storage}
@@ -36,15 +39,19 @@ Use the list actions to start, stop, restart, or remove a container. Use pause, 
 
 ## Kubernetes and migration {#kubernetes}
 
-1. Install `kubectl` on the host. In **Kubernetes**, choose a cluster context and namespace.
-2. Browse Pods, Services, Deployments, or PVCs. Open any listed object to inspect its JSON. Routes appear for OpenShift.
-3. Open **Local cluster** to create a development cluster. Install `kind`, `kubectl`, and the Docker CLI. Resetting or removing a cluster deletes its workloads and data. [Requirements by platform](/docs/reference/#local-development-cluster)
+1. Install `kubectl` on the host. Open **Kubernetes** to see **Clusters**: the local cluster and the contexts in your kubeconfig. **State** shows **Connected** or **Not reachable**.
+2. Select a cluster and a namespace. Browse Pods, Services, Deployments, or PVCs. Open any listed object to inspect its JSON. Routes appear for OpenShift. Select **Kubernetes** in the sidebar to return to the cluster list.
+3. Select **Add cluster** to open **Install local Kubernetes**. Desktop packages include Kind. On macOS, also install the Docker CLI. Choose the engine, Kubernetes version, and node count, then select **Create cluster**. You can close the dialog while the cluster is created. [Requirements by platform](/docs/reference/#local-development-cluster)
+4. With a local cluster, the button reads **Manage local cluster**. Resetting or removing a cluster deletes its workloads and data.
+
+Under **Pod runtime**, containerd is the default. **Podbag (experimental)** lets Podbag run the pods with `podbag cri serve`. It needs the Podbag VM on macOS or a rootful Podbag engine on Linux. Each creation downloads the system images (about 560 MB).
 
 Open **Migrate** and select Engine or Kubernetes. Choose the source, resource, and destination. After copying, check the destination verification. Between engines you can copy images, volumes, and stopped containers. Between clusters you can copy standalone Pods, Services, Deployments, and filesystem PVCs. Check for a destination name collision first. [Migration limits](/docs/reference/#migrate-between-engines-or-kubernetes-clusters)
 
 ## Training, models, and extensions {#tools}
 
 - Open **Training**, select an exercise, and start. Its containers and volumes are in a separate workspace. Follow the current step and check its result. [Desktop Training](/training/gui/)
+- Search **Training** by a module's title, a step's name, or a command such as `podbag logs`. While a session runs, the sidebar shows **In progress** beside **Training**. **Practice containers** and **Practice volumes** are under it.
 - To use **Models**, install Ollama. Start the runner, enter a model name, and pull it. Run a prompt in the text generation form. Unload a model to free working memory. Stopping the runner ends active work. [Local models details](/docs/reference/#local-models)
 - Under **Extensions**, install a Podbag JSON manifest. Enable, disable, or remove the installed extension. An extension that displays engine resource counts needs a separate grant. [Manifest example](/docs/reference/#desktop-extensions)
 
@@ -56,7 +63,7 @@ Open **Migrate** and select Engine or Kubernetes. Choose the source, resource, a
 | Startup and notifications | Start at sign-in. Show or hide routine notifications. Errors always appear. |
 | Engine configuration | Read and edit the local Podbag `config.toml`. **Validate** checks without saving. **Apply** validates and saves. |
 | Registry proxy | Configure endpoints that forward registry requests. [Proxy details](/docs/reference/#registry-proxies) |
-| Linux VM | On macOS, start, stop, or restart the VM. Manage CPUs, memory, idle time, shares, and disk storage. On Windows, inspect, start, or stop WSL. [VM details](/docs/reference/#macos) |
+| Linux VM | On macOS, start, stop, or restart the VM. Manage CPUs, memory, idle time, shares, and disk storage. After an idle power-off, the state is **Sleep mode**. On Windows, inspect, start, or stop WSL. [VM details](/docs/reference/#macos) |
 | Synchronized shares (macOS) | Sync host folders with folders inside the VM. Add a share or start a sync immediately. [Synchronized shares details](/docs/reference/#synchronized-shares) |
 | About | View app and platform information. |
 | Updates | Check app and CLI versions. An app installed from a release package can update from Settings. |

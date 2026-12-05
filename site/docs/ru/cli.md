@@ -1,4 +1,4 @@
-Это руководство описывает публичные команды Podbag 0.4.0. Добавляйте `podbag` перед командами из таблиц. Заменяйте заполнители, например `<name>`, своими значениями. Все аргументы и параметры описаны в справке установленной у вас версии.
+Это руководство описывает публичные команды Podbag 0.5.0. Добавляйте `podbag` перед командами из таблиц. Заменяйте заполнители, например `<name>`, своими значениями. Все аргументы и параметры описаны в справке установленной у вас версии.
 
 ```sh
 podbag --help
@@ -27,7 +27,7 @@ podbag vm --help
 | Имя и режим запуска | `--name`, `-d`, `-i`, `-t`, `--rm`, `--rootfs`. |
 | Окружение команды | `--entrypoint`, `-e`, `-w`, `-u`, `--hostname`. |
 | Файлы | Подключайте тома или пути хоста с помощью `-v`. Используйте `--tmpfs` для файловой системы в памяти или `--read-only` для корневой файловой системы только для чтения. |
-| Ресурсы и права | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--gpus`. Для устройств и GPU проверьте требования Linux к root и драйверам. |
+| Ресурсы и права | `-m`, `--cpus`, `--pids-limit`, `--cap-add`, `--cap-drop`, `--security-opt`, `--privileged`, `--device`, `--device-cgroup-rule`, `--gpus`. Для устройств и GPU проверьте требования Linux к root и драйверам. |
 | Сеть | `-p`, `--network`, `--network-alias`, `--ip`, `--ip6`, `--add-host`, `--dns`, `--dns-search`, `--dns-option`. |
 | Перезапуски и проверки работоспособности | `--restart`, `--health-cmd`, `--health-interval`, `--health-timeout`, `--health-retries`, `--health-start-period`, `--health-start-interval`, `--no-healthcheck`. |
 | Журналирование | Используйте `--log-driver` для `json-file`, `syslog` или `journald`. Используйте `--log-opt`, чтобы задать параметры драйвера и теги. |
@@ -76,15 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI, Compose и buildx {#docker}
 
+В Linux и macOS `compose` запускает Docker Compose через сокет Podbag. Контекст `docker` при этом не меняется. Сначала установите Docker CLI и его плагин Compose. В Linux выполните `podbag system service --timeout 0` в другом терминале или включите его сокет systemd. В macOS сокет предоставляет ВМ Podbag.
+
+```sh
+# Выполняйте команды Compose в проекте с compose.yaml.
+podbag compose up -d
+podbag compose ps
+podbag compose down
+```
+
 `system service` предоставляет Docker Engine API на сокете Unix. Путь задаётся параметром `--socket`, время простоя — параметром `--timeout`. Используйте `--print-units`, чтобы создать юниты systemd для активации через сокет. В Linux `--buildkit` включает сборку через BuildKit. `system dial-stdio` соединяет стандартные ввод и вывод с сокетом.
 
 ```sh
 podbag system docker status
 podbag system docker use
 docker ps
-# Выполняйте команды Compose в проекте с compose.yaml.
-docker compose up -d
-docker compose down
 podbag system docker restore
 ```
 
@@ -109,27 +115,69 @@ podbag engine --target docker list container
 podbag migrate --from docker --to podbag image alpine:latest
 ```
 
-## Kubernetes, Swarm, Обучение и предпочтения {#tools}
+## Песочницы для задач по коду {#sandbox}
+
+`sandbox` выполняет команды в контейнере со своей копией рабочей папки. Создавайте одну песочницу для каждой задачи. У песочницы нет сети, если вы не добавите `--network`. Она отбрасывает все capabilities. Ограничения по умолчанию: один CPU, 1 GiB памяти и 256 процессов.
 
 | Команда | Действие |
 |---|---|
+| `sandbox create` | Скопировать каталог в `/workspace` новой песочницы. Задайте `--name`, `--image` и `--workspace`. Меняйте ограничения параметрами `--cpus`, `--memory` и `--pids-limit`. |
+| `sandbox exec` | Выполнить команду в рабочей папке. Podbag возвращает её код выхода. Используйте `--interactive`, чтобы передать стандартный ввод. |
+| `sandbox stop`, `sandbox start` | Остановить песочницу и сохранить её файлы или запустить её снова. |
+| `sandbox export`, `sandbox rm` | Записать рабочую папку в стандартный вывод как архив tar или удалить песочницу. Исходный каталог не меняется. |
+
+```sh
+podbag sandbox create --name agent-tests --image node:22 --workspace .
+podbag sandbox exec agent-tests -- npm test
+podbag sandbox stop agent-tests
+podbag sandbox export agent-tests > agent-tests.tar
+podbag sandbox rm agent-tests
+```
+
+Копия рабочей папки включает скрытые файлы. Храните секреты вне этого каталога. [Подробнее о песочницах](/docs/reference/#coding-task-sandboxes)
+
+## Swarm {#swarm}
+
+| Команда | Действие |
+|---|---|
+| `swarm init`, `swarm join`, `swarm join-token`, `swarm leave` | Создать управляющий узел, присоединиться к управляющему узлу Docker Engine или Podbag, показать токен рабочего или управляющего узла или выйти из Swarm. Управляющему узлу нужен `leave --force`. |
+| `swarm unlock`, `swarm unlock-key`, `swarm ca`, `swarm update` | Разблокировать перезапущенный управляющий узел, показать или сменить ключи и CA или изменить настройки кластера. |
+| `service`, `node`, `stack`, `secret`, `config` | Управлять сервисами и их задачами, узлами, стеками, секретами и конфигурациями. Добавьте `--help`, чтобы увидеть параметры. |
+| `swarm worker-add` | Добавить рабочий узел Linux с доверенным ключом SSH и ключом хоста. |
+
+```sh
+podbag swarm init
+podbag service create --name web --replicas 1 nginx:alpine
+podbag service scale web=3
+podbag service ls
+podbag swarm leave --force
+```
+
+Сетям сервисов между хостами и ingress routing mesh нужны узлы Linux с root. [Режим Swarm](/docs/reference/#swarm-mode)
+
+## Kubernetes, Обучение и предпочтения {#tools}
+
+| Команда | Действие |
+|---|---|
+| `kube status`, `kube create`, `kube reset`, `kube delete` | Управлять локальным кластером Kind, который используют также Desktop и TUI. `create --nodes` задаёт число узлов. `create --runtime podbag` позволяет Podbag запускать поды (экспериментально). Сброс и удаление стирают рабочие нагрузки и данные кластера. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Запрашивать контексты и ресурсы через `kubectl`. Копировать отдельные Pods, Services, Deployments и PVC с файловой системой. Используйте `--context`, `--namespace` или `-A` с поддерживаемыми запросами, чтобы задать область. |
-| `cri serve` | Предоставить сокет Unix CRI для kubelet от root в Linux. Задать путь к сокету, конфигурацию CNI и пути к её программам или драйвер cgroup. |
-| `swarm worker-add` | Добавить рабочий узел Linux с доверенным ключом SSH и ключом хоста. Управлять сервисами Swarm через Docker CLI, подключённый к API Podbag. |
+| `cri serve` | Предоставить сокет Unix CRI для kubelet от root в Linux. Задать путь к сокету, конфигурацию CNI и пути к её программам, драйвер cgroup или обработчики RuntimeClass. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Синхронизировать список Обучения, установить локальный модуль, запустить изолированное упражнение или удалить модуль и его прогресс. Используйте `start --tui` для трека TUI поддерживаемого модуля. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | Установить, проверить, выполнить, автоматизировать или удалить упражнение с томом и HTTP. `run --input` читает JSON из файла или стандартного ввода. `session` читает одно действие JSON на строку. |
 | `settings show`, `settings language`, `settings theme`, `settings sidebar` | Посмотреть предпочтения панели или изменить язык, тему или боковую панель TUI. |
 | `settings startup status`, `settings startup enable`, `settings startup disable` | Посмотреть или настроить запуск Desktop при входе в систему. |
 | `settings registry list`, `settings registry show`, `settings registry host` | Вывести список готовых реестров и учётных записей или задать хост настраиваемого реестра из списка. |
-| `tui` | Открыть панель в терминале. При необходимости используйте `--engine` или `--no-mouse`. |
+| `tui` | Открыть панель в терминале. При необходимости используйте `--engine`, `--settings` или `--no-mouse`. |
 
-[Kubernetes](/docs/reference/#kubernetes) · [Swarm](/docs/reference/#swarm-mode) · [Сочетания клавиш TUI](/docs/tui/#keys)
+[Локальный кластер](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Сочетания клавиш TUI](/docs/tui/#keys)
 
 ## Диагностика, хранилище, обновления и ВМ {#system}
 
 | Команда | Действие |
 |---|---|
+| `info` | Показать версию движка, число контейнеров по состояниям, число образов, хранилище и системные ресурсы. `info --json` выводит отчёт, совместимый с Docker. |
 | `check`, `check-image` | Проверить требования к хосту или проверить программы в образе на совместимость с CPU и библиотекой C. В Linux используйте `check --apparmor-profile`, чтобы вывести профиль. |
+| `completions` | Вывести правила дополнения по Tab для оболочки, например `bash`, `zsh`, `fish` или `powershell`. |
 | `system df`, `system prune`, `system verify` | Показать использование диска, удалить неиспользуемые образы или проверить хеши сохранённых файлов. `verify --fix` удаляет неиспользуемые образы, которые используют повреждённые файлы. После этого загрузите их снова через pull или load. |
 | `system compression`, `system compress`, `system decompress` | Узнать или изменить режим автоматического сжатия, сжать неиспользуемые образы или распаковать их до следующего запуска. Время простоя задаётся параметром `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Вывести `config.toml` в виде JSON, проверить конфигурацию из стандартного ввода или сохранить проверенное изменение. |

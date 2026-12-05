@@ -38,13 +38,13 @@ Press `E`. The TUI switches from podbag to Docker, or from Docker to podbag. Fro
 2. Choose **Engine**, then **Connect**.
 3. Choose the engine. **Custom Unix socket…** asks for a socket path.
 
-![The engine list of podbag tui: podbag, docker, podman, kiri, a Docker context and a custom Unix socket](tui-engine-en.png)
+![The engine list of podbag tui: podbag, docker, podman, kiri, the Docker contexts and a custom Unix socket](tui-engine-en.png)
 
 **Settings → Engine → Details** shows the engine's version.
 
 ## Point the docker command at podbag
 
-When the `docker` command is installed, the top line shows where it goes, for example `docker → Docker Desktop`. Press `D` to point it at podbag. The TUI asks first. Press `D` again to point it back.
+When the `docker` command is installed, the top line shows where it goes, for example `docker → Docker Desktop`. Press `D` to point it at podbag, or click `docker → …`. The TUI asks first. Press `D` again to point it back.
 
 ## Copy to another engine
 
