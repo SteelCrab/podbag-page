@@ -3,3 +3,4 @@
 /site/.cloudflare/
 /podbag/
 /docs/superpowers/
+__pycache__/
