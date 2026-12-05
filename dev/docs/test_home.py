@@ -121,7 +121,7 @@ class Pages(Built):
                                      f"{page_path}: {name}")
 
 
-SCENES = ("daemon", "files", "memory", "speed", "docker", "kubernetes", "binary", "apps")
+SCENES = ("daemon", "files", "memory", "speed", "docker", "kubernetes", "binary", "tui", "apps")
 
 
 class Scenes(Built):
@@ -175,7 +175,7 @@ class Scenes(Built):
             w = WORDS[lang]
             for name, key in (("daemon", "f1_t"), ("files", "f3_t"), ("memory", "memory_title"), ("speed", "f4_t"),
                               ("docker", "f5_t"), ("kubernetes", "scene_k8s_t"), ("binary", "f2_t"),
-                              ("apps", "scene_apps_t")):
+                              ("tui", "scene_tui_t"), ("apps", "scene_apps_t")):
                 self.assertIn(w[key], self.scene(lang, name), f"{lang}: {name}")
             self.assertNotIn("{n}", self.html(home(lang)), lang)
 
@@ -213,6 +213,17 @@ class Scenes(Built):
                           [self.target(home(lang), href) for href in links], lang)
             steps = [text for text in re.findall(r'class="scene-step">(\d+)<', self.html(home(lang)))]
             self.assertEqual(steps, [f"{i:02}" for i in range(1, len(SCENES) + 1)], lang)
+
+    def test_tui_scene_shows_the_real_dashboard(self):
+        """The TUI scene plays three real podbag tui screens in the reader's language and ends on Images."""
+        for lang in LANGS:
+            scene = self.scene(lang, "tui")
+            shots = [a["src"] for tag, a, _ in Tags(scene).tags if tag == "img"]
+            self.assertEqual([s.rsplit("/", 1)[1] for s in shots],
+                             [f"tui-{view}-{lang}.png" for view in ("containers", "logs", "images")], lang)
+            self.assertIn("podbag tui", scene, lang)
+            for key in ("tui_k_run", "tui_k_details", "tui_k_scan", "tui_k_kube", "tui_k_training"):
+                self.assertIn(WORDS[lang][key], scene, f"{lang}: {key}")
 
     def test_files_scene_uses_icons(self):
         """The layers scene tells its story with icon tiles: two services made of the same parts,
