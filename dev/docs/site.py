@@ -323,12 +323,19 @@ def values(words, code, root):
 
 def home_intro(code, page_values):
     """Feature the new film only when its localized poster and video ship together."""
-    stem = f"petclinic-intro-{code}"
-    featured = (code in ("en", "ko")
-                and (REPO / f"docs/media/{stem}.mp4").is_file()
-                and (REPO / f"docs/images/{stem}.jpg").is_file())
+    editions = [(lang, name) for lang, name in LANGS
+                if (REPO / f"docs/media/petclinic-intro-{lang}.mp4").is_file()
+                and (REPO / f"docs/images/petclinic-intro-{lang}.jpg").is_file()]
+    featured = any(lang == code for lang, _ in editions)
+    links = []
+    for lang, name in editions:
+        if lang == code:
+            links.append(f'<span aria-current="page" lang="{lang}">{name}</span>')
+        else:
+            links.append(f'<a href="/{path_of(lang)}#intro" hreflang="{lang}" lang="{lang}">{name}</a>')
     fragment = "intro-video.html" if featured else "intro-animation.html"
-    intro = render((SITE / fragment).read_text(), page_values, code)
+    intro = render((SITE / fragment).read_text(),
+                   {**page_values, "intro_language_links": " ".join(links)}, code)
     label = html.escape(page_values["intro_video"])
     return {
         "intro_link": f'<a class="intro-link" href="#intro">{label} (1:42)</a>' if featured else "",
