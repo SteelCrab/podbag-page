@@ -321,6 +321,22 @@ def values(words, code, root):
     return result
 
 
+def home_intro(code, page_values):
+    """Feature the new film only when its localized poster and video ship together."""
+    stem = f"petclinic-intro-{code}"
+    featured = (code in ("en", "ko")
+                and (REPO / f"docs/media/{stem}.mp4").is_file()
+                and (REPO / f"docs/images/{stem}.jpg").is_file())
+    fragment = "intro-video.html" if featured else "intro-animation.html"
+    intro = render((SITE / fragment).read_text(), page_values, code)
+    label = html.escape(page_values["intro_video"])
+    return {
+        "intro_link": f'<a class="intro-link" href="#intro">{label} (1:42)</a>' if featured else "",
+        "featured_intro": intro if featured else "",
+        "translated_intro": "" if featured else intro,
+    }
+
+
 def subpages(pages):
     """/install/ and /benchmarks/ in every language: the long parts the home page links to."""
     for name, title, lead in (("install", "install_title", "install_lead"),
@@ -368,7 +384,7 @@ def main():
     # `curl -fsSL https://podbag.dev/install.sh | sh` gets the same script as the repository.
     shutil.copy(REPO / "install.sh", out / "install.sh")
     for picture in sorted((REPO / "docs/images").iterdir()):
-        if picture.suffix in (".svg", ".png"):
+        if picture.suffix in (".svg", ".png", ".jpg"):
             shutil.copy(picture, out / "images" / picture.name)
     (out / "media").mkdir()
     for video in sorted((REPO / "docs/media").glob("*.mp4")):
@@ -385,7 +401,9 @@ def main():
             raise SystemExit(f"{code}.json: missing {missing}, unknown {extra}")
         words_of[code] = words
     for code, _ in LANGS:
-        page = render(template, values(words_of[code], code, "" if code == "en" else "../"), code)
+        page_values = values(words_of[code], code, "" if code == "en" else "../")
+        page_values.update(home_intro(code, page_values))
+        page = render(template, page_values, code)
         target = out / path_of(code) / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page)

@@ -69,6 +69,7 @@
           <a class="button" href="https://github.com/SteelCrab/podbag" aria-label="GitHub" title="GitHub">
             <img src="{{root}}logos/github.svg" width="20" height="20" alt="">
           </a>
+          {{intro_link}}
         </div>
       </div>
       <div class="term" aria-hidden="true">
@@ -80,6 +81,8 @@
     </div>
     <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
   </section>
+
+  {{featured_intro}}
 
   <!-- Scenes: each one plays by itself, once, when its picture comes into view (scenes.js), for
        data-play ms. Every moving part has class "a" and says which keyframes it runs (--k), when
@@ -366,11 +369,7 @@
       <p class="reveal"><a href="install/">{{install_all}} <span aria-hidden="true">→</span></a></p>
     </section>
 
-    <section class="block" id="intro">
-      <h2 class="reveal">{{intro_title}}</h2>
-      <div class="intro reveal"><img src="{{root}}images/{{intro}}.svg" alt="{{intro_alt|attr}}" width="800" height="450" loading="lazy"></div>
-      <p class="note reveal">{{intro_video}}: <a href="{{root}}media/{{intro}}.mp4">{{intro}}.mp4</a></p>
-    </section>
+    {{translated_intro}}
 
     <section class="block" id="docs">
       <h2 class="reveal">{{docs_title}}</h2>

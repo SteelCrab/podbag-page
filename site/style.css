@@ -290,6 +290,11 @@ th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; ver
 th { background: var(--code-bg); font-weight: 600; }
 td:first-child { color: var(--ink-2); }
 .diagram img, .intro img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.intro-link { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: 4px; font-weight: 600; }
+.featured-intro video {
+  display: block; width: 100%; height: auto; margin-top: 18px; aspect-ratio: 16 / 9;
+  border-radius: 14px; background: #17171a;
+}
 .diagram { margin-top: 18px; }
 
 footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--ink-2); font-size: 15px; }
