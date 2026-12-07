@@ -92,6 +92,36 @@ class Pages(Built):
                 if tag == "img" and "/images/" in attrs.get("src", ""):
                     self.assertTrue(self.target(path, attrs["src"]).is_file(), f"{lang}: {attrs['src']}")
 
+    def test_localized_intro(self):
+        for lang in LANGS:
+            with self.subTest(lang=lang):
+                path = home(lang)
+                page = self.html(path)
+                self.assertEqual(page.count('id="intro"'), 1)
+                intro = page.split('id="intro"', 1)[1].split("</section>", 1)[0]
+                stem = f"petclinic-intro-{lang}"
+                media = f"media/{stem}.mp4"
+                poster = f"images/{stem}.jpg"
+                files = self.site.REPO / "docs"
+                if lang in ("en", "ko") and (files / media).is_file() and (files / poster).is_file():
+                    self.assertLess(page.index('id="intro"'), page.index('data-scene'))
+                    self.assertIn('href="#intro"', page.split('id="intro"', 1)[0])
+                    video, = [a for t, a, _ in self.tags(path) if t == "video"]
+                    self.assertIn("controls", video)
+                    self.assertIn("playsinline", video)
+                    self.assertNotIn("autoplay", video)
+                    self.assertEqual(video["preload"], "none")
+                    self.assertEqual(self.target(path, video["poster"]), self.out / poster)
+                    source, = [a["src"] for t, a, _ in self.tags(path) if t == "source" and a.get("type") == "video/mp4"]
+                    self.assertEqual(self.target(path, source), self.out / media)
+                    self.assertTrue((self.out / media).is_file())
+                    self.assertTrue((self.out / poster).is_file())
+                    self.assertNotIn("images/intro", page)
+                else:
+                    self.assertNotIn("<video", intro)
+                    self.assertIn("images/intro", intro)
+                    self.assertIn("media/intro", intro)
+
     def test_home_install_is_short(self):
         """Blog and docs link to /#install: there the home page has one command and the way on."""
         for lang in LANGS:
