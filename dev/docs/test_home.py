@@ -103,7 +103,7 @@ class Pages(Built):
                 media = f"media/{stem}.mp4"
                 poster = f"images/{stem}.jpg"
                 files = self.site.REPO / "docs"
-                if lang in ("en", "ko") and (files / media).is_file() and (files / poster).is_file():
+                if (files / media).is_file() and (files / poster).is_file():
                     self.assertLess(page.index('id="intro"'), page.index('data-scene'))
                     self.assertIn('href="#intro"', page.split('id="intro"', 1)[0])
                     video, = [a for t, a, _ in self.tags(path) if t == "video"]
@@ -117,6 +117,14 @@ class Pages(Built):
                     self.assertTrue((self.out / media).is_file())
                     self.assertTrue((self.out / poster).is_file())
                     self.assertNotIn("images/intro", page)
+                    self.assertIn(f'<span aria-current="page" lang="{lang}">', intro)
+                    for other in LANGS:
+                        if other == lang:
+                            continue
+                        source = files / f"media/petclinic-intro-{other}.mp4"
+                        cover = files / f"images/petclinic-intro-{other}.jpg"
+                        if source.is_file() and cover.is_file():
+                            self.assertIn(f'href="/{home(other)}#intro" hreflang="{other}"', intro)
                 else:
                     self.assertNotIn("<video", intro)
                     self.assertIn("images/intro", intro)

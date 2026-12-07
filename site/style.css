@@ -295,6 +295,10 @@ td:first-child { color: var(--ink-2); }
   display: block; width: 100%; height: auto; margin-top: 18px; aspect-ratio: 16 / 9;
   border-radius: 14px; background: #17171a;
 }
+.intro-languages { display: flex; height: auto; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 12px; }
+.intro-languages a, .intro-languages [aria-current] { padding-block: 4px; }
+.intro-languages a { color: var(--accent); text-decoration: underline; }
+.intro-languages [aria-current] { font-weight: 600; }
 .diagram { margin-top: 18px; }
 
 footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--ink-2); font-size: 15px; }
