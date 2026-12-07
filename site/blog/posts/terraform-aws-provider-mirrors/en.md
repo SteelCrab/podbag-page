@@ -10,7 +10,9 @@ image_alt: "Seoul and Tokyo VPCs inside the AWS Cloud, with the Terraform runner
 draft: false
 ---
 
-The third project brought the ordinary mirrors to 985.77 MiB on disk. Three separate mirror paths backed by hard links occupied 328.64 MiB.
+PODBAG manages container images one file at a time. When several images contain identical files, its image store can keep a single copy. We wondered whether the same idea could help us run Terraform.
+
+A project in Seoul and one in Tokyo can need the exact same AWS provider binary when their runners use the same platform and provider version. What if each project kept its own mirror path, but both paths pointed to one file? We expected to save disk space and let the operating system reuse the file pages already in RAM. We tested that idea with three projects, measuring disk allocation, resident file pages and Terraform process memory separately.
 
 ## Where the files live
 
