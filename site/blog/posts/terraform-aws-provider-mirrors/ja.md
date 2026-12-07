@@ -4,7 +4,7 @@ date: 2026-12-08
 author: team
 categories: [engineering, benchmarks]
 tags: [aws, terraform, storage]
-summary: "3プロジェクトの通常のミラーはディスクを 985.77 MiB 使用しました。個別のパスをハードリンクで結ぶと 328.64 MiB になりました。"
+summary: "ソウルと東京の 3 プロジェクトに Fargate を配備し、ミラーのリンクで実行環境のディスクを 657.11 MiB 削減しました。Docker でも測定しました。"
 image: architecture.png
 image_alt: "AWS 内のソウルと東京の VPC、および AWS 外の実行環境とプロバイダー用ボリューム。"
 draft: false
@@ -14,7 +14,31 @@ PODBAG はコンテナイメージをファイル単位で管理します。複�
 
 ソウルと東京でデプロイ先が異なっても、実行環境のプラットフォームと AWS プロバイダーのバージョンが同じなら、使うバイナリは同じです。プロジェクトごとにミラーのパスを残し、同じファイルを参照させたらどうでしょうか。ディスクのコピーが一つになり、OS も RAM に読み込んだページを再利用できるはずです。そこで三つのプロジェクトで、ディスク使用量、ファイルの常駐ページ、Terraform プロセスのメモリを個別に測定しました。
 
-## ファイルの配置
+## プライベートな Fargate サービスで再測定 {#fargate}
+
+ソウルの開発・本番と東京の本番にそれぞれ VPC を作成しました。各 ALB はテスト端末の /32 のみを許可します。2 個のプライベートタスクは同じダイジェストのイメージを各リージョンの ECR から取得します。ECR と Logs にはインターフェイスエンドポイント、イメージレイヤーには S3 ゲートウェイを使います。
+
+![プライベートな Fargate サービスで再測定](fargate.svg)
+
+| 方式 | ミラー · MiB | ファイルキャッシュ · MiB | 計画・照会 RSS · MiB | HTTP 確認 · 秒 | 削除 · 秒 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AWS CLI | — | — | {{n:87.59}} | {{n:54.79}} | {{n:240.04}} |
+| Terraform CLI | {{n:1166.39}} | {{n:100.75}} | {{n:440.98}} | {{n:54.98}} | {{n:233.56}} |
+| Docker | {{n:985.77}} | {{n:985.69}} | {{n:446.57}} | {{n:54.96}} | {{n:243.59}} |
+| PODBAG | {{n:985.76}} | {{n:985.69}} | {{n:442.62}} | {{n:60.80}} | {{n:233.49}} |
+| PODBAG + links | {{n:328.65}} | {{n:328.56}} | {{n:463.48}} | {{n:60.41}} | {{n:234.04}} |
+
+容量は 3 ミラーの合計、RSS と時間は各ルート 1 回の中央値です。AWS CLI は ECS を直接照会します。Terraform の計画では基盤の再取得を省きました。macOS は既存のキャッシュを使いました。
+
+通常の PODBAG に比べてディスクを {{n:657.11}} MiB（{{n:66.66}}%）、常駐ファイルページを {{n:657.12}} MiB 削減しました。同じ構成を Docker でも実測しました。オフライン初期化 3 回でディスクは {{n:328.64}} MiB、キャッシュは {{n:328.56}} MiB でした。
+
+全 15 回で ALB の HTTP 200 チェックと各タスク内の応答本文を検証し、正常なターゲット 2 個、両タスクのダイジェスト一致を確認しました。タスクの予約メモリは 512 MiB、アプリの RSS は {{n:0.39}}–{{n:0.43}} MiB でした。
+
+ネットワークと ALB は各試行で共用しました。終了後、両リージョンの監査対象リソースは 0 件でした。 監査時点で廃止済みのタスク定義 6 リビジョンが DELETE_IN_PROGRESS でした。
+
+[構成](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/README.md) · [測定データ](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/measurements.json) · [AWS ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) · [ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/delete-task-definition-v2.html)
+
+## 最初の実験で使用した VPC とセキュリティグループ
 
 開発用ソウル、本番用ソウル、本番用東京を独立したルートとします。各ルートは VPC と受信・送信ルールのないアプリ用セキュリティグループを1個ずつ作ります。AWS の外では1種類の公式 Terraform イメージを使います。登録時にロックファイルでパッケージを検証し、ファイルのハッシュを計算して各ミラーにハードリンクを作ります。利用側はボリュームを読み取り専用でマウントします。
 

@@ -4,7 +4,7 @@ date: 2026-12-08
 author: team
 categories: [engineering, benchmarks]
 tags: [aws, terraform, storage]
-summary: "Los mirrors independientes de tres proyectos ocuparon 985.77 MiB. Con enlaces físicos conservaron sus rutas y ocuparon 328.64 MiB."
+summary: "Tres proyectos desplegaron Fargate en Seúl y Tokio. Los enlaces entre réplicas del proveedor ahorraron 657.11 MiB de disco. Repetimos la prueba con Docker."
 image: architecture.png
 image_alt: "VPC de Seúl y Tokio dentro de AWS y ejecutor de Terraform con el volumen del proveedor fuera de la nube."
 draft: false
@@ -14,7 +14,31 @@ PODBAG gestiona las imágenes de contenedor archivo por archivo. Si varias imág
 
 Aunque un proyecto despliegue en Seúl y otro en Tokio, ambos pueden usar el mismo binario del proveedor de AWS si coinciden la plataforma de ejecución y la versión del proveedor. ¿Qué pasaría si cada proyecto conservara la ruta de su mirror y ambas rutas apuntaran al mismo archivo? Esperábamos ahorrar disco y que el sistema operativo reutilizara las páginas que ya tenía en RAM. En tres proyectos medimos por separado el espacio en disco, las páginas residentes del archivo y la memoria de los procesos de Terraform.
 
-## Dónde se guardan los archivos
+## Medición con un servicio privado en Fargate {#fargate}
+
+Cada raíz tiene una VPC en dos zonas. El ALB público acepta la dirección /32 del cliente. Dos tareas privadas descargan la misma imagen de ECR en su región. ECR y Logs usan puntos de conexión de interfaz. Las capas pasan por el punto de conexión de puerta de enlace de S3.
+
+![Medición con un servicio privado en Fargate](fargate.svg)
+
+| Método | Disco · MiB | Caché · MiB | RSS del plan o consulta · MiB | HTTP listo · s | Borrado · s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AWS CLI | — | — | {{n:87.59}} | {{n:54.79}} | {{n:240.04}} |
+| Terraform CLI | {{n:1166.39}} | {{n:100.75}} | {{n:440.98}} | {{n:54.98}} | {{n:233.56}} |
+| Docker | {{n:985.77}} | {{n:985.69}} | {{n:446.57}} | {{n:54.96}} | {{n:243.59}} |
+| PODBAG | {{n:985.76}} | {{n:985.69}} | {{n:442.62}} | {{n:60.80}} | {{n:233.49}} |
+| PODBAG + links | {{n:328.65}} | {{n:328.56}} | {{n:463.48}} | {{n:60.41}} | {{n:234.04}} |
+
+Disco y caché suman tres réplicas. Las demás columnas muestran la mediana de un ciclo por raíz. AWS CLI consulta ECS directamente. Terraform usa el estado existente de la base. macOS conserva su caché.
+
+Los enlaces físicos ahorraron {{n:657.11}} MiB ({{n:66.66}}%) de disco y {{n:657.12}} MiB de páginas residentes frente a PODBAG con copias. Con tres inicios sin red, el mismo diseño en Docker ocupó {{n:328.64}} MiB de disco y {{n:328.56}} MiB de caché.
+
+Los 15 despliegues pasaron la comprobación HTTP 200 del ALB y la prueba de contenido dentro de cada tarea con dos destinos sanos y dos tareas con el resumen de imagen esperado. Cada tarea reservó 512 MiB. El proceso de la aplicación ocupó {{n:0.39}}–{{n:0.43}} MiB de RSS.
+
+La red y el ALB permanecieron entre ciclos. La auditoría tras el borrado encontró cero recursos del ensayo en las categorías revisadas de ambas regiones. En la auditoría quedaban 6 revisiones retiradas de la definición de tarea en DELETE_IN_PROGRESS.
+
+[Infraestructura](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/README.md) · [Observaciones](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/measurements.json) · [AWS ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) · [ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/delete-task-definition-v2.html)
+
+## Prueba inicial con una VPC y un grupo de seguridad
 
 Desarrollo en Seúl, producción en Seúl y producción en Tokio tienen raíces independientes. Cada raíz crea una VPC y un grupo de seguridad de aplicación sin reglas de entrada ni de salida. Fuera de AWS se usa una imagen oficial de Terraform. El publicador verifica el paquete con el archivo de bloqueo, calcula el hash de cada archivo y crea enlaces físicos en los mirrors. Los proyectos montan el volumen en modo de solo lectura.
 
