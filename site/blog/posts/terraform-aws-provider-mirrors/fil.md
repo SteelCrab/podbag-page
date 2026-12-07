@@ -10,7 +10,9 @@ image_alt: "Mga VPC sa Seoul at Tokyo sa loob ng AWS at ang Terraform runner at 
 draft: false
 ---
 
-Gumamit ng 985.77 MiB sa disk ang magkakahiwalay na mirror ng tatlong proyekto. Sa hard link, nanatiling hiwalay ang mga path at naging 328.64 MiB ang gamit.
+Pinamamahalaan ng PODBAG ang bawat file sa mga container image. Kapag may magkaparehong file sa ilang image, maaaring magtago ang image store ng iisang kopya. Nais naming malaman kung magagamit din ang ideyang ito sa pagpapatakbo ng Terraform.
+
+Maaaring pareho ang AWS provider binary ng isang proyekto sa Seoul at isa sa Tokyo kung pareho ang platform ng runner at bersiyon ng provider. Paano kung may sariling mirror path ang bawat proyekto pero iisang file ang tinutukoy ng mga path? Inaasahan naming makakatipid sa disk at magagamit muli ng operating system ang mga pahina ng file na nasa RAM na. Sinukat namin nang hiwalay sa tatlong proyekto ang espasyo sa disk, ang mga pahina ng file sa RAM at ang memory na ginamit ng mga proseso ng Terraform.
 
 ## Saan nakaimbak ang mga file
 

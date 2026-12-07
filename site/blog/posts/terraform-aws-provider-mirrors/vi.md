@@ -10,7 +10,9 @@ image_alt: "Các VPC tại Seoul và Tokyo trong AWS cùng bộ chạy Terraform
 draft: false
 ---
 
-Ba mirror độc lập chiếm 985.77 MiB trên đĩa. Khi dùng liên kết cứng, ba dự án giữ nguyên đường dẫn riêng và chỉ chiếm 328.64 MiB.
+PODBAG quản lý từng tệp trong image container. Khi nhiều image chứa các tệp giống hệt nhau, kho image có thể chỉ lưu một bản. Chúng tôi muốn biết liệu cách này có ích khi vận hành Terraform hay không.
+
+Hai dự án triển khai ở Seoul và Tokyo vẫn có thể dùng cùng tệp thực thi của AWS provider nếu nền tảng chạy Terraform và phiên bản provider giống nhau. Điều gì xảy ra nếu mỗi dự án giữ đường dẫn mirror riêng nhưng các đường dẫn cùng trỏ đến một tệp? Chúng tôi kỳ vọng tiết kiệm dung lượng đĩa và cho phép hệ điều hành dùng lại các trang tệp đã nằm trong RAM. Để kiểm tra, chúng tôi đo riêng dung lượng đĩa, các trang tệp thường trú và bộ nhớ tiến trình Terraform trên ba dự án.
 
 ## Vị trí lưu tệp
 

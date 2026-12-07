@@ -10,7 +10,9 @@ image_alt: "VPC de Seúl y Tokio dentro de AWS y ejecutor de Terraform con el vo
 draft: false
 ---
 
-Los mirrors independientes de tres proyectos ocuparon 985.77 MiB. Con enlaces físicos conservaron sus rutas y ocuparon 328.64 MiB.
+PODBAG gestiona las imágenes de contenedor archivo por archivo. Si varias imágenes contienen archivos idénticos, su almacén puede conservar una sola copia. Nos preguntamos si podíamos aprovechar esa idea al ejecutar Terraform.
+
+Aunque un proyecto despliegue en Seúl y otro en Tokio, ambos pueden usar el mismo binario del proveedor de AWS si coinciden la plataforma de ejecución y la versión del proveedor. ¿Qué pasaría si cada proyecto conservara la ruta de su mirror y ambas rutas apuntaran al mismo archivo? Esperábamos ahorrar disco y que el sistema operativo reutilizara las páginas que ya tenía en RAM. En tres proyectos medimos por separado el espacio en disco, las páginas residentes del archivo y la memoria de los procesos de Terraform.
 
 ## Dónde se guardan los archivos
 
