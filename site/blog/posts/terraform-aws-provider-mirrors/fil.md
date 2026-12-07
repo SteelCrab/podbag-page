@@ -4,7 +4,7 @@ date: 2026-12-08
 author: team
 categories: [engineering, benchmarks]
 tags: [aws, terraform, storage]
-summary: "Gumamit ng 985.77 MiB sa disk ang magkakahiwalay na mirror ng tatlong proyekto. Sa hard link, nanatiling hiwalay ang mga path at naging 328.64 MiB ang gamit."
+summary: "Nag-deploy ng Fargate ang tatlong proyekto sa Seoul at Tokyo. Nakatipid ng 657.11 MiB sa disk ang mga hard link sa provider mirrors. Sinukat din ang parehong setup sa Docker."
 image: architecture.png
 image_alt: "Mga VPC sa Seoul at Tokyo sa loob ng AWS at ang Terraform runner at provider volume sa labas nito."
 draft: false
@@ -14,7 +14,31 @@ Pinamamahalaan ng PODBAG ang bawat file sa mga container image. Kapag may magkap
 
 Maaaring pareho ang AWS provider binary ng isang proyekto sa Seoul at isa sa Tokyo kung pareho ang platform ng runner at bersiyon ng provider. Paano kung may sariling mirror path ang bawat proyekto pero iisang file ang tinutukoy ng mga path? Inaasahan naming makakatipid sa disk at magagamit muli ng operating system ang mga pahina ng file na nasa RAM na. Sinukat namin nang hiwalay sa tatlong proyekto ang espasyo sa disk, ang mga pahina ng file sa RAM at ang memory na ginamit ng mga proseso ng Terraform.
 
-## Saan nakaimbak ang mga file
+## Pagsukat gamit ang pribadong serbisyo ng Fargate {#fargate}
+
+May sariling VPC sa dalawang Availability Zone ang bawat proyekto. Tinatanggap ng pampublikong ALB ang /32 address ng test client. Kinukuha ng dalawang pribadong task ang parehong image digest mula sa regional ECR. Gumagamit ang ECR at Logs ng interface endpoints at ang mga image layer ng S3 gateway endpoint.
+
+![Pagsukat gamit ang pribadong serbisyo ng Fargate](fargate.svg)
+
+| Paraan | Disk · MiB | File cache · MiB | RSS ng plan o query · MiB | Handa ang HTTP · s | Pagtanggal · s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AWS CLI | — | — | {{n:87.59}} | {{n:54.79}} | {{n:240.04}} |
+| Terraform CLI | {{n:1166.39}} | {{n:100.75}} | {{n:440.98}} | {{n:54.98}} | {{n:233.56}} |
+| Docker | {{n:985.77}} | {{n:985.69}} | {{n:446.57}} | {{n:54.96}} | {{n:243.59}} |
+| PODBAG | {{n:985.76}} | {{n:985.69}} | {{n:442.62}} | {{n:60.80}} | {{n:233.49}} |
+| PODBAG + links | {{n:328.65}} | {{n:328.56}} | {{n:463.48}} | {{n:60.41}} | {{n:234.04}} |
+
+Kabuuan ng tatlong mirror ang disk at file cache. Median ng isang takbo kada proyekto ang ibang column. Direktang tumatawag ang AWS CLI sa ECS. Ginagamit ng Terraform ang kasalukuyang state ng imprastraktura. May laman na ang cache ng macOS.
+
+Nakatipid ang hard links ng {{n:657.11}} MiB ({{n:66.66}}%) sa disk at {{n:657.12}} MiB sa resident file pages kumpara sa karaniwang PODBAG. Sa tatlong offline init sa Docker volume na may parehong hard links, {{n:328.64}} MiB ang disk at {{n:328.56}} MiB ang cache.
+
+Pumasa ang lahat ng 15 deployment sa HTTP 200 check ng ALB at sa pagsusuri ng tugon sa bawat task. Bawat isa ay may dalawang healthy target at parehong tama ang digest ng mga task. Ang reservation ay 512 MiB kada task. Ang RSS ng app ay {{n:0.39}}–{{n:0.43}} MiB.
+
+Nananatili ang network at ALB sa pagitan ng mga takbo. Pagkatapos ng paglilinis, zero ang natirang test resources sa mga kategoryang sinuri sa dalawang rehiyon. Sa audit, 6 lumang task definition revision ang nasa DELETE_IN_PROGRESS.
+
+[Imprastraktura](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/README.md) · [Mga sukat](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/measurements.json) · [AWS ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) · [ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/delete-task-definition-v2.html)
+
+## Unang pagsubok gamit ang VPC at security group
 
 May sariling Terraform root ang development sa Seoul, production sa Seoul at production sa Tokyo. Bawat root ay gumagawa ng isang VPC at isang security group na walang inbound o outbound rule. Iisang opisyal na Terraform image ang gamit sa labas ng AWS. Bineberipika ng publisher ang package gamit ang lock file, kinukuha ang hash ng bawat file at gumagawa ng hard link sa mga mirror. Read-only ang mount ng mga proyekto.
 

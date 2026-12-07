@@ -4,7 +4,7 @@ date: 2026-12-08
 author: team
 categories: [engineering, benchmarks]
 tags: [aws, terraform, storage]
-summary: "三个项目各自复制文件时占用 985.77 MiB。保留各自的路径并改用硬链接后，占用 328.64 MiB。"
+summary: "在首尔和东京的三个项目部署 Fargate 服务。用硬链接共享提供程序节省了 657.11 MiB 本地磁盘，并在 Docker 卷上验证了同一布局。"
 image: architecture.png
 image_alt: "AWS 云内的首尔和东京 VPC，以及云外的 Terraform 执行端和提供程序卷。"
 draft: false
@@ -14,7 +14,31 @@ PODBAG 按文件管理容器镜像。如果多个镜像包含内容相同的文�
 
 一个项目部署在首尔，另一个部署在东京。只要运行平台和 AWS 提供程序版本相同，两者就可以使用完全相同的提供程序二进制文件。如果每个项目保留独立的镜像目录，但让这些路径指向同一个文件，会怎样？我们预期这样能节省磁盘空间，也能让操作系统复用已经载入内存的文件页。为验证这个想法，我们在三个项目中分别测量了磁盘占用、文件驻留页和 Terraform 进程内存。
 
-## 文件放在哪里
+## 在私有 Fargate 服务上重新测量 {#fargate}
+
+首尔开发、首尔生产和东京生产各有一个跨两个可用区的 VPC。公网 ALB 仅允许测试客户端的 /32 地址。两个私有 Fargate 任务从区域 ECR 拉取相同摘要的镜像。ECR 和日志使用接口端点，镜像层通过 S3 网关端点获取。
+
+![在私有 Fargate 服务上重新测量](fargate.svg)
+
+| 方式 | 镜像目录 · MiB | 文件缓存 · MiB | 计划或查询 RSS · MiB | HTTP 就绪 · 秒 | 删除 · 秒 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AWS CLI | — | — | {{n:87.59}} | {{n:54.79}} | {{n:240.04}} |
+| Terraform CLI | {{n:1166.39}} | {{n:100.75}} | {{n:440.98}} | {{n:54.98}} | {{n:233.56}} |
+| Docker | {{n:985.77}} | {{n:985.69}} | {{n:446.57}} | {{n:54.96}} | {{n:243.59}} |
+| PODBAG | {{n:985.76}} | {{n:985.69}} | {{n:442.62}} | {{n:60.80}} | {{n:233.49}} |
+| PODBAG + links | {{n:328.65}} | {{n:328.56}} | {{n:463.48}} | {{n:60.41}} | {{n:234.04}} |
+
+磁盘和文件缓存是三个目录的总量。其余列是三个根模块各运行一次的中位数。AWS CLI 直接查询 ECS。Terraform 计划复用已有基础设施状态。macOS 保留原有缓存。
+
+与普通 PODBAG 相比，硬链接节省了 {{n:657.11}} MiB（{{n:66.66}}%）磁盘和 {{n:657.12}} MiB 常驻文件页。Docker 卷的三次离线初始化也只保留一份文件，磁盘为 {{n:328.64}} MiB，缓存为 {{n:328.56}} MiB。
+
+15 次部署均通过 ALB 的 HTTP 200 健康检查和任务内的响应内容检查，两个目标健康，两个任务的镜像摘要均匹配。每个任务预留 512 MiB，应用进程 RSS 为 {{n:0.39}}–{{n:0.43}} MiB。
+
+每轮保留网络和 ALB。销毁后，两个区域中所查的测试资源均为零。 审计时，有 6 个已停用的任务定义修订版本仍为 DELETE_IN_PROGRESS。
+
+[配置](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/README.md) · [原始数据](https://github.com/SteelCrab/podbag/blob/46fc4dd0aa3e7fb6efc0bc930eb78ca03c0e9d4a/dev/bench/terraform-fargate/measurements.json) · [AWS ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html) · [ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/delete-task-definition-v2.html)
+
+## 初次实验的 VPC 和安全组
 
 开发环境首尔、生产环境首尔和生产环境东京各有一个根模块。每个根模块创建一个 VPC 和一个没有出入站规则的应用安全组。AWS 外部的执行端共用一种官方 Terraform 容器镜像。发布脚本按锁文件验证软件包，计算文件哈希，再将同一份文件硬链接到各个目录。项目以只读方式挂载卷。
 
