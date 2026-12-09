@@ -390,9 +390,12 @@ def main():
     shutil.copytree(SITE / "home", out / "home")
     # `curl -fsSL https://podbag.dev/install.sh | sh` gets the same script as the repository.
     shutil.copy(REPO / "install.sh", out / "install.sh")
-    for picture in sorted((REPO / "docs/images").iterdir()):
-        if picture.suffix in (".svg", ".png", ".jpg"):
-            shutil.copy(picture, out / "images" / picture.name)
+    pictures = REPO / "docs/images"
+    for picture in sorted(pictures.rglob("*")):
+        if picture.is_file() and picture.suffix in (".svg", ".png", ".jpg"):
+            target = out / "images" / picture.relative_to(pictures)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(picture, target)
     (out / "media").mkdir()
     for video in sorted((REPO / "docs/media").glob("*.mp4")):
         shutil.copy(video, out / "media" / video.name)
