@@ -1,4 +1,4 @@
-このガイドは Podbag 0.5.0 に対応しています。まずコンテナを一つ実行して、停止してみましょう。
+このガイドは Podbag 0.6.1 に対応しています。まずコンテナを一つ実行して、停止してみましょう。
 
 ## 操作方法を選ぶ {#choose}
 
@@ -12,8 +12,8 @@
 
 ## インストールする {#install}
 
-- **Linux** では[インストールページ](/#install)から、ディストリビューションに合ったパッケージを取得します。エンジンには Linux 5.12 以上と cgroup v2 が必要です。インストール後に `podbag check` で動作条件を確認します。
-- **macOS** では Apple silicon または Intel 用の DMG を選びます。アプリを「アプリケーション」フォルダに移します。初回起動がブロックされたら、システム設定の「プライバシーとセキュリティ」で Podbag の「このまま開く」を選びます。コンテナは Linux 仮想マシンで動きます。
+- **Linux** では[インストールページ](/#install)から、ディストリビューションに合ったパッケージを取得します。Debian と Ubuntu は `.deb`、Fedora は `.rpm`、Arch Linux は `.pkg.tar.zst` です。Arch のパッケージは `sudo pacman -U <ファイル>` でインストールします。NixOS では、[NixOS](/docs/reference/#nixos) の説明に従ってリポジトリの flake を追加します。エンジンには Linux 5.12 以上と cgroup v2 が必要です。インストール後に `podbag check` で動作条件を確認します。
+- **macOS** では Apple silicon のみに対応しています。DMG をダウンロードし、アプリを「アプリケーション」フォルダに移します。Intel Mac では [Podbag 0.6.0](https://github.com/SteelCrab/podbag/releases/tag/v0.6.0) の CLI または Desktop を使います。初回起動がブロックされたら、システム設定の「プライバシーとセキュリティ」で Podbag の「このまま開く」を選びます。コンテナは Linux 仮想マシンで動きます。
 - **Windows** は実験的対応です。管理者の PowerShell で `wsl --install` を実行し、再起動します。CPU に合った MSI または実行ファイルを取得します。ファイルを `podbag.exe` に改名した場合は、そのフォルダで `.\podbag.exe --version` を実行します。
 
 Linux と macOS で CLI のみを入れるには、次のコマンドを実行します。デスクトップアプリからは **設定 → ターミナルコマンド** で追加できます。
@@ -51,7 +51,7 @@ podbag rm podbag-web
 
 GUI と TUI の上部で選択中のエンジンを確認します。`podbag ps` は Podbag エンジンを参照します。アプリで Docker など別のエンジンに接続している場合、そのエンジンのリソースが表示されます。`podbag engine status` でアプリの接続先を確認します。`podbag info` では Podbag エンジンのバージョン、コンテナとイメージの数、ストレージを確認できます。
 
-`docker` コマンドの接続先は `podbag system docker status` で確認します。[CLI ガイド](/docs/cli/#docker)に切り替えと復元方法があります。`podbag compose` は、この接続先を変えずに Podbag で Docker Compose を実行します。
+`docker` コマンドの接続先は `podbag system docker status` で確認します。[CLI ガイド](/docs/cli/#docker)に切り替えと復元方法があります。`podbag compose` は、この接続先を変えずに Podbag で Compose プロジェクトを実行します。Docker Compose プラグインがない場合は、Podbag に組み込まれた Compose コマンドを使います。
 
 ## 次に試すこと {#next}
 

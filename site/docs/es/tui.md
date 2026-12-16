@@ -1,4 +1,4 @@
-La TUI se ejecuta en la terminal y admite el teclado y el ratón. Esta guía corresponde a Podbag 0.5.0.
+La TUI se ejecuta en la terminal y admite el teclado y el ratón. Esta guía corresponde a Podbag 0.6.1.
 
 ## Abre la TUI y elige un motor {#open}
 
@@ -30,6 +30,7 @@ Usa una terminal de al menos 80×24. Mira el motor en la parte superior. Cuando 
 | `R` | Abre **Ejecutar contenedor**. |
 | `F6`, `F7`, `F8`, `F9` | Abre Kubernetes, Migración, Tutoriales o Ajustes. |
 | `F10`, `F11`, `F12` | Abre Modelos, Extensiones o Constructores. |
+| `W`, `T` | Con el motor local de Podbag, abre Entornos aislados de Git o Terraform. |
 | `V` | Inicia o detiene la VM local de Podbag. Pide confirmación antes de detenerla. |
 | `N` | Muestra los últimos 50 resultados de tareas. |
 | `b`, `[`, `]` | Muestra u oculta la barra lateral, o ajusta su ancho. |
@@ -57,11 +58,13 @@ Las acciones dependen del motor y de las CLI instaladas.
 3. Introduce el nombre o la referencia completa de la imagen. Si tu motor permite buscar en Docker Hub, elige el resultado con las flechas y selecciona una etiqueta. Pulsa `Enter` para descargar.
 4. Para copiar desde Docker local, elige Podbag y pulsa `M` en Imágenes. Marca etiquetas con `Space` y revisa con `Enter`.
 
-## Kubernetes, migraciones y Training {#tools}
+## Kubernetes, migraciones, sandboxes y Training {#tools}
 
 - Pulsa `F6` para abrir Kubernetes. Elige **Instalar Kubernetes local** o **Administrar el clúster local** para crear, restablecer o quitar el clúster Kind local. Elige la versión de Kubernetes, el número de nodos y el entorno de ejecución de pods. La tarea sigue en marcha si sales de la pantalla de progreso.
 - Elige **Recursos de Kubernetes** para consultar un clúster. Instala `kubectl` en el equipo. Elige un contexto y un espacio de nombres. Consulta Pods, Services, Deployments y PVC. En OpenShift, abre o inspecciona las Routes. Puedes filtrar e inspeccionar el JSON.
 - Pulsa `F7` para abrir la migración. Elige motor o clúster de origen, recurso y destino. Revisa el plan y, cuando termine la copia, la verificación del destino.
+- Pulsa `W` para abrir **Entornos aislados de Git** con el motor local de Podbag. Elige una rama del repositorio actual para crear un sandbox con un nombre sugerido, o usa **Opciones** para indicar un nombre o una imagen de ejecución. Selecciona un espacio de trabajo para abrir un shell en `/workspace`, guardar un parche de Git o mostrar el **Comando del servidor MCP** para un agente de programación. [Detalles de los sandboxes de Git](/docs/reference/#sandboxes-from-git-commits)
+- Pulsa `T` o elige **Acciones → Terraform** con el motor local de Podbag. Introduce el directorio del proyecto y la versión del proveedor AWS, y después ejecuta `init`, `validate` o `plan`. Borra la versión para usar la instalación normal de proveedores del proyecto. [Detalles de Terraform](/docs/reference/#terraform-projects)
 - Pulsa `F8` para abrir tutoriales. Consulta y busca los módulos de Training. Después abre una guía o inicia su práctica en la CLI o la TUI. También puedes instalar un ejercicio local `.podbag`.
 - Usa `podbag lab start <module> --tui` para abrir un ejercicio web en la TUI. Pulsa `:` para abrir el shell de práctica o `o` cuando el paso pida abrir una página web. [Prácticas con la TUI](/training/tui/)
 - Pulsa `F10` para Modelos con un motor local de Ollama, `F11` para Extensiones y `F12` para los constructores de Buildx.

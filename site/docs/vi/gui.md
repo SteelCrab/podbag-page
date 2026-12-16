@@ -1,4 +1,4 @@
-Dùng Podbag Desktop để quản lý container, image, volume, mạng và Kubernetes. Hướng dẫn này dùng Podbag 0.5.0.
+Dùng Podbag Desktop để quản lý container, image, volume, mạng, sandbox Git, dự án Terraform và Kubernetes. Hướng dẫn này dùng Podbag 0.6.1.
 
 ![Danh sách container, engine và thanh bên trong Podbag Desktop](/home/desktop-vi-light.png)
 
@@ -35,6 +35,16 @@ Từ danh sách, khởi động, dừng, khởi động lại hoặc xóa contai
 - Trong **Mạng**, xem tên, trình điều khiển và kết nối. Có thể xóa mạng không dùng.
 - Trong **Cài đặt → Mạng**, thay đổi bridge mặc định và DNS tích hợp của engine Podbag. [Cấu hình mạng](/docs/reference/#desktop-network-settings)
 
+## Sandbox Git và Terraform {#projects}
+
+Chọn engine Podbag cục bộ để dùng các trang này.
+
+1. Mở **Sandbox Git** rồi chọn **Sandbox mới**. Chọn một kho cục bộ bằng **Duyệt…** rồi chọn nhánh, hoặc nhập commit hay tham chiếu Git khác. Dùng **Tùy chọn** để đặt tên không gian làm việc hoặc image runtime. Sau đó chọn **Tạo sandbox**. Với kho chưa có commit, chọn **Tạo commit đầu và sandbox**.
+2. Chọn một không gian làm việc để mở shell trong `/workspace`, đổi tên hoặc chọn **Lưu bản vá Git** để xuất các thay đổi. Các không gian làm việc từ cùng một commit chỉ lưu tệp giống nhau một lần. Mỗi không gian làm việc giữ thay đổi riêng. **Hướng dẫn nhanh** hiển thị lại các bước.
+3. Để kết nối tác nhân lập trình, chọn một không gian làm việc rồi chọn **Sao chép cấu hình MCP**. Để tác nhân tạo không gian làm việc trong một kho, chọn **Sao chép cấu hình MCP của kho** trong **Sandbox mới**. Dán mục này vào phần cấu hình máy chủ MCP của tác nhân rồi tải lại cấu hình. [Chi tiết sandbox Git](/docs/reference/#sandboxes-from-git-commits)
+
+Mở **Terraform** để chạy `init`, `validate` hoặc `plan` trong một dự án. Nhập đường dẫn tuyệt đối của thư mục dự án và phiên bản trình cung cấp AWS. Các dự án cùng phiên bản dùng chung một bản sao trình cung cấp cục bộ chỉ đọc. Sau `init`, một thẻ so sánh tổng kích thước tệp của dự án với dung lượng đĩa mà bản sao dùng. Để trống phiên bản để dùng cách cài trình cung cấp thông thường của dự án. [Chi tiết Terraform](/docs/reference/#terraform-projects)
+
 ## Kubernetes và di chuyển {#kubernetes}
 
 1. Cài `kubectl` trên máy. Mở **Kubernetes** để xem **Cụm**: cụm cục bộ và các context trong kubeconfig. **Trạng thái** hiển thị **Đã kết nối** hoặc **Không kết nối được**.
@@ -61,9 +71,9 @@ Trong **Di chuyển**, chọn engine hoặc Kubernetes. Chọn nguồn, tài ngu
 | Khởi động và thông báo | Mở ứng dụng khi đăng nhập. Hiện hoặc ẩn thông báo thường. Lỗi luôn hiển thị. |
 | Cấu hình engine | Đọc và sửa `config.toml` cục bộ. Xác thực bản nháp hoặc xác thực rồi lưu. |
 | Proxy registry | Thiết lập nơi chuyển tiếp yêu cầu registry. [Chi tiết proxy](/docs/reference/#registry-proxies) |
-| Linux VM | Trên macOS, chạy, dừng, khởi động lại VM và đặt CPU, bộ nhớ, thời gian chờ, thư mục chia sẻ và đĩa. Sau khi VM tự tắt vì nhàn rỗi, trạng thái là **Chế độ ngủ**. Trên Windows, xem, chạy hoặc dừng WSL. [Chi tiết VM](/docs/reference/#macos) |
+| Linux VM | Trên macOS, chạy, dừng, khởi động lại VM và đặt CPU, bộ nhớ, thời gian chờ, thư mục chia sẻ và đĩa. Sau khi VM tự tắt vì nhàn rỗi, trạng thái là **Chế độ ngủ**. Desktop hỏi trước khi dừng hoặc khởi động lại VM có thể đang chạy container. Trên Windows, xem, chạy hoặc dừng WSL. [Chi tiết VM](/docs/reference/#macos) |
 | Thư mục đồng bộ | Trên macOS, đồng bộ thư mục giữa máy và VM. Thêm thư mục hoặc đồng bộ ngay. [Chi tiết đồng bộ](/docs/reference/#synchronized-shares) |
-| Giới thiệu và cập nhật | Xem phiên bản ứng dụng và CLI. Có thể cập nhật từ Cài đặt nếu đã cài ứng dụng bằng gói phát hành. |
+| Giới thiệu và cập nhật | Xem phiên bản ứng dụng và CLI. Khi có phiên bản mới, thanh trạng thái hiển thị nút cập nhật. Có thể cập nhật từ Cài đặt nếu đã cài ứng dụng bằng gói phát hành. Trên Arch Linux, cài gói mới bằng `pacman -U`. |
 | Lệnh terminal | Dùng `podbag` đi kèm trong terminal. Xem đường dẫn của CLI được cài riêng. |
 | Lệnh Docker | Đổi đích của `docker` sang Podbag hoặc khôi phục context cũ từ thanh trạng thái hoặc Cài đặt. Shell có `DOCKER_HOST` tiếp tục dùng địa chỉ đã đặt. |
 

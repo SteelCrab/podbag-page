@@ -1,4 +1,4 @@
-用 Podbag Desktop 管理容器、镜像、卷、网络和 Kubernetes。本指南适用于 Podbag 0.5.0。
+用 Podbag Desktop 管理容器、镜像、卷、网络、Git 沙箱、Terraform 项目和 Kubernetes。本指南适用于 Podbag 0.6.1。
 
 ![Podbag Desktop 的容器列表、引擎和侧边栏](/home/desktop-zh-CN-light.png)
 
@@ -35,6 +35,16 @@
 - 在 **网络** 中查看名称、驱动和连接。可以删除未使用的网络。
 - 在 **设置 → 网络** 中更改 Podbag 引擎的默认网桥和内置 DNS。[网络设置详情](/docs/reference/#desktop-network-settings)
 
+## Git 沙箱和 Terraform {#projects}
+
+选择本地 Podbag 引擎后才能使用这些页面。
+
+1. 打开 **Git 沙箱**，选择 **新建沙箱**。用 **浏览…** 选择本地仓库并选择分支，或输入提交或其他 Git 引用。在 **选项** 中设置工作区名称或运行时镜像。然后选择 **创建沙箱**。仓库中还没有提交时，选择 **创建首次提交和沙箱**。
+2. 选择工作区，可以在 `/workspace` 中打开其 shell、重命名工作区，或用 **保存 Git 补丁** 导出修改。基于同一提交的工作区，相同的文件只存储一次。每个工作区单独保存自己的修改。**快速指南** 会再次显示这些步骤。
+3. 要连接编码智能体，选择工作区，再选择 **复制 MCP 设置**。要让智能体在仓库中创建工作区，在 **新建沙箱** 下选择 **复制仓库 MCP 设置**。将该条目粘贴到智能体的 MCP 服务器设置中，然后重新加载设置。[Git 沙箱详情](/docs/reference/#sandboxes-from-git-commits)
+
+打开 **Terraform**，在项目中运行 `init`、`validate` 或 `plan`。输入项目文件夹的绝对路径和 AWS 提供程序版本。版本相同的项目共用一个只读的本地提供程序镜像。`init` 之后，卡片会对比项目文件总量和镜像的磁盘占用。版本留空时，使用项目常规的提供程序安装方式。[Terraform 详情](/docs/reference/#terraform-projects)
+
 ## Kubernetes 和迁移 {#kubernetes}
 
 1. 在主机上安装 `kubectl`。打开 **Kubernetes** 查看 **集群**：本地集群和 kubeconfig 中的上下文。**状态** 显示 **已连接** 或 **无法连接**。
@@ -61,9 +71,9 @@
 | 启动和通知 | 设置登录时启动。选择是否显示常规通知。错误仍会显示。 |
 | 引擎配置 | 编辑本地 Podbag 的 `config.toml`。可以只验证，也可以验证后保存。 |
 | 镜像仓库代理 | 配置转发仓库请求的端点。[代理详情](/docs/reference/#registry-proxies) |
-| Linux 虚拟机 | macOS 上管理启动、停止、重启、CPU、内存、空闲时间、共享和磁盘。空闲关机后，状态为 **睡眠模式**。Windows 上可以查看、启动或停止 WSL。[虚拟机详情](/docs/reference/#macos) |
+| Linux 虚拟机 | macOS 上管理启动、停止、重启、CPU、内存、空闲时间、共享和磁盘。空闲关机后，状态为 **睡眠模式**。停止或重启可能有容器在运行的虚拟机前，桌面应用会先确认。Windows 上可以查看、启动或停止 WSL。[虚拟机详情](/docs/reference/#macos) |
 | 同步共享文件夹 | 在 macOS 主机与虚拟机之间同步文件夹。可添加共享或立即同步。[同步详情](/docs/reference/#synchronized-shares) |
-| 关于和更新 | 查看应用与 CLI 版本。通过发布软件包安装的应用可以在设置中更新。 |
+| 关于和更新 | 查看应用与 CLI 版本。有新版本时，状态栏会显示更新按钮。通过发布软件包安装的应用可以在设置中更新。在 Arch Linux 上，用 `pacman -U` 安装新软件包。 |
 | 终端命令 | 让终端可以使用应用自带的 `podbag`。如果单独安装了 CLI，也可以查看其路径。 |
 | Docker 命令 | 从状态栏或设置将 `docker` 切换到 Podbag，或恢复以前的上下文。设置了 `DOCKER_HOST` 的终端优先使用该地址。 |
 

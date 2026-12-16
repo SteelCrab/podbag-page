@@ -1,4 +1,4 @@
-This guide is based on Podbag 0.5.0. Start by running and stopping one container.
+This guide is based on Podbag 0.6.1. Start by running and stopping one container.
 
 ## Choose an interface {#choose}
 
@@ -12,8 +12,8 @@ An **image** contains files needed to run an app. A **container** is an environm
 
 ## Install Podbag {#install}
 
-- On **Linux**, get the package for your distribution from the [installation page](/#install). The engine needs Linux 5.12 or later and cgroup v2. Run `podbag check` after installing to check the host.
-- On **macOS**, download the DMG for Apple silicon or Intel. Move the app to Applications. If macOS blocks the first launch, open **System Settings → Privacy & Security** and choose **Open Anyway** for Podbag. A Linux virtual machine runs the containers.
+- On **Linux**, get the package for your distribution from the [installation page](/#install): `.deb` for Debian and Ubuntu, `.rpm` for Fedora, or `.pkg.tar.zst` for Arch Linux. Install the Arch package with `sudo pacman -U <file>`. On NixOS, add the repository flake as described in [NixOS](/docs/reference/#nixos). The engine needs Linux 5.12 or later and cgroup v2. Run `podbag check` after installing to check the host.
+- On **macOS**, Podbag supports Apple silicon only. Download the DMG and move the app to Applications. On an Intel Mac, use the CLI or Desktop from [Podbag 0.6.0](https://github.com/SteelCrab/podbag/releases/tag/v0.6.0). If macOS blocks the first launch, open **System Settings → Privacy & Security** and choose **Open Anyway** for Podbag. A Linux virtual machine runs the containers.
 - **Windows** support is experimental. Run `wsl --install` in an administrator PowerShell and restart Windows. Install the MSI for your CPU or download the release executable. If you renamed the executable to `podbag.exe`, run `.\podbag.exe --version` from its folder.
 
 For the CLI alone on Linux or macOS, run these commands. If you installed the app, you can also add `podbag` from **Settings → Terminal command**.
@@ -51,7 +51,7 @@ In the **TUI**, open `podbag tui` and press `R` to open **Run container**. Enter
 
 Check the selected engine at the top of the GUI or TUI. `podbag ps` queries the Podbag engine. If the app is connected to Docker or another engine, it shows resources on that engine. Run `podbag engine status` to check the selected engine. Run `podbag info` to see the Podbag engine's version, container and image counts, and storage.
 
-The `docker` command has its own target. Run `podbag system docker status` to check it. The [command-line guide](/docs/cli/#docker) explains how to switch and restore it. `podbag compose` runs Docker Compose against Podbag without changing that target.
+The `docker` command has its own target. Run `podbag system docker status` to check it. The [command-line guide](/docs/cli/#docker) explains how to switch and restore it. `podbag compose` runs Compose projects against Podbag without changing that target. Without the Docker Compose plugin, it uses Podbag's built-in Compose commands.
 
 ## Next steps {#next}
 

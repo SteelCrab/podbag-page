@@ -1,4 +1,4 @@
-Podbag 0.5.0 の公開コマンドを作業別に説明します。表のコマンドの前に `podbag` を付けます。`<名前>` などは実際の値に置き換えます。引数とオプションの全一覧は、インストール済みのバージョンのヘルプで確認します。
+Podbag 0.6.1 の公開コマンドを作業別に説明します。表のコマンドの前に `podbag` を付けます。`<名前>` などは実際の値に置き換えます。引数とオプションの全一覧は、インストール済みのバージョンのヘルプで確認します。
 
 ```sh
 podbag --help
@@ -76,16 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI、Compose、buildx {#docker}
 
-Linux と macOS では、`compose` が Podbag のソケットに対して Docker Compose を実行します。`docker` のコンテキストは変わりません。先に Docker CLI と Compose プラグインを入れます。Linux では別のターミナルで `podbag system service --timeout 0` を実行するか、その systemd ソケットを有効にします。macOS では Podbag VM がソケットを提供します。
+Linux と macOS では、`compose` が Podbag のソケットに対して Compose プロジェクトを実行します。`docker` のコンテキストは変わりません。`docker compose version` が動く場合は、Docker Compose プラグインを使います。それ以外の場合は、組み込みのコマンド `version`、`config`、`build`、`up`、`down`、`ps`、`logs`、`exec`、`run` を使います。これらは必要に応じて Linux のサービスまたは macOS の VM を起動します。Docker が入っていても組み込みのコマンドを使うには、`PODBAG_COMPOSE_PROVIDER=native` を設定します。一つのプロジェクトでは、最後まで同じプロバイダーを使います。
 
 ```sh
 # Compose コマンドは compose.yaml のあるプロジェクトで実行します。
-podbag compose up -d
+export PODBAG_COMPOSE_PROVIDER=native
+podbag compose config --services
+podbag compose up -d --build
 podbag compose ps
+podbag compose logs
 podbag compose down
 ```
 
-`system service` は Unix ソケットで Docker Engine API を提供します。`--socket` でパス、`--timeout` で待機時間を設定します。`--print-units` で systemd のソケット起動用ユニットを出力します。Linux では `--buildkit` で BuildKit を有効にします。`system dial-stdio` は標準入出力をソケットに接続します。
+`up -d --build` は、先に各サービスの Dockerfile からビルドします。オーバーライドファイルには `-f`、変数には `--env-file`、任意のサービスには `--profile` を使います。出力に接続する `up` などで Docker プラグインを必須にするには、`PODBAG_COMPOSE_PROVIDER=docker` を設定します。Linux でプラグインを使う場合は、別のターミナルで `podbag system service --timeout 0` を実行するか、その systemd ソケットを有効にします。macOS では Podbag VM がソケットを提供します。
+
+`system service` は Unix ソケットで Docker Engine API を提供します。`--socket` でパスを設定します。既定の Linux サービスは、エンジンの処理がない状態が 60 秒続くとスリープし、次のコマンドで再び起動します。変更するには `PODBAG_ENGINE_IDLE` を秒単位で設定します（`0` でスリープしません）。`--timeout` を明示すると、開いている接続がない時間を数えます。`--print-units` で systemd のソケット起動用ユニットを出力します。Linux では `--buildkit` で BuildKit を有効にします。`system dial-stdio` は標準入出力をソケットに接続します。
 
 ```sh
 podbag system docker status
@@ -96,7 +101,7 @@ podbag system docker restore
 
 `system docker use` は `docker` のコンテキストを Podbag に切り替えます。`restore` で元に戻します。`DOCKER_HOST` が設定されたシェルではそのアドレスが優先されます。一度だけ接続先を変えるには `docker --host <socket>` を使います。
 
-ファイルのコピーには `docker cp` を使います。アーカイブ、Compose、Docker CLI ビルド、buildx は API の対応範囲とドライバー要件を確認します。[Docker 互換性](/docs/reference/#docker-api) · [buildx の設定](/docs/reference/#buildx)
+ファイルのコピーには `docker cp` を使います。アーカイブ、Compose、Docker CLI ビルド、buildx は API の対応範囲とドライバー要件を確認します。[Docker 互換性](/docs/reference/#docker-api) · [Compose の詳細](/docs/reference/#docker-compose) · [buildx の設定](/docs/reference/#buildx)
 
 ## エンジン切り替えと移行 {#engines}
 
@@ -117,14 +122,17 @@ podbag migrate --from docker --to podbag image alpine:latest
 
 ## コーディング作業用サンドボックス {#sandbox}
 
-`sandbox` は、ワークスペースの専用コピーを持つコンテナでコマンドを実行します。作業ごとにサンドボックスを一つ作ります。`--network` を付けない限り、サンドボックスにはネットワークがありません。すべてのケーパビリティを外します。既定の制限は CPU 1 個、メモリ 1 GiB、プロセス 256 個です。
+`sandbox` は、専用の書き込み可能なワークスペースを持つコンテナでコマンドを実行します。ワークスペースは、ディレクトリのコピーか、ローカル Git リポジトリのコミットです。作業ごとにサンドボックスを一つ作ります。`--network` を付けない限り、サンドボックスにはネットワークがありません。すべてのケーパビリティを外します。既定の制限は CPU 1 個、メモリ 1 GiB、プロセス 256 個です。
 
 | コマンド | 操作 |
 |---|---|
-| `sandbox create` | ディレクトリを新しいサンドボックスの `/workspace` にコピーします。`--name`、`--image`、`--workspace` を指定します。制限は `--cpus`、`--memory`、`--pids-limit` で変えます。 |
+| `sandbox create` | `--workspace` でディレクトリを新しいサンドボックスの `/workspace` にコピーします。または、`--repo` と `--ref`（既定は `HEAD`）でコミットから開始します。`--name` と `--image` を指定します。制限は `--cpus`、`--memory`、`--pids-limit` で変えます。 |
+| `sandbox branches`, `sandbox list` | リポジトリの現在のブランチとローカルブランチを一覧表示するか、サンドボックスと固定されたリビジョンを一覧表示します。スクリプトには `--json` を付けます。 |
 | `sandbox exec` | ワークスペースでコマンドを実行します。Podbag はその終了コードを返します。標準入力を渡すには `--interactive` を使います。 |
 | `sandbox stop`, `sandbox start` | ファイルを残したままサンドボックスを停止するか、再び開始します。 |
-| `sandbox export`, `sandbox rm` | ワークスペースを tar アーカイブとして標準出力に書き出すか、サンドボックスを削除します。元のディレクトリは変わりません。 |
+| `sandbox patch` | Git サンドボックスの追加、変更、削除を Git パッチとして標準出力に書き出します。 |
+| `sandbox export`, `sandbox rm` | ワークスペースを tar アーカイブとして標準出力に書き出すか、サンドボックスを削除します。元のディレクトリやリポジトリは変わりません。 |
+| `sandbox mcp` | サンドボックスのツールを stdio の MCP でコーディングエージェントに提供します。一つのワークスペースには `--sandbox <名前>`、エージェントにリポジトリでワークスペースを作らせるには `--repo <パス>` を使います。`--check` で先に対象を検証します。 |
 
 ```sh
 podbag sandbox create --name agent-tests --image node:22 --workspace .
@@ -134,7 +142,18 @@ podbag sandbox export agent-tests > agent-tests.tar
 podbag sandbox rm agent-tests
 ```
 
-ワークスペースのコピーには隠しファイルも含まれます。秘密の情報はこのディレクトリの外に置きます。[サンドボックスの詳細](/docs/reference/#coding-task-sandboxes)
+チェックアウトを切り替えずにブランチで作業するには、リポジトリから開始します。
+
+```sh
+podbag sandbox branches --repo .
+podbag sandbox create --name agent-git --image node:22 --repo . --ref main
+podbag sandbox exec agent-git -- npm test
+podbag sandbox patch agent-git > agent-git.patch
+podbag sandbox rm agent-git
+git apply --check agent-git.patch
+```
+
+同じコミットから作ったサンドボックスは、同じファイルを一度だけ保存します。エンジンには Git が必要です。macOS では Podbag VM が Git を提供します。ディレクトリのコピーには隠しファイルも含まれるため、秘密の情報はディレクトリの外に置きます。[サンドボックスの詳細](/docs/reference/#coding-task-sandboxes) · [Git サンドボックスと MCP](/docs/reference/#sandboxes-from-git-commits)
 
 ## Swarm {#swarm}
 
@@ -155,12 +174,13 @@ podbag swarm leave --force
 
 ホストをまたぐサービスネットワークとイングレスルーティングメッシュには、root で動く Linux ノードが必要です。[Swarm モード](/docs/reference/#swarm-mode)
 
-## Kubernetes、Training、設定 {#tools}
+## Kubernetes、Terraform、Training、設定 {#tools}
 
 | コマンド | 操作 |
 |---|---|
 | `kube status`, `kube create`, `kube reset`, `kube delete` | Desktop と TUI も使うローカルの Kind クラスターを管理します。`create --nodes` でノード数を指定します。`create --runtime podbag` では Podbag が Pod を実行します（試験的）。リセットと削除はクラスターのワークロードとデータを消します。 |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | `kubectl` でコンテキストとリソースを確認します。単独の Pod、Service、Deployment、ファイルシステムの PVC をコピーします。対応コマンドで `--context`、`--namespace`、`-A` を指定できます。 |
+| `terraform init`, `terraform validate`, `terraform plan` | 現在のディレクトリ、または `--project` で指定したディレクトリで Terraform を実行します。`--aws-version`（既定は `5.0.0`）で、共有の読み取り専用ローカルミラーにある AWS プロバイダーのバージョンを選びます。プロジェクトの通常のプロバイダーインストールを使うには `--aws-version ''` を指定します。 |
 | `cri serve` | Linux で root として kubelet 用の CRI Unix ソケットを提供します。ソケット、CNI の設定と実行ファイルのパス、cgroup ドライバー、RuntimeClass ハンドラーを指定できます。 |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Training の一覧を同期し、モジュールを導入し、別環境で開始するか進捗ごと削除します。対応課題では `start --tui` で TUI を開きます。 |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | ボリュームと HTTP のチュートリアルを導入、確認、実行、自動化、削除します。`run --input` は JSON ファイルまたは標準入力を読みます。`session` は行ごとの JSON 操作を受け付けます。 |
@@ -169,7 +189,7 @@ podbag swarm leave --force
 | `settings registry list`, `settings registry show`, `settings registry host` | レジストリのプリセットとアカウントを一覧表示するか、変更可能なプリセットのホストを設定します。 |
 | `tui` | ターミナルのダッシュボードを開きます。`--engine`、`--settings`、`--no-mouse` を指定できます。 |
 
-[ローカルクラスター](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [TUI のショートカット](/docs/tui/#keys)
+[ローカルクラスター](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Terraform](/docs/reference/#terraform-projects) · [TUI のショートカット](/docs/tui/#keys)
 
 ## 診断、ストレージ、更新、仮想マシン {#system}
 
@@ -182,8 +202,8 @@ podbag swarm leave --force
 | `system compression`, `system compress`, `system decompress` | 自動圧縮の読み取りと変更、圧縮と事前展開を行います。`compression --after` で未使用期間を指定します。 |
 | `system config show`, `system config check`, `system config apply` | `config.toml` を JSON で表示し、標準入力から設定を検証するか、検証済みの編集を保存します。 |
 | `system registry-proxy`, `system network-settings` | レジストリプロキシ、既定ブリッジ、組み込み DNS を確認または変更します。 |
-| `upgrade` | CLI をリリースから更新します。`--check` で確認し、`--version` でバージョンを選びます。 |
-| `vm start`, `vm stop`, `vm restart`, `vm status` | macOS と Windows の Linux 環境を操作します。`status --json` は JSON で出力します。 |
+| `upgrade` | CLI と、インストール済みの Podbag Desktop を同じリリースから更新します。更新が必要な部分だけをダウンロードします。`--check` で新しいバージョンを確認し、スクリプトには `--json` を付けます。`--version` でバージョンを選びます。 |
+| `vm start`, `vm stop`, `vm restart`, `vm status` | macOS と Windows の Linux 環境を操作します。`status --json` は JSON で出力します。Windows では、Podbag の WSL ディストリビューションが 60 秒間使われないとスリープし、次のエンジンコマンドで起動します。 |
 | `vm logs`, `vm resources`, `vm set` (macOS) | コンソールログを見たり、CPU、メモリ、待機時の終了、共有パスを確認・設定したりします。 |
 | `vm sync list`, `vm sync add`, `vm sync now`, `vm sync remove` (macOS) | 同期フォルダーを一覧表示、追加、即時同期、削除します。 |
 | `vm storage`, `vm storage grow`, `vm storage move` (macOS) | 仮想ディスクを確認、拡張、移動します。 |

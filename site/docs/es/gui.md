@@ -1,4 +1,4 @@
-Podbag Desktop permite gestionar contenedores, imágenes, volúmenes, redes y Kubernetes. Esta guía corresponde a Podbag 0.5.0.
+Podbag Desktop permite gestionar contenedores, imágenes, volúmenes, redes, entornos aislados de Git, proyectos de Terraform y Kubernetes. Esta guía corresponde a Podbag 0.6.1.
 
 ![Lista de contenedores, motor y barra lateral de Podbag Desktop](/home/desktop-es-light.png)
 
@@ -35,6 +35,16 @@ Usa la lista para iniciar, detener, reiniciar o eliminar contenedores. En motore
 - En **Redes**, consulta los nombres, los controladores y las conexiones. Puedes eliminar las redes sin uso.
 - En **Ajustes → Red**, configura el puente predeterminado y el DNS integrado del motor Podbag. [Detalles de red](/docs/reference/#desktop-network-settings)
 
+## Entornos aislados de Git y Terraform {#projects}
+
+Selecciona el motor local de Podbag para usar estas páginas.
+
+1. Abre **Entornos aislados de Git** y elige **Nuevo entorno**. Selecciona un repositorio local con **Examinar…** y elige una rama, o introduce un commit u otra referencia de Git. Usa **Opciones** para indicar el nombre del espacio de trabajo o la imagen de ejecución. Después, selecciona **Crear entorno**. En un repositorio sin commits, selecciona **Crear commit inicial y sandbox**.
+2. Selecciona un espacio de trabajo para abrir su shell en `/workspace`, cambiarle el nombre o elegir **Guardar parche de Git** para exportar tus cambios. Los espacios de trabajo creados desde el mismo commit guardan una sola vez los archivos idénticos. Cada espacio de trabajo conserva sus propios cambios. **Guía rápida** vuelve a mostrar los pasos.
+3. Para conectar un agente de programación, selecciona un espacio de trabajo y elige **Copiar configuración MCP**. Para que el agente cree espacios de trabajo en un repositorio, elige **Copiar configuración MCP del repositorio** en **Nuevo entorno**. Pega la entrada en la configuración de servidores MCP del agente y vuelve a cargarla. [Detalles de los sandboxes de Git](/docs/reference/#sandboxes-from-git-commits)
+
+Abre **Terraform** para ejecutar `init`, `validate` o `plan` en un proyecto. Introduce la ruta absoluta de la carpeta del proyecto y una versión del proveedor AWS. Los proyectos con la misma versión comparten un espejo local de proveedores de solo lectura. Después de `init`, una tarjeta compara el total de archivos del proyecto con el uso de disco del espejo. Deja la versión vacía para usar la instalación normal de proveedores del proyecto. [Detalles de Terraform](/docs/reference/#terraform-projects)
+
 ## Kubernetes y migración {#kubernetes}
 
 1. Instala `kubectl` en el equipo. Abre **Kubernetes** para ver **Clústeres**: el clúster local y los contextos de tu kubeconfig. **Estado** muestra **Conectado** o **Sin conexión**.
@@ -61,9 +71,9 @@ En **Migrar**, elige motor o Kubernetes. Selecciona el origen, el recurso y el d
 | Inicio y notificaciones | Inicia la aplicación al entrar en la sesión. Elige si quieres ver notificaciones habituales. Los errores se muestran siempre. |
 | Configuración del motor | Lee y modifica el `config.toml` local. Valida los cambios o aplícalos tras validarlos. |
 | Proxy del registro | Configura el reenvío de solicitudes. [Detalles del proxy](/docs/reference/#registry-proxies) |
-| VM Linux | En macOS, inicia, detén o reinicia la VM y configura CPU, memoria, tiempo de inactividad, carpetas y disco. Tras un apagado por inactividad, el estado es **Modo de reposo**. En Windows, consulta, inicia o detén WSL. [Detalles de la VM](/docs/reference/#macos) |
+| VM Linux | En macOS, inicia, detén o reinicia la VM y configura CPU, memoria, tiempo de inactividad, carpetas y disco. Tras un apagado por inactividad, el estado es **Modo de reposo**. Desktop pide confirmación antes de detener o reiniciar una VM que puede tener contenedores en ejecución. En Windows, consulta, inicia o detén WSL. [Detalles de la VM](/docs/reference/#macos) |
 | Carpetas sincronizadas | En macOS, sincroniza carpetas del equipo con carpetas de la VM. Añade una carpeta o sincronízala en el momento. [Detalles de sincronización](/docs/reference/#synchronized-shares) |
-| Acerca de y actualizaciones | Consulta las versiones de la aplicación y de la CLI. Si instalaste un paquete publicado, puedes actualizar la aplicación desde Ajustes. |
+| Acerca de y actualizaciones | Consulta las versiones de la aplicación y de la CLI. Cuando hay una versión más reciente, la barra de estado muestra un botón de actualización. Si instalaste un paquete publicado, puedes actualizar la aplicación desde Ajustes. En Arch Linux, instala el paquete nuevo con `pacman -U`. |
 | Comando de terminal | Habilita el `podbag` incluido para la terminal. Consulta la ruta de una CLI instalada por separado. |
 | Comando Docker | Desde la barra de estado o Ajustes, cambia el contexto de `docker` a Podbag o restaura el anterior. Si `DOCKER_HOST` está definido, la terminal sigue usando esa dirección. |
 

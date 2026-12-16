@@ -1,4 +1,4 @@
-This guide describes the public commands in Podbag 0.5.0. Prefix the commands in the tables with `podbag`. Replace placeholders such as `<name>` with your own values. For all arguments and options, use the help in your installed version.
+This guide describes the public commands in Podbag 0.6.1. Prefix the commands in the tables with `podbag`. Replace placeholders such as `<name>` with your own values. For all arguments and options, use the help in your installed version.
 
 ```sh
 podbag --help
@@ -76,16 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI, Compose, and buildx {#docker}
 
-On Linux and macOS, `compose` runs Docker Compose against the Podbag socket. It does not change the `docker` context. Install the Docker CLI and its Compose plugin first. On Linux, run `podbag system service --timeout 0` in another terminal or enable its systemd socket. On macOS, the Podbag VM provides the socket.
+On Linux and macOS, `compose` runs Compose projects against the Podbag socket. It does not change the `docker` context. If `docker compose version` works, Podbag uses the Docker Compose plugin. Otherwise it uses its built-in commands: `version`, `config`, `build`, `up`, `down`, `ps`, `logs`, `exec`, and `run`. They start the Linux service or the macOS VM as needed. Set `PODBAG_COMPOSE_PROVIDER=native` to use them even with Docker installed. Keep the same provider for the life of a project.
 
 ```sh
 # Run Compose commands from a project with compose.yaml.
-podbag compose up -d
+export PODBAG_COMPOSE_PROVIDER=native
+podbag compose config --services
+podbag compose up -d --build
 podbag compose ps
+podbag compose logs
 podbag compose down
 ```
 
-`system service` serves the Docker Engine API on a Unix socket. Set the path with `--socket` and the idle time with `--timeout`. Use `--print-units` to generate systemd units for socket activation. On Linux, `--buildkit` enables the BuildKit build path. `system dial-stdio` connects standard input and output to the socket.
+`up -d --build` builds services from their Dockerfiles first. Use `-f` for override files, `--env-file` for variables, and `--profile` for optional services. Set `PODBAG_COMPOSE_PROVIDER=docker` to require the Docker plugin, for example for attached `up`. With the plugin on Linux, run `podbag system service --timeout 0` in another terminal or enable its systemd socket. On macOS, the Podbag VM provides the socket.
+
+`system service` serves the Docker Engine API on a Unix socket. Set the path with `--socket`. The default Linux service sleeps after 60 seconds without engine work, and the next command wakes it. Set `PODBAG_ENGINE_IDLE` in seconds to change this (`0` disables sleep). An explicit `--timeout` counts the time without open connections. Use `--print-units` to generate systemd units for socket activation. On Linux, `--buildkit` enables the BuildKit build path. `system dial-stdio` connects standard input and output to the socket.
 
 ```sh
 podbag system docker status
@@ -96,7 +101,7 @@ podbag system docker restore
 
 `system docker use` switches the `docker` context to Podbag. Use `restore` to return to the previous context. Shells with `DOCKER_HOST` set use that address first. For a one-time target, use `docker --host <socket>`.
 
-Use `docker cp` to copy files. Check API support and driver requirements for archives, Compose, Docker CLI builds, and buildx. [Docker compatibility](/docs/reference/#docker-api) · [Buildx setup](/docs/reference/#buildx)
+Use `docker cp` to copy files. Check API support and driver requirements for archives, Compose, Docker CLI builds, and buildx. [Docker compatibility](/docs/reference/#docker-api) · [Compose details](/docs/reference/#docker-compose) · [Buildx setup](/docs/reference/#buildx)
 
 ## Engine switching and migration {#engines}
 
@@ -117,14 +122,17 @@ podbag migrate --from docker --to podbag image alpine:latest
 
 ## Coding task sandboxes {#sandbox}
 
-`sandbox` runs commands in a container with its own copy of a workspace. Create one sandbox for each task. The sandbox has no network unless you add `--network`. It drops all capabilities. The default limits are one CPU, 1 GiB of memory, and 256 processes.
+`sandbox` runs commands in a container with a private, writable workspace: a copy of a directory or a commit of a local Git repository. Create one sandbox for each task. The sandbox has no network unless you add `--network`. It drops all capabilities. The default limits are one CPU, 1 GiB of memory, and 256 processes.
 
 | Command | Action |
 |---|---|
-| `sandbox create` | Copy a directory into `/workspace` of a new sandbox. Set `--name`, `--image`, and `--workspace`. Change limits with `--cpus`, `--memory`, and `--pids-limit`. |
+| `sandbox create` | Copy a directory into `/workspace` of a new sandbox with `--workspace`. Or start from a commit with `--repo` and `--ref` (default `HEAD`). Set `--name` and `--image`. Change limits with `--cpus`, `--memory`, and `--pids-limit`. |
+| `sandbox branches`, `sandbox list` | List a repository's current and local branches, or list sandboxes and their pinned revisions. Add `--json` for scripts. |
 | `sandbox exec` | Run a command in the workspace. Podbag returns its exit code. Use `--interactive` to pass standard input. |
 | `sandbox stop`, `sandbox start` | Stop a sandbox and keep its files, or start it again. |
-| `sandbox export`, `sandbox rm` | Write the workspace as a tar archive to standard output, or remove the sandbox. The source directory does not change. |
+| `sandbox patch` | Write the additions, modifications, and deletions of a Git sandbox as a Git patch to standard output. |
+| `sandbox export`, `sandbox rm` | Write the workspace as a tar archive to standard output, or remove the sandbox. The source directory or repository does not change. |
+| `sandbox mcp` | Serve the sandbox tools to a coding agent over stdio MCP. Use `--sandbox <name>` for one workspace or `--repo <path>` to let the agent create workspaces in a repository. `--check` validates the target first. |
 
 ```sh
 podbag sandbox create --name agent-tests --image node:22 --workspace .
@@ -134,7 +142,18 @@ podbag sandbox export agent-tests > agent-tests.tar
 podbag sandbox rm agent-tests
 ```
 
-The workspace copy includes hidden files. Keep secrets outside the directory. [Sandbox details](/docs/reference/#coding-task-sandboxes)
+To work on a branch without switching your checkout, start from the repository:
+
+```sh
+podbag sandbox branches --repo .
+podbag sandbox create --name agent-git --image node:22 --repo . --ref main
+podbag sandbox exec agent-git -- npm test
+podbag sandbox patch agent-git > agent-git.patch
+podbag sandbox rm agent-git
+git apply --check agent-git.patch
+```
+
+Sandboxes from the same commit store identical files once. The engine needs Git; on macOS the Podbag VM provides it. A directory copy includes hidden files, so keep secrets outside the directory. [Sandbox details](/docs/reference/#coding-task-sandboxes) · [Git sandboxes and MCP](/docs/reference/#sandboxes-from-git-commits)
 
 ## Swarm {#swarm}
 
@@ -155,12 +174,13 @@ podbag swarm leave --force
 
 Cross-host service networks and the ingress routing mesh need rootful Linux nodes. [Swarm mode](/docs/reference/#swarm-mode)
 
-## Kubernetes, Training, and preferences {#tools}
+## Kubernetes, Terraform, Training, and preferences {#tools}
 
 | Command | Action |
 |---|---|
 | `kube status`, `kube create`, `kube reset`, `kube delete` | Manage the local Kind cluster that Desktop and the TUI also use. `create --nodes` sets the node count. `create --runtime podbag` lets Podbag run the pods (experimental). Reset and delete erase the cluster's workloads and data. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Use `kubectl` to query contexts and resources. Copy standalone Pods, Services, Deployments, and filesystem PVCs. Use `--context`, `--namespace`, or `-A` with the supported queries to set scope. |
+| `terraform init`, `terraform validate`, `terraform plan` | Run Terraform in the current directory or the one set with `--project`. `--aws-version` (default `5.0.0`) selects the AWS provider version of a shared, read-only local mirror. Use `--aws-version ''` for the project's normal provider installation. |
 | `cri serve` | Serve a CRI Unix socket for kubelet as root on Linux. Set the socket path, CNI configuration and binary paths, cgroup driver, or RuntimeClass handlers. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Sync the Training list, install a local module, start an isolated exercise, or remove a module and its progress. Use `start --tui` for a supported module's TUI track. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | Install, check, run, automate, or remove the volume and HTTP exercise. `run --input` reads JSON from a file or standard input. `session` reads one JSON action per line. |
@@ -169,7 +189,7 @@ Cross-host service networks and the ingress routing mesh need rootful Linux node
 | `settings registry list`, `settings registry show`, `settings registry host` | List registry presets and accounts, or set the host of a configurable preset. |
 | `tui` | Open the terminal dashboard. Use `--engine`, `--settings`, or `--no-mouse` as needed. |
 
-[Local cluster](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [TUI shortcuts](/docs/tui/#keys)
+[Local cluster](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Terraform](/docs/reference/#terraform-projects) · [TUI shortcuts](/docs/tui/#keys)
 
 ## Diagnostics, storage, updates, and VM {#system}
 
@@ -182,8 +202,8 @@ Cross-host service networks and the ingress routing mesh need rootful Linux node
 | `system compression`, `system compress`, `system decompress` | Read or change the automatic compression mode, compress unused images, or decompress before the next run. Set the idle age with `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Read `config.toml` as JSON, validate configuration from standard input, or save a validated edit. |
 | `system registry-proxy`, `system network-settings` | Read or update registry proxies, the default bridge, or embedded DNS. |
-| `upgrade` | Update the CLI from a release. Use `--check` to see if a newer version is available. Use `--version` to choose a version. |
-| `vm start`, `vm stop`, `vm restart`, `vm status` | Control the Linux environment on macOS and Windows. Use `status --json` for machine-readable output. |
+| `upgrade` | Update the CLI and any installed Podbag Desktop from the same release. Only the parts that need it are downloaded. Use `--check` to see if a newer version is available, and add `--json` for scripts. Use `--version` to choose a version. |
+| `vm start`, `vm stop`, `vm restart`, `vm status` | Control the Linux environment on macOS and Windows. Use `status --json` for machine-readable output. On Windows, the Podbag WSL distribution sleeps after 60 idle seconds, and the next engine command starts it. |
 | `vm logs`, `vm resources`, `vm set` (macOS) | Read console logs or inspect and configure CPUs, memory, idle shutdown, and shared paths. |
 | `vm sync list`, `vm sync add`, `vm sync now`, `vm sync remove` (macOS) | List, add, sync, or remove synchronized shares. |
 | `vm storage`, `vm storage grow`, `vm storage move` (macOS) | Inspect, enlarge, or move the VM disk. |

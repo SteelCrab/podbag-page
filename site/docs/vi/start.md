@@ -1,4 +1,4 @@
-Hướng dẫn này dùng Podbag 0.5.0. Hãy bắt đầu bằng cách chạy và dừng một container.
+Hướng dẫn này dùng Podbag 0.6.1. Hãy bắt đầu bằng cách chạy và dừng một container.
 
 ## Chọn cách sử dụng {#choose}
 
@@ -12,8 +12,8 @@ Hướng dẫn này dùng Podbag 0.5.0. Hãy bắt đầu bằng cách chạy v�
 
 ## Cài đặt Podbag {#install}
 
-- Trên **Linux**, tải gói dành cho bản phân phối của bạn từ [trang cài đặt](/#install). Engine cần Linux 5.12 trở lên và cgroup v2. Sau khi cài, chạy `podbag check` để kiểm tra máy.
-- Trên **macOS**, tải DMG cho Apple silicon hoặc Intel. Chuyển ứng dụng vào Applications. Nếu lần mở đầu bị chặn, chọn **Open Anyway** cho Podbag trong **System Settings → Privacy & Security**. Container chạy trong máy ảo Linux.
+- Trên **Linux**, tải gói dành cho bản phân phối của bạn từ [trang cài đặt](/#install): `.deb` cho Debian và Ubuntu, `.rpm` cho Fedora hoặc `.pkg.tar.zst` cho Arch Linux. Cài gói Arch bằng `sudo pacman -U <tệp>`. Trên NixOS, thêm flake của kho Podbag theo hướng dẫn trong [NixOS](/docs/reference/#nixos). Engine cần Linux 5.12 trở lên và cgroup v2. Sau khi cài, chạy `podbag check` để kiểm tra máy.
+- Trên **macOS**, Podbag chỉ hỗ trợ Apple silicon. Tải DMG rồi chuyển ứng dụng vào Applications. Trên máy Mac Intel, dùng CLI hoặc Desktop của [Podbag 0.6.0](https://github.com/SteelCrab/podbag/releases/tag/v0.6.0). Nếu lần mở đầu bị chặn, chọn **Open Anyway** cho Podbag trong **System Settings → Privacy & Security**. Container chạy trong máy ảo Linux.
 - Hỗ trợ **Windows** đang thử nghiệm. Chạy `wsl --install` trong PowerShell với quyền quản trị rồi khởi động lại Windows. Tải MSI hoặc tệp thực thi đúng với CPU. Nếu đổi tên tệp thành `podbag.exe`, chạy `.\podbag.exe --version` từ thư mục đó.
 
 Để chỉ cài CLI trên Linux hoặc macOS, chạy các lệnh dưới đây. Nếu đã cài ứng dụng, có thể thêm `podbag` qua **Cài đặt → Lệnh terminal**.
@@ -51,7 +51,7 @@ Trong **TUI**, mở `podbag tui` rồi nhấn `R` để mở **Chạy container*
 
 Kiểm tra engine đang dùng ở đầu GUI hoặc TUI. `podbag ps` truy vấn engine Podbag. Nếu ứng dụng kết nối với Docker hoặc engine khác, ứng dụng hiển thị tài nguyên của engine đó. Dùng `podbag engine status` để kiểm tra. Chạy `podbag info` để xem phiên bản, số container, số image và dung lượng lưu trữ của engine Podbag.
 
-Lệnh `docker` có đích kết nối riêng. Dùng `podbag system docker status` để kiểm tra. Xem cách đổi và khôi phục đích trong [hướng dẫn CLI](/docs/cli/#docker). `podbag compose` chạy Docker Compose với Podbag mà không đổi đích này.
+Lệnh `docker` có đích kết nối riêng. Dùng `podbag system docker status` để kiểm tra. Xem cách đổi và khôi phục đích trong [hướng dẫn CLI](/docs/cli/#docker). `podbag compose` chạy dự án Compose với Podbag mà không đổi đích này. Nếu không có plugin Docker Compose, lệnh này dùng các lệnh Compose tích hợp của Podbag.
 
 ## Các bước tiếp theo {#next}
 

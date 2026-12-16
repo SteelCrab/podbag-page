@@ -1,4 +1,4 @@
-Esta referencia resume la configuración y la compatibilidad del motor de Podbag 0.5.0. Consulta las tablas completas de API y más ejemplos en la [referencia original en inglés](https://podbag.dev/docs/reference/).
+Esta referencia resume la configuración y la compatibilidad del motor de Podbag 0.6.1. Consulta las tablas completas de API y más ejemplos en la [referencia original en inglés](https://podbag.dev/docs/reference/).
 
 ## Consulta de comandos {#commands}
 
@@ -6,7 +6,13 @@ La [guía de la CLI](/docs/cli/) reúne los comandos públicos y las principales
 
 ## Sandboxes para tareas de código {#coding-task-sandboxes}
 
-`podbag sandbox create --name <nombre> --image <imagen> --workspace <dir>` copia un directorio en `/workspace` de un contenedor nuevo. Crea un sandbox para cada tarea. `podbag sandbox exec <nombre> -- <comando>` ejecuta allí un comando y devuelve su código de salida. El sandbox no tiene red a menos que añadas `--network`. Elimina todas las capacidades y recibe por defecto una CPU, 1 GiB de memoria y 256 procesos. La copia incluye los archivos ocultos, así que guarda los secretos fuera del directorio. `sandbox stop` conserva los archivos, `sandbox export` los escribe como archivo tar y `sandbox rm` elimina el sandbox. El directorio de origen no cambia.
+`podbag sandbox create --name <nombre> --image <imagen>` crea un contenedor nuevo con un espacio de trabajo privado y modificable en `/workspace`: una copia de una carpeta (`--workspace <dir>`) o un commit de un repositorio Git local (`--repo`). Crea un sandbox para cada tarea. `podbag sandbox exec <nombre> -- <comando>` ejecuta allí un comando y devuelve su código de salida. El sandbox no tiene red a menos que añadas `--network`. Elimina todas las capacidades y recibe por defecto una CPU, 1 GiB de memoria y 256 procesos. La copia incluye los archivos ocultos, así que guarda los secretos fuera del directorio. `sandbox stop` conserva los archivos, `sandbox export` los escribe como archivo tar y `sandbox rm` elimina el sandbox. El directorio de origen no cambia.
+
+### Sandboxes desde commits de Git {#sandboxes-from-git-commits}
+
+`podbag sandbox create --name <nombre> --image <imagen> --repo <repositorio> --ref <ref>` crea un sandbox a partir del árbol de un commit de un repositorio Git local. La referencia por defecto es `HEAD`. `podbag sandbox branches --repo .` lista las ramas. `podbag sandbox list` lista los sandboxes y sus revisiones fijadas. Los archivos idénticos con el mismo modo de Git comparten almacenamiento entre instantáneas. Cada sandbox conserva sus propios cambios. La instantánea contiene los archivos con seguimiento, los bits de ejecución y los enlaces simbólicos. Los submódulos y las rutas que no son UTF-8 necesitan un sandbox de carpeta (`--workspace`). `podbag sandbox patch <nombre>` escribe las adiciones, modificaciones y eliminaciones como parche de Git con el ID del commit base. Aplícalo sobre el mismo commit base. El motor necesita Git en `PATH`; en macOS, la VM de Podbag lo proporciona. En Desktop, abre **Entornos aislados de Git**. En la TUI, pulsa `W` con el motor local.
+
+Para conectar un agente de programación por MCP, elige **Copiar configuración MCP** en Desktop. También puedes ejecutar `podbag sandbox mcp --sandbox <nombre>` para un espacio de trabajo, o `podbag sandbox mcp --repo <ruta>` para que el agente también pueda listar ramas y crear espacios de trabajo. `--check` valida el destino antes de iniciar un cliente. El agente pasa los comandos como una lista `argv`. Cada ejecución devuelve el código de salida y hasta 64 KiB de stdout y otros tantos de stderr. Los espacios de trabajo nuevos usan `python:3.13-alpine` salvo que indiques `--image`, y no tienen red.
 
 ## Cómo se ejecutan los contenedores {#how-containers-run}
 
@@ -62,9 +68,11 @@ Con el motor Podbag local seleccionado, abre **Ajustes → Red**. Cambia las sub
 
 ## API de Docker Engine y Compose {#docker-api}
 
-`podbag system service` sirve la API 1.47 por un socket Unix y admite clientes desde la versión 1.24. El servicio se cierra tras 60 segundos sin conexión por defecto. Usa `--timeout 0` para desactivar ese tiempo. `system docker use` cambia el contexto y `system docker restore` lo recupera. `DOCKER_HOST` tiene prioridad. En Windows, la CLI de Docker no puede acceder por socket al motor WSL de Podbag.
+`podbag system service` sirve la API 1.47 por un socket Unix y admite clientes desde la versión 1.24. El servicio Linux predeterminado entra en reposo tras 60 segundos sin trabajo del motor. Los contenedores en ejecución y los comandos activos lo mantienen activo, y el siguiente comando de Podbag lo despierta. Define `PODBAG_ENGINE_IDLE` en segundos antes de que se inicie (`0` desactiva el reposo). Un `--timeout` explícito cuenta el tiempo sin conexiones abiertas. `system docker use` cambia el contexto y `system docker restore` lo recupera. `DOCKER_HOST` tiene prioridad. En Windows, la CLI de Docker no puede acceder por socket al motor WSL de Podbag.
 
-En Linux y macOS, `podbag compose` ejecuta Docker Compose contra el socket de Podbag sin cambiar el contexto de Docker. Instala antes la CLI de Docker y su complemento Compose. Funcionan `up`, `down`, `ps`, `logs`, `exec`, `run` y `build`, con las redes, los volúmenes, las comprobaciones de salud y las políticas de reinicio del proyecto. Copia archivos con `docker cp`. Los complementos de Docker, el modo PID del equipo y los rangos de puertos tienen restricciones. Comprueba las funciones de tu archivo Compose real antes de desplegar.
+### Compose {#docker-compose}
+
+En Linux y macOS, Podbag compila y ejecuta proyectos Compose por sí mismo. Si `docker compose version` funciona, `podbag compose` sigue usando ese complemento. Si no, usa sus comandos integrados. Ambos usan el socket de Podbag y no cambian el contexto de Docker. `PODBAG_COMPOSE_PROVIDER=native` fuerza los comandos integrados. El valor `docker` exige el complemento, necesario para `up` en primer plano. Mantén el mismo proveedor durante toda la vida de un proyecto, porque cada uno gestiona sus propios recursos. Los comandos integrados son `version`, `config`, `build`, `up`, `down`, `ps`, `logs`, `exec` y `run`. Inician el servicio Linux o la VM de macOS cuando hace falta. Combinan varios archivos `-f` y archivos de anulación, expanden variables del shell y de `.env`, y admiten `env_file`, `--env-file`, perfiles, contextos de compilación locales y remotos (archivos comprimidos HTTP(S) y URL de Git), redes y volúmenes del proyecto, comprobaciones de salud, políticas de reinicio y condiciones `depends_on`. `up -d --build` vuelve a compilar primero. `config -q` valida sin imprimir secretos. Copia archivos con `docker cp`. Los complementos de Docker, el modo PID del equipo y los rangos de puertos tienen restricciones. Comprueba las funciones de tu archivo Compose real antes de desplegar.
 
 ### buildx {#buildx}
 
@@ -73,6 +81,10 @@ Usa el controlador `docker-container` para ejecutar BuildKit y `--load` para car
 ## Motores en la GUI y la TUI {#tui-and-gui}
 
 Ambas interfaces son clientes de la API de Docker. Se conectan a Podbag, Docker, Podman, Kiri, un contexto de Docker o un socket personalizado. Comprueba el motor antes de aplicar cambios. [Guía de escritorio](/docs/gui/) · [Guía de TUI](/docs/tui/)
+
+### Proyectos de Terraform {#terraform-projects}
+
+`podbag terraform init --aws-version 5.0.0`, `podbag terraform validate` y `podbag terraform plan` ejecutan Terraform en la carpeta actual o en la que indiques con `--project`. Cada proyecto recibe un espejo de solo lectura del proveedor AWS, y los proyectos reutilizan los archivos verificados. La CLI, la TUI (`T` o **Acciones → Terraform**) y Desktop (**Terraform**) comparten el mismo espejo local. Después de `init`, dos barras comparan el total de archivos del proyecto con el espacio en disco asignado al espejo. Usa `--aws-version ''`, o borra la versión en la TUI o en Desktop, para usar la instalación normal de proveedores del proyecto.
 
 ### Migración entre motores o clústeres Kubernetes {#migrate-between-engines-or-kubernetes-clusters}
 
@@ -104,7 +116,7 @@ En Linux con root, ejecuta `podbag cri serve` y conecta kubelet al socket Unix d
 
 ## VM Linux en macOS {#macos}
 
-Usa imágenes `linux/arm64` en Apple silicon y `linux/amd64` en Intel. Controla la VM con `podbag vm start`, `stop`, `restart` y `status`. Configura CPU, memoria, tiempo de inactividad y carpetas con `vm set`. Consulta el disco con `vm storage`, amplíalo con `grow` o muévelo con `move`. La VM se apaga 60 segundos después del último contenedor. Podbag Desktop y la TUI muestran entonces **Modo de reposo**, y el siguiente comando de contenedor vuelve a iniciar la VM. Una aplicación que solo observa eventos, como Docker Desktop, no mantiene encendida la VM.
+Podbag solo es compatible con macOS en Apple silicon. Ejecuta los contenedores en una VM Linux arm64 y descarga imágenes `linux/arm64`. La VM no tiene Rosetta. En un Mac con Intel, usa Podbag 0.6.0. Controla la VM con `podbag vm start`, `stop`, `restart` y `status`. Configura CPU, memoria, tiempo de inactividad y carpetas con `vm set`. Consulta el disco con `vm storage`, amplíalo con `grow` o muévelo con `move`. La VM se apaga 60 segundos después del último contenedor. Podbag Desktop y la TUI muestran entonces **Modo de reposo**, y el siguiente comando de contenedor vuelve a iniciar la VM. Una aplicación que solo observa eventos, como Docker Desktop, no mantiene encendida la VM.
 
 ### Carpetas sincronizadas {#synchronized-shares}
 
@@ -112,11 +124,33 @@ Guarda el proyecto en una carpeta que ya esté compartida con la VM. Añádelo d
 
 ## WSL 2 en Windows {#windows-experimental}
 
-El soporte es experimental. El motor Linux se ejecuta en una distribución WSL 2 propia. Las rutas se traducen a rutas de WSL. Las imágenes y volúmenes se guardan en la distribución. CPU y memoria se configuran en `.wslconfig` para todo WSL. `podbag vm rm` elimina la distribución de Podbag y sus datos.
+El soporte es experimental. El motor Linux se ejecuta en una distribución WSL 2 propia. Las rutas se traducen a rutas de WSL. Las imágenes y volúmenes se guardan en la distribución. CPU y memoria se configuran en `.wslconfig` para todo WSL. Tras 60 segundos sin comandos de Podbag, la distribución `podbag` pasa a reposo cuando termina su trabajo. El siguiente comando del motor la vuelve a iniciar. Define `PODBAG_VM_IDLE` en segundos (`0` desactiva el reposo). Las demás distribuciones WSL siguen en ejecución. `podbag vm rm` elimina la distribución de Podbag y sus datos.
 
 ## Actualización {#update-podbag}
 
-Consulta versiones con `podbag upgrade --check`. `podbag upgrade` contrasta la descarga con la suma de comprobación publicada. Actualiza Desktop desde Ajustes si lo instalaste con un paquete publicado. En macOS, una VM activa usa el motor nuevo desde el próximo arranque.
+`podbag upgrade --check` busca una versión nueva. `podbag upgrade` actualiza la CLI y, si está instalado, el paquete de Podbag Desktop desde la misma versión publicada. Solo descarga las partes que necesitan actualizarse y las comprueba con el `SHA256SUMS` de la versión. Una instalación solo de CLI sigue siendo solo de CLI. Una CLI incluida con Desktop se actualiza con su paquete. `--check --json` también indica la versión de Desktop. Si la actualización de Desktop falla después de la de la CLI, vuelve a ejecutar el mismo comando. Actualiza Desktop desde Ajustes si lo instalaste con un paquete publicado. En macOS, una VM activa usa el motor nuevo desde el próximo arranque. En Arch Linux, instala el paquete nuevo de Desktop con `pacman -U`.
+
+## NixOS {#nixos}
+
+En x86-64 o ARM64, añade Podbag al flake de tu sistema:
+
+```nix
+inputs.podbag.url = "github:SteelCrab/podbag";
+```
+
+Incluye `podbag` en los argumentos de `outputs`. Añade el módulo y los ajustes a `modules` en tu configuración de `nixpkgs.lib.nixosSystem`:
+
+```nix
+modules = [
+  podbag.nixosModules.default
+  {
+    programs.podbag.enable = true;
+    programs.podbag.desktop.enable = true; # Opcional
+  }
+];
+```
+
+Aplícalo con `sudo nixos-rebuild switch --flake .#HOSTNAME`. El módulo instala la CLI, el autocompletado con Tab para el shell, las herramientas de red sin root y, de forma opcional, Podbag Desktop. Para actualizar, ejecuta `nix flake update podbag` y vuelve a compilar el sistema. `nix run github:SteelCrab/podbag -- --version` ejecuta la CLI por sí sola.
 
 ## Requisitos en Linux {#requirements-on-linux}
 

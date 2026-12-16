@@ -1,4 +1,4 @@
-TUI 在终端中运行，支持键盘和鼠标。本指南适用于 Podbag 0.5.0。
+TUI 在终端中运行，支持键盘和鼠标。本指南适用于 Podbag 0.6.1。
 
 ## 打开 TUI 并选择引擎 {#open}
 
@@ -30,6 +30,7 @@ podbag tui
 | `R` | 打开 **运行容器**。 |
 | `F6`, `F7`, `F8`, `F9` | 依次打开 Kubernetes、迁移、教程或设置。 |
 | `F10`, `F11`, `F12` | 依次打开模型、扩展或构建器。 |
+| `W`, `T` | 使用本地 Podbag 引擎时，打开 Git 沙箱或 Terraform。 |
 | `V` | 启动或停止本地 Podbag 虚拟机。停止前会先确认。 |
 | `N` | 查看最近 50 条任务结果。 |
 | `b`, `[`, `]` | 显示、隐藏或调整侧边栏宽度。 |
@@ -57,11 +58,13 @@ podbag tui
 3. 输入镜像名或完整引用。引擎支持 Docker Hub 搜索时，可用方向键选择结果和标签。按 `Enter` 拉取。
 4. 从本地 Docker 复制时，选择 Podbag 后在镜像列表按 `M`。按 `Space` 标记标签，按 `Enter` 核对。
 
-## Kubernetes、迁移和实训 {#tools}
+## Kubernetes、迁移、沙箱和实训 {#tools}
 
 - 按 `F6` 打开 Kubernetes。选择 **安装本地 Kubernetes** 或 **管理本地集群**，可以创建、重置或移除本地 Kind 集群。选择 Kubernetes 版本、节点数和 Pod 运行时。离开进度画面后，任务会继续运行。
 - 选择 **Kubernetes 资源** 浏览集群。先在主机上安装 `kubectl`。选择上下文和命名空间，浏览 Pod、Service、Deployment 和 PVC。使用 OpenShift 时，可以打开或查看 Route。可以筛选列表或查看 JSON。
 - 按 `F7` 打开迁移。选择来源引擎或集群、资源和目标。传输前核对信息，完成后检查目标验证结果。
+- 使用本地 Podbag 引擎时，按 `W` 打开 **Git 沙箱**。选择当前仓库的分支，即可用建议的名称创建沙箱，也可以在 **选项** 中设置名称或运行时镜像。选择工作区后，可以在 `/workspace` 中打开 shell、保存 Git 补丁，或显示供编码智能体使用的 **MCP 服务器命令**。[Git 沙箱详情](/docs/reference/#sandboxes-from-git-commits)
+- 使用本地 Podbag 引擎时，按 `T`，或在操作菜单中选择 **Terraform**。输入项目目录和 AWS 提供程序版本，然后运行 `init`、`validate` 或 `plan`。清空版本即可使用项目常规的提供程序安装方式。[Terraform 详情](/docs/reference/#terraform-projects)
 - 按 `F8` 打开教程。浏览和搜索实训模块，然后打开指南，或开始 CLI 或 TUI 练习。也可以安装本地 `.podbag` 教程。
 - 运行 `podbag lab start <module> --tui` 打开网页实训的 TUI 路线。实训中按 `:` 打开练习 shell，按 `o` 执行步骤要求的打开网页操作。[TUI 实训](/training/tui/)
 - 按 `F10` 打开模型（使用本地 Ollama 运行器），按 `F11` 打开扩展，按 `F12` 打开 Buildx 构建器。
