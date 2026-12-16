@@ -1,4 +1,4 @@
-Esta guía describe los comandos públicos de Podbag 0.5.0 por tarea. Escribe `podbag` antes de los comandos de las tablas. Sustituye marcadores como `<nombre>` por tus propios valores. Consulta la ayuda de la versión instalada para ver todos los argumentos y opciones.
+Esta guía describe los comandos públicos de Podbag 0.6.1 por tarea. Escribe `podbag` antes de los comandos de las tablas. Sustituye marcadores como `<nombre>` por tus propios valores. Consulta la ayuda de la versión instalada para ver todos los argumentos y opciones.
 
 ```sh
 podbag --help
@@ -76,16 +76,21 @@ podbag image history my-app:1
 
 ## CLI de Docker, Compose y buildx {#docker}
 
-En Linux y macOS, `compose` ejecuta Docker Compose contra el socket de Podbag. No cambia el contexto de `docker`. Instala antes la CLI de Docker y su complemento Compose. En Linux, ejecuta `podbag system service --timeout 0` en otra terminal o habilita su socket de systemd. En macOS, la VM de Podbag proporciona el socket.
+En Linux y macOS, `compose` ejecuta proyectos Compose contra el socket de Podbag. No cambia el contexto de `docker`. Si `docker compose version` funciona, Podbag usa el complemento Docker Compose. Si no, usa sus comandos integrados: `version`, `config`, `build`, `up`, `down`, `ps`, `logs`, `exec` y `run`. Estos inician el servicio Linux o la VM de macOS cuando hace falta. Define `PODBAG_COMPOSE_PROVIDER=native` para usarlos aunque Docker esté instalado. Mantén el mismo proveedor durante toda la vida de un proyecto.
 
 ```sh
 # Ejecuta Compose desde un proyecto con compose.yaml.
-podbag compose up -d
+export PODBAG_COMPOSE_PROVIDER=native
+podbag compose config --services
+podbag compose up -d --build
 podbag compose ps
+podbag compose logs
 podbag compose down
 ```
 
-`system service` sirve la API de Docker Engine en un socket Unix. Configura la ruta con `--socket` y el tiempo de inactividad con `--timeout`. Usa `--print-units` para generar las unidades de systemd. En Linux, `--buildkit` habilita BuildKit. `system dial-stdio` conecta el socket a la entrada y salida estándar.
+`up -d --build` compila primero los servicios a partir de sus Dockerfiles. Usa `-f` para archivos de anulación, `--env-file` para variables y `--profile` para servicios opcionales. Define `PODBAG_COMPOSE_PROVIDER=docker` para exigir el complemento de Docker, por ejemplo para `up` en primer plano. Con el complemento en Linux, ejecuta `podbag system service --timeout 0` en otra terminal o habilita su socket de systemd. En macOS, la VM de Podbag proporciona el socket.
+
+`system service` sirve la API de Docker Engine en un socket Unix. Configura la ruta con `--socket`. El servicio Linux predeterminado entra en reposo tras 60 segundos sin trabajo del motor, y el siguiente comando lo despierta. Define `PODBAG_ENGINE_IDLE` en segundos para cambiarlo (`0` desactiva el reposo). Un `--timeout` explícito cuenta el tiempo sin conexiones abiertas. Usa `--print-units` para generar las unidades de systemd. En Linux, `--buildkit` habilita BuildKit. `system dial-stdio` conecta el socket a la entrada y salida estándar.
 
 ```sh
 podbag system docker status
@@ -96,7 +101,7 @@ podbag system docker restore
 
 `system docker use` cambia el contexto de `docker` a Podbag. Usa `restore` para volver al contexto anterior. Si `DOCKER_HOST` está definido, su dirección prevalece. Usa `docker --host <socket>` para elegir el destino de un solo comando.
 
-Copia archivos con `docker cp`. Para archivos de imagen, Compose, compilación desde Docker y buildx, consulta la compatibilidad de la API y los controladores. [Compatibilidad con Docker](/docs/reference/#docker-api) · [Configuración de buildx](/docs/reference/#buildx)
+Copia archivos con `docker cp`. Para archivos de imagen, Compose, compilación desde Docker y buildx, consulta la compatibilidad de la API y los controladores. [Compatibilidad con Docker](/docs/reference/#docker-api) · [Detalles de Compose](/docs/reference/#docker-compose) · [Configuración de buildx](/docs/reference/#buildx)
 
 ## Cambio de motor y migración {#engines}
 
@@ -117,14 +122,17 @@ podbag migrate --from docker --to podbag image alpine:latest
 
 ## Sandboxes para tareas de código {#sandbox}
 
-`sandbox` ejecuta comandos en un contenedor con su propia copia de un espacio de trabajo. Crea un sandbox para cada tarea. El sandbox no tiene red a menos que añadas `--network`. Elimina todas las capacidades. Los límites por defecto son una CPU, 1 GiB de memoria y 256 procesos.
+`sandbox` ejecuta comandos en un contenedor con un espacio de trabajo privado y modificable: una copia de un directorio o un commit de un repositorio Git local. Crea un sandbox para cada tarea. El sandbox no tiene red a menos que añadas `--network`. Elimina todas las capacidades. Los límites por defecto son una CPU, 1 GiB de memoria y 256 procesos.
 
 | Comando | Acción |
 |---|---|
-| `sandbox create` | Copia un directorio en `/workspace` de un sandbox nuevo. Indica `--name`, `--image` y `--workspace`. Cambia los límites con `--cpus`, `--memory` y `--pids-limit`. |
+| `sandbox create` | Copia un directorio en `/workspace` de un sandbox nuevo con `--workspace`. O parte de un commit con `--repo` y `--ref` (por defecto, `HEAD`). Indica `--name` y `--image`. Cambia los límites con `--cpus`, `--memory` y `--pids-limit`. |
+| `sandbox branches`, `sandbox list` | Lista la rama actual y las ramas locales de un repositorio, o lista los sandboxes y sus revisiones fijadas. Añade `--json` para scripts. |
 | `sandbox exec` | Ejecuta un comando en el espacio de trabajo. Podbag devuelve su código de salida. Usa `--interactive` para pasar la entrada estándar. |
 | `sandbox stop`, `sandbox start` | Detén un sandbox y conserva sus archivos, o vuelve a iniciarlo. |
-| `sandbox export`, `sandbox rm` | Escribe el espacio de trabajo como archivo tar en la salida estándar, o elimina el sandbox. El directorio de origen no cambia. |
+| `sandbox patch` | Escribe las adiciones, modificaciones y eliminaciones de un sandbox de Git como parche de Git en la salida estándar. |
+| `sandbox export`, `sandbox rm` | Escribe el espacio de trabajo como archivo tar en la salida estándar, o elimina el sandbox. El directorio o repositorio de origen no cambia. |
+| `sandbox mcp` | Sirve las herramientas del sandbox a un agente de programación mediante MCP por stdio. Usa `--sandbox <nombre>` para un espacio de trabajo o `--repo <ruta>` para que el agente cree espacios de trabajo en un repositorio. `--check` valida primero el destino. |
 
 ```sh
 podbag sandbox create --name agent-tests --image node:22 --workspace .
@@ -134,7 +142,18 @@ podbag sandbox export agent-tests > agent-tests.tar
 podbag sandbox rm agent-tests
 ```
 
-La copia del espacio de trabajo incluye los archivos ocultos. Guarda los secretos fuera del directorio. [Detalles del sandbox](/docs/reference/#coding-task-sandboxes)
+Para trabajar en una rama sin cambiar la rama de tu copia local, parte del repositorio:
+
+```sh
+podbag sandbox branches --repo .
+podbag sandbox create --name agent-git --image node:22 --repo . --ref main
+podbag sandbox exec agent-git -- npm test
+podbag sandbox patch agent-git > agent-git.patch
+podbag sandbox rm agent-git
+git apply --check agent-git.patch
+```
+
+Los sandboxes creados desde el mismo commit guardan una sola vez los archivos idénticos. El motor necesita Git; en macOS, la VM de Podbag lo proporciona. La copia de un directorio incluye los archivos ocultos, así que guarda los secretos fuera del directorio. [Detalles del sandbox](/docs/reference/#coding-task-sandboxes) · [Sandboxes de Git y MCP](/docs/reference/#sandboxes-from-git-commits)
 
 ## Swarm {#swarm}
 
@@ -155,12 +174,13 @@ podbag swarm leave --force
 
 Las redes de servicio entre equipos y la malla de enrutamiento de entrada necesitan nodos Linux con root. [Modo Swarm](/docs/reference/#swarm-mode)
 
-## Kubernetes, Training y preferencias {#tools}
+## Kubernetes, Terraform, Training y preferencias {#tools}
 
 | Comando | Acción |
 |---|---|
 | `kube status`, `kube create`, `kube reset`, `kube delete` | Gestiona el clúster Kind local que también usan Desktop y la TUI. `create --nodes` indica el número de nodos. `create --runtime podbag` deja que Podbag ejecute los pods (experimental). Restablecer y eliminar borran las cargas y los datos del clúster. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Consulta contextos y recursos con `kubectl`. Copia Pods independientes, Services, Deployments y PVC de sistema de archivos. Usa `--context`, `--namespace` o `-A` para limitar el alcance de las consultas compatibles. |
+| `terraform init`, `terraform validate`, `terraform plan` | Ejecuta Terraform en el directorio actual o en el que indiques con `--project`. `--aws-version` (por defecto, `5.0.0`) elige la versión del proveedor AWS de un espejo local compartido de solo lectura. Usa `--aws-version ''` para la instalación normal de proveedores del proyecto. |
 | `cri serve` | Sirve un socket CRI Unix para kubelet como root en Linux. Puedes indicar el socket, las rutas del CNI, el controlador de cgroup o los controladores de RuntimeClass. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Sincroniza Training, instala módulos locales, inicia prácticas aisladas o elimina un módulo y su progreso. Usa `start --tui` para abrir los módulos compatibles en la TUI. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | Instala, consulta, ejecuta, automatiza o elimina el ejercicio de volumen y HTTP. `run --input` lee JSON de un archivo o de la entrada estándar. `session` acepta una acción JSON por línea. |
@@ -169,7 +189,7 @@ Las redes de servicio entre equipos y la malla de enrutamiento de entrada necesi
 | `settings registry list`, `settings registry show`, `settings registry host` | Lista registros predefinidos y cuentas. Puedes cambiar la dirección de un registro configurable. |
 | `tui` | Abre el panel de terminal. Usa `--engine`, `--settings` o `--no-mouse` según convenga. |
 
-[Clúster local](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Atajos de TUI](/docs/tui/#keys)
+[Clúster local](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Terraform](/docs/reference/#terraform-projects) · [Atajos de TUI](/docs/tui/#keys)
 
 ## Diagnóstico, almacenamiento, actualizaciones y VM {#system}
 
@@ -182,8 +202,8 @@ Las redes de servicio entre equipos y la malla de enrutamiento de entrada necesi
 | `system compression`, `system compress`, `system decompress` | Consulta o cambia la compresión automática, comprime imágenes o descomprime antes del siguiente uso. Ajusta el plazo con `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Lee `config.toml` como JSON, valida la configuración de la entrada estándar o guarda cambios validados. |
 | `system registry-proxy`, `system network-settings` | Consulta o actualiza proxies de registro, puente predeterminado y DNS integrado. |
-| `upgrade` | Actualiza la CLI desde una versión publicada. Usa `--check` para consultar y `--version` para elegir versión. |
-| `vm start`, `vm stop`, `vm restart`, `vm status` | Controla el entorno Linux en macOS y Windows. Usa `status --json` para una salida legible por programas. |
+| `upgrade` | Actualiza la CLI y, si está instalado, Podbag Desktop desde la misma versión publicada. Solo descarga las partes que lo necesitan. Usa `--check` para consultar si hay una versión más reciente y añade `--json` para scripts. Usa `--version` para elegir versión. |
+| `vm start`, `vm stop`, `vm restart`, `vm status` | Controla el entorno Linux en macOS y Windows. Usa `status --json` para una salida legible por programas. En Windows, la distribución WSL de Podbag entra en reposo tras 60 segundos de inactividad, y el siguiente comando del motor la inicia. |
 | `vm logs`, `vm resources`, `vm set` (macOS) | Lee registros de consola o consulta y configura CPU, memoria, apagado por inactividad y rutas compartidas. |
 | `vm sync list`, `vm sync add`, `vm sync now`, `vm sync remove` (macOS) | Lista, añade, sincroniza de inmediato o elimina carpetas sincronizadas. |
 | `vm storage`, `vm storage grow`, `vm storage move` (macOS) | Inspecciona, amplía o mueve el disco de la VM. |

@@ -1,4 +1,4 @@
-Trang này tóm tắt cấu hình và phạm vi tương thích của engine Podbag 0.5.0. Xem bảng API đầy đủ và ví dụ bổ sung trong [bản tham khảo tiếng Anh](https://podbag.dev/docs/reference/).
+Trang này tóm tắt cấu hình và phạm vi tương thích của engine Podbag 0.6.1. Xem bảng API đầy đủ và ví dụ bổ sung trong [bản tham khảo tiếng Anh](https://podbag.dev/docs/reference/).
 
 ## Tra cứu lệnh {#commands}
 
@@ -6,7 +6,13 @@ Trang này tóm tắt cấu hình và phạm vi tương thích của engine Podb
 
 ## Sandbox cho tác vụ lập trình {#coding-task-sandboxes}
 
-`podbag sandbox create --name <name> --image <image> --workspace <dir>` sao chép một thư mục vào `/workspace` của container mới. Tạo một sandbox cho mỗi tác vụ. `podbag sandbox exec <name> -- <command>` chạy lệnh trong đó và trả về mã thoát. Sandbox không có mạng trừ khi bạn thêm `--network`. Theo mặc định, sandbox bỏ mọi capability và có một CPU, 1 GiB bộ nhớ và 256 tiến trình. Bản sao gồm cả tệp ẩn, nên hãy để bí mật bên ngoài thư mục. `sandbox stop` giữ lại tệp, `sandbox export` ghi tệp thành tar và `sandbox rm` xóa sandbox. Thư mục nguồn không thay đổi.
+`podbag sandbox create --name <name> --image <image>` tạo container mới có không gian làm việc riêng, ghi được trong `/workspace`: bản sao của một thư mục (`--workspace <dir>`) hoặc một commit của kho Git cục bộ (`--repo`). Tạo một sandbox cho mỗi tác vụ. `podbag sandbox exec <name> -- <command>` chạy lệnh trong đó và trả về mã thoát. Sandbox không có mạng trừ khi bạn thêm `--network`. Theo mặc định, sandbox bỏ mọi capability và có một CPU, 1 GiB bộ nhớ và 256 tiến trình. Bản sao gồm cả tệp ẩn, nên hãy để bí mật bên ngoài thư mục. `sandbox stop` giữ lại tệp, `sandbox export` ghi tệp thành tar và `sandbox rm` xóa sandbox. Thư mục nguồn không thay đổi.
+
+### Sandbox từ commit Git {#sandboxes-from-git-commits}
+
+`podbag sandbox create --name <name> --image <image> --repo <repository> --ref <ref>` tạo sandbox từ cây đã commit của một kho Git cục bộ. Tham chiếu mặc định là `HEAD`. `podbag sandbox branches --repo .` liệt kê các nhánh. `podbag sandbox list` liệt kê sandbox và revision đã ghim. Các tệp giống nhau có cùng chế độ Git dùng chung bộ nhớ lưu trữ giữa các snapshot. Mỗi sandbox giữ thay đổi riêng. Snapshot chứa tệp được Git theo dõi, bit thực thi và liên kết tượng trưng. Submodule và đường dẫn không phải UTF-8 cần sandbox thư mục (`--workspace`). `podbag sandbox patch <name>` ghi các phần thêm, sửa và xóa thành bản vá Git kèm ID của commit gốc. Áp dụng bản vá lên đúng commit gốc đó. Engine cần Git trong `PATH`; trên macOS, VM Podbag cung cấp Git. Trong Desktop, mở **Sandbox Git**. Trong TUI, nhấn `W` khi dùng engine cục bộ.
+
+Để kết nối tác nhân lập trình qua MCP, chọn **Sao chép cấu hình MCP** trong Desktop. Hoặc chạy `podbag sandbox mcp --sandbox <name>` cho một không gian làm việc, hay `podbag sandbox mcp --repo <path>` để tác nhân cũng có thể liệt kê nhánh và tạo không gian làm việc. `--check` kiểm tra đích trước khi bạn khởi động máy khách. Tác nhân truyền lệnh dưới dạng mảng `argv`. Mỗi lần chạy trả về mã thoát cùng tối đa 64 KiB stdout và 64 KiB stderr. Không gian làm việc mới dùng `python:3.13-alpine` nếu không có `--image`, và không có mạng.
 
 ## Cách container chạy {#how-containers-run}
 
@@ -62,9 +68,11 @@ Chọn Podbag cục bộ và mở **Cài đặt → Mạng**. Đặt subnet IPv4
 
 ## Docker Engine API và Compose {#docker-api}
 
-`podbag system service` phục vụ API 1.47 trên Unix socket và hỗ trợ máy khách từ 1.24. Dịch vụ tự đóng sau 60 giây không có kết nối theo mặc định. `--timeout 0` tắt thời gian chờ này. Dùng `system docker use` để đổi context và `system docker restore` để khôi phục. `DOCKER_HOST` có ưu tiên cao hơn. Docker CLI trên Windows chưa kết nối được qua socket với engine WSL của Podbag.
+`podbag system service` phục vụ API 1.47 trên Unix socket và hỗ trợ máy khách từ 1.24. Theo mặc định, dịch vụ Linux ngủ sau 60 giây không có việc của engine. Container đang chạy và lệnh đang thực hiện giữ dịch vụ thức, và lệnh Podbag tiếp theo sẽ đánh thức nó. Đặt `PODBAG_ENGINE_IDLE` theo giây trước khi dịch vụ khởi động (`0` tắt chế độ ngủ). Nếu đặt rõ `--timeout`, giá trị này tính thời gian không có kết nối nào đang mở. Dùng `system docker use` để đổi context và `system docker restore` để khôi phục. `DOCKER_HOST` có ưu tiên cao hơn. Docker CLI trên Windows chưa kết nối được qua socket với engine WSL của Podbag.
 
-Trên Linux và macOS, `podbag compose` chạy Docker Compose với socket của Podbag mà không đổi Docker context. Hãy cài Docker CLI và plugin Compose trước. `up`, `down`, `ps`, `logs`, `exec`, `run` và `build` hoạt động, cùng với mạng, volume, kiểm tra tình trạng và chính sách khởi động lại của dự án. Dùng `docker cp` để sao chép tệp. Docker plugin, chế độ PID của máy chủ và dải cổng có giới hạn. Kiểm tra các tính năng mà tệp Compose thật của bạn dùng trước khi triển khai.
+### Compose {#docker-compose}
+
+Trên Linux và macOS, Podbag tự dựng và chạy dự án Compose. Nếu `docker compose version` thành công, `podbag compose` tiếp tục dùng plugin đó. Nếu không, lệnh này dùng các lệnh tích hợp. Cả hai đều dùng socket của Podbag và không đổi Docker context. `PODBAG_COMPOSE_PROVIDER=native` buộc dùng lệnh tích hợp. Giá trị `docker` yêu cầu plugin, và `up` ở chế độ attached cần plugin này. Hãy dùng cùng một trình cung cấp trong suốt vòng đời của dự án, vì mỗi trình cung cấp quản lý tài nguyên riêng. Các lệnh tích hợp gồm `version`, `config`, `build`, `up`, `down`, `ps`, `logs`, `exec` và `run`. Các lệnh này khởi động dịch vụ Linux hoặc VM macOS khi cần. Chúng gộp nhiều tệp `-f` và tệp ghi đè, mở rộng biến từ shell và `.env`, và hỗ trợ `env_file`, `--env-file`, profile, build context cục bộ và từ xa (tệp nén HTTP(S) và URL Git), mạng và volume của dự án, kiểm tra tình trạng, chính sách khởi động lại và điều kiện `depends_on`. `up -d --build` dựng lại trước. `config -q` kiểm tra mà không in bí mật. Dùng `docker cp` để sao chép tệp. Docker plugin, chế độ PID của máy chủ và dải cổng có giới hạn. Kiểm tra các tính năng mà tệp Compose thật của bạn dùng trước khi triển khai.
 
 ### buildx {#buildx}
 
@@ -73,6 +81,10 @@ Dùng trình điều khiển `docker-container` để chạy BuildKit. Dùng `--
 ## Engine trong GUI và TUI {#tui-and-gui}
 
 Cả hai là máy khách Docker API. Có thể kết nối Podbag, Docker, Podman, Kiri, Docker context hoặc socket tùy chỉnh. Kiểm tra đích trước khi thay đổi tài nguyên. [Hướng dẫn GUI](/docs/gui/) · [Hướng dẫn TUI](/docs/tui/)
+
+### Dự án Terraform {#terraform-projects}
+
+`podbag terraform init --aws-version 5.0.0`, `podbag terraform validate` và `podbag terraform plan` chạy Terraform trong thư mục hiện tại hoặc thư mục đặt bằng `--project`. Mỗi dự án nhận một bản sao trình cung cấp AWS chỉ đọc, và các dự án dùng lại những tệp đã xác minh. CLI, TUI (`T` hoặc **Thao tác → Terraform**) và Desktop (**Terraform**) dùng chung một bản sao cục bộ. Sau `init`, hai thanh so sánh tổng kích thước tệp của dự án với dung lượng đĩa đã cấp phát cho bản sao. Dùng `--aws-version ''`, hoặc xóa phiên bản trong TUI hay Desktop, để dùng cách cài trình cung cấp thông thường của dự án.
 
 ### Di chuyển giữa engine hoặc cụm Kubernetes {#migrate-between-engines-or-kubernetes-clusters}
 
@@ -104,7 +116,7 @@ Chạy `podbag cri serve` với quyền root trên Linux và nối kubelet tới
 
 ## Máy ảo Linux trên macOS {#macos}
 
-Dùng image `linux/arm64` trên Apple silicon và `linux/amd64` trên Intel. Quản lý VM bằng `podbag vm start`, `stop`, `restart` và `status`. Dùng `vm set` để đặt CPU, bộ nhớ, thời gian chờ và thư mục chia sẻ. Dùng `vm storage` để xem đĩa, `grow` để mở rộng và `move` để di chuyển. VM tắt 60 giây sau khi container cuối cùng dừng. Khi đó Podbag Desktop và TUI hiển thị **Chế độ ngủ**, và lệnh container tiếp theo sẽ bật lại VM. Ứng dụng chỉ theo dõi sự kiện, như Docker Desktop, không giữ VM chạy.
+Podbag chỉ hỗ trợ macOS trên Apple silicon. Podbag chạy container trong VM Linux arm64 và tải image `linux/arm64`. VM không có Rosetta. Trên máy Mac Intel, dùng Podbag 0.6.0. Quản lý VM bằng `podbag vm start`, `stop`, `restart` và `status`. Dùng `vm set` để đặt CPU, bộ nhớ, thời gian chờ và thư mục chia sẻ. Dùng `vm storage` để xem đĩa, `grow` để mở rộng và `move` để di chuyển. VM tắt 60 giây sau khi container cuối cùng dừng. Khi đó Podbag Desktop và TUI hiển thị **Chế độ ngủ**, và lệnh container tiếp theo sẽ bật lại VM. Ứng dụng chỉ theo dõi sự kiện, như Docker Desktop, không giữ VM chạy.
 
 ### Thư mục đồng bộ {#synchronized-shares}
 
@@ -112,11 +124,33 @@ Dùng image `linux/arm64` trên Apple silicon và `linux/amd64` trên Intel. Qu�
 
 ## WSL 2 trên Windows {#windows-experimental}
 
-Hỗ trợ đang thử nghiệm. Engine Linux chạy trong bản phân phối WSL 2 riêng. Đường dẫn Windows được đổi thành đường dẫn WSL. Image và volume nằm trong bản phân phối. Cấu hình CPU và bộ nhớ cho toàn bộ WSL trong `.wslconfig`. `podbag vm rm` xóa bản phân phối Podbag cùng dữ liệu.
+Hỗ trợ đang thử nghiệm. Engine Linux chạy trong bản phân phối WSL 2 riêng. Đường dẫn Windows được đổi thành đường dẫn WSL. Image và volume nằm trong bản phân phối. Cấu hình CPU và bộ nhớ cho toàn bộ WSL trong `.wslconfig`. Sau 60 giây không có lệnh Podbag, bản phân phối `podbag` chuyển sang chế độ chờ khi đã xong việc. Lệnh engine tiếp theo sẽ khởi động lại nó. Đặt `PODBAG_VM_IDLE` theo giây (`0` tắt chế độ ngủ). Các bản phân phối WSL khác vẫn tiếp tục chạy. `podbag vm rm` xóa bản phân phối Podbag cùng dữ liệu.
 
 ## Cập nhật {#update-podbag}
 
-Dùng `podbag upgrade --check` để kiểm tra bản phát hành. `podbag upgrade` đối chiếu checksum tải về. Nếu cài Desktop từ gói phát hành, có thể cập nhật trong Cài đặt. Trên macOS, VM đang chạy sẽ dùng engine mới sau lần khởi động kế tiếp.
+`podbag upgrade --check` tìm bản phát hành mới. `podbag upgrade` cập nhật CLI và gói phát hành Podbag Desktop đã cài (nếu có) từ cùng một bản phát hành. Lệnh này chỉ tải các phần cần cập nhật và đối chiếu chúng với `SHA256SUMS` của bản phát hành. Bản cài chỉ có CLI vẫn chỉ có CLI. CLI đi kèm Desktop được cập nhật cùng gói của nó. `--check --json` cũng báo phiên bản Desktop. Nếu cập nhật Desktop thất bại sau khi CLI đã được cập nhật, hãy chạy lại cùng lệnh. Nếu cài Desktop từ gói phát hành, có thể cập nhật trong Cài đặt. Trên macOS, VM đang chạy sẽ dùng engine mới sau lần khởi động kế tiếp. Trên Arch Linux, cài gói Desktop mới bằng `pacman -U`.
+
+## NixOS {#nixos}
+
+Trên x86-64 hoặc ARM64, thêm Podbag vào flake hệ thống:
+
+```nix
+inputs.podbag.url = "github:SteelCrab/podbag";
+```
+
+Thêm `podbag` vào đối số của `outputs`. Thêm module và cài đặt vào `modules` trong cấu hình `nixpkgs.lib.nixosSystem`:
+
+```nix
+modules = [
+  podbag.nixosModules.default
+  {
+    programs.podbag.enable = true;
+    programs.podbag.desktop.enable = true; # Tùy chọn
+  }
+];
+```
+
+Áp dụng bằng `sudo nixos-rebuild switch --flake .#HOSTNAME`. Module cài CLI, tự hoàn thành bằng phím Tab cho shell, công cụ mạng cho chế độ không root và, nếu muốn, Podbag Desktop. Để cập nhật, chạy `nix flake update podbag` rồi dựng lại hệ thống. `nix run github:SteelCrab/podbag -- --version` chạy riêng CLI.
 
 ## Điều kiện chạy trên Linux {#requirements-on-linux}
 

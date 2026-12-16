@@ -1,4 +1,4 @@
-Use Podbag Desktop to manage containers, images, volumes, networks, and Kubernetes. This guide is based on Podbag 0.5.0.
+Use Podbag Desktop to manage containers, images, volumes, networks, Git sandboxes, Terraform projects, and Kubernetes. This guide is based on Podbag 0.6.1.
 
 ![Podbag Desktop showing the container list, engine, and sidebar](/home/desktop-en-light.png)
 
@@ -37,6 +37,16 @@ Use the list actions to start, stop, restart, or remove a container. Use pause, 
 - Under **Networks**, inspect names, drivers, and attachments. You can remove unused networks.
 - For the Podbag engine, open **Settings → Network settings** to change the default bridge and embedded DNS. [Network settings details](/docs/reference/#desktop-network-settings)
 
+## Git sandboxes and Terraform {#projects}
+
+Select the local Podbag engine to use these pages.
+
+1. Open **Git sandboxes** and choose **New sandbox**. Select a local repository with **Browse…** and choose a branch, or enter a commit or other Git ref. Use **Options** to set a workspace name or runtime image. Then select **Create sandbox**. In a repository with no commits, select **Create first commit and sandbox**.
+2. Select a workspace to open its shell in `/workspace`, rename it, or **Save Git patch** to export your edits. Workspaces from the same commit store identical files once. Each workspace keeps its own changes. **Quick guide** shows the steps again.
+3. To connect a coding agent, select a workspace and choose **Copy MCP settings**. To let the agent create workspaces in a repository, choose **Copy repository MCP settings** under **New sandbox**. Paste the entry into the agent's MCP server settings and reload them. [Git sandbox details](/docs/reference/#sandboxes-from-git-commits)
+
+Open **Terraform** to run `init`, `validate`, or `plan` in a project. Enter the absolute path of the project folder and an AWS provider version. Projects with the same version share a read-only local provider mirror. After `init`, a card compares the project file total with the mirror's disk usage. Leave the version blank to use the project's normal provider installation. [Terraform details](/docs/reference/#terraform-projects)
+
 ## Kubernetes and migration {#kubernetes}
 
 1. Install `kubectl` on the host. Open **Kubernetes** to see **Clusters**: the local cluster and the contexts in your kubeconfig. **State** shows **Connected** or **Not reachable**.
@@ -63,10 +73,10 @@ Open **Migrate** and select Engine or Kubernetes. Choose the source, resource, a
 | Startup and notifications | Start at sign-in. Show or hide routine notifications. Errors always appear. |
 | Engine configuration | Read and edit the local Podbag `config.toml`. **Validate** checks without saving. **Apply** validates and saves. |
 | Registry proxy | Configure endpoints that forward registry requests. [Proxy details](/docs/reference/#registry-proxies) |
-| Linux VM | On macOS, start, stop, or restart the VM. Manage CPUs, memory, idle time, shares, and disk storage. After an idle power-off, the state is **Sleep mode**. On Windows, inspect, start, or stop WSL. [VM details](/docs/reference/#macos) |
+| Linux VM | On macOS, start, stop, or restart the VM. Manage CPUs, memory, idle time, shares, and disk storage. After an idle power-off, the state is **Sleep mode**. Desktop asks before stopping or restarting a VM that may have running containers. On Windows, inspect, start, or stop WSL. [VM details](/docs/reference/#macos) |
 | Synchronized shares (macOS) | Sync host folders with folders inside the VM. Add a share or start a sync immediately. [Synchronized shares details](/docs/reference/#synchronized-shares) |
 | About | View app and platform information. |
-| Updates | Check app and CLI versions. An app installed from a release package can update from Settings. |
+| Updates | Check app and CLI versions. When a newer version is available, the status bar shows an update button. An app installed from a release package can update from Settings. On Arch Linux, install the new package with `pacman -U`. |
 | Terminal command | Make the bundled `podbag` available in the terminal. See the path of a separate CLI if installed. |
 | Docker command | Use the status bar, banner, or Settings to point `docker` at Podbag or restore the previous context. Shells with `DOCKER_HOST` set keep using that address. |
 

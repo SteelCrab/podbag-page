@@ -1,4 +1,4 @@
-Nakaayos ayon sa gawain ang mga pampublikong command ng Podbag 0.5.0. Unahan ng `podbag` ang mga command sa talahanayan. Palitan ang mga placeholder gaya ng `<pangalan>` ng tunay na value. Tingnan ang tulong ng naka-install na bersyon para sa lahat ng argument at opsyon.
+Nakaayos ayon sa gawain ang mga pampublikong command ng Podbag 0.6.1. Unahan ng `podbag` ang mga command sa talahanayan. Palitan ang mga placeholder gaya ng `<pangalan>` ng tunay na value. Tingnan ang tulong ng naka-install na bersyon para sa lahat ng argument at opsyon.
 
 ```sh
 podbag --help
@@ -76,16 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI, Compose at buildx {#docker}
 
-Sa Linux at macOS, pinapatakbo ng `compose` ang Docker Compose sa socket ng Podbag. Hindi nito binabago ang context ng `docker`. I-install muna ang Docker CLI at ang Compose plugin nito. Sa Linux, patakbuhin ang `podbag system service --timeout 0` sa ibang terminal o i-enable ang systemd socket nito. Sa macOS, ang Podbag VM ang nagbibigay ng socket.
+Sa Linux at macOS, pinapatakbo ng `compose` ang mga Compose project sa socket ng Podbag. Hindi nito binabago ang context ng `docker`. Kung gumagana ang `docker compose version`, ginagamit ng Podbag ang Docker Compose plugin. Kung hindi, ginagamit nito ang mga built-in na command nito: `version`, `config`, `build`, `up`, `down`, `ps`, `logs`, `exec` at `run`. Sinisimulan ng mga ito ang Linux service o ang macOS VM kung kailangan. Itakda ang `PODBAG_COMPOSE_PROVIDER=native` para gamitin ang mga ito kahit naka-install ang Docker. Gamitin ang iisang provider sa buong buhay ng isang proyekto.
 
 ```sh
 # Patakbuhin ang Compose sa proyektong may compose.yaml.
-podbag compose up -d
+export PODBAG_COMPOSE_PROVIDER=native
+podbag compose config --services
+podbag compose up -d --build
 podbag compose ps
+podbag compose logs
 podbag compose down
 ```
 
-Inihahain ng `system service` ang Docker Engine API sa Unix socket. Itakda ang path gamit ang `--socket` at idle time gamit ang `--timeout`. Lumilikha ang `--print-units` ng mga systemd unit para sa socket activation. Sa Linux, ino-on ng `--buildkit` ang BuildKit. Inuugnay ng `system dial-stdio` ang standard input at output sa socket.
+Binubuo muna ng `up -d --build` ang mga service mula sa kanilang Dockerfile. Gamitin ang `-f` para sa mga override file, `--env-file` para sa mga variable, at `--profile` para sa mga opsyonal na service. Itakda ang `PODBAG_COMPOSE_PROVIDER=docker` para gawing kailangan ang Docker plugin, halimbawa para sa attached na `up`. Kapag plugin ang gamit sa Linux, patakbuhin ang `podbag system service --timeout 0` sa ibang terminal o i-enable ang systemd socket nito. Sa macOS, ang Podbag VM ang nagbibigay ng socket.
+
+Inihahain ng `system service` ang Docker Engine API sa Unix socket. Itakda ang path gamit ang `--socket`. Bilang default, natutulog ang Linux service pagkatapos ng 60 segundong walang gawain ang engine, at gigisingin ito ng susunod na command. Itakda ang `PODBAG_ENGINE_IDLE` sa segundo para baguhin ito (ino-off ng `0` ang sleep). Kapag tahasang itinakda ang `--timeout`, binibilang nito ang oras na walang bukas na koneksyon. Lumilikha ang `--print-units` ng mga systemd unit para sa socket activation. Sa Linux, ino-on ng `--buildkit` ang BuildKit. Inuugnay ng `system dial-stdio` ang standard input at output sa socket.
 
 ```sh
 podbag system docker status
@@ -96,7 +101,7 @@ podbag system docker restore
 
 Inililipat ng `system docker use` ang context ng `docker` sa Podbag. Bumalik gamit ang `restore`. Kapag nakatakda ang `DOCKER_HOST`, inuuna ng shell ang address na iyon. Gumamit ng `docker --host <socket>` para sa isang command lang.
 
-Kumopya ng file gamit ang `docker cp`. Tingnan ang suporta ng API at kailangan ng mga driver para sa archive, Compose, build sa Docker CLI at buildx. [Suporta sa Docker](/docs/reference/#docker-api) · [Setup ng buildx](/docs/reference/#buildx)
+Kumopya ng file gamit ang `docker cp`. Tingnan ang suporta ng API at kailangan ng mga driver para sa archive, Compose, build sa Docker CLI at buildx. [Suporta sa Docker](/docs/reference/#docker-api) · [Detalye ng Compose](/docs/reference/#docker-compose) · [Setup ng buildx](/docs/reference/#buildx)
 
 ## Pagpalit ng engine at paglipat {#engines}
 
@@ -117,14 +122,17 @@ podbag migrate --from docker --to podbag image alpine:latest
 
 ## Mga sandbox para sa coding task {#sandbox}
 
-Nagpapatakbo ang `sandbox` ng mga command sa container na may sariling kopya ng workspace. Gumawa ng isang sandbox para sa bawat gawain. Walang network ang sandbox maliban kung idagdag mo ang `--network`. Inaalis nito ang lahat ng capability. Ang default na limitasyon ay isang CPU, 1 GiB na memory at 256 na proseso.
+Nagpapatakbo ang `sandbox` ng mga command sa container na may pribado at writable na workspace: kopya ng isang directory o commit ng lokal na Git repository. Gumawa ng isang sandbox para sa bawat gawain. Walang network ang sandbox maliban kung idagdag mo ang `--network`. Inaalis nito ang lahat ng capability. Ang default na limitasyon ay isang CPU, 1 GiB na memory at 256 na proseso.
 
 | Command | Aksyon |
 |---|---|
-| `sandbox create` | Kopyahin ang isang directory sa `/workspace` ng bagong sandbox. Itakda ang `--name`, `--image` at `--workspace`. Baguhin ang limitasyon gamit ang `--cpus`, `--memory` at `--pids-limit`. |
+| `sandbox create` | Kopyahin ang isang directory sa `/workspace` ng bagong sandbox gamit ang `--workspace`. O magsimula sa isang commit gamit ang `--repo` at `--ref` (default ang `HEAD`). Itakda ang `--name` at `--image`. Baguhin ang limitasyon gamit ang `--cpus`, `--memory` at `--pids-limit`. |
+| `sandbox branches`, `sandbox list` | Ilista ang kasalukuyan at mga lokal na branch ng repository, o ilista ang mga sandbox at ang naka-pin na revision ng mga ito. Idagdag ang `--json` para sa mga script. |
 | `sandbox exec` | Magpatakbo ng command sa workspace. Ibinabalik ng Podbag ang exit code nito. Gamitin ang `--interactive` para ipasa ang standard input. |
 | `sandbox stop`, `sandbox start` | Ihinto ang sandbox at panatilihin ang mga file nito, o simulan itong muli. |
-| `sandbox export`, `sandbox rm` | Isulat ang workspace bilang tar archive sa standard output, o alisin ang sandbox. Hindi nagbabago ang pinagmulang directory. |
+| `sandbox patch` | Isulat sa standard output bilang Git patch ang mga idinagdag, binago at binura sa isang Git sandbox. |
+| `sandbox export`, `sandbox rm` | Isulat ang workspace bilang tar archive sa standard output, o alisin ang sandbox. Hindi nagbabago ang pinagmulang directory o repository. |
+| `sandbox mcp` | Ihain ang mga tool ng sandbox sa coding agent sa pamamagitan ng stdio MCP. Gamitin ang `--sandbox <pangalan>` para sa isang workspace o `--repo <path>` para makagawa ang agent ng mga workspace sa isang repository. Sinusuri muna ng `--check` ang target. |
 
 ```sh
 podbag sandbox create --name agent-tests --image node:22 --workspace .
@@ -134,7 +142,18 @@ podbag sandbox export agent-tests > agent-tests.tar
 podbag sandbox rm agent-tests
 ```
 
-Kasama sa kopya ng workspace ang mga nakatagong file. Ilagay ang mga sikreto sa labas ng directory. [Detalye ng sandbox](/docs/reference/#coding-task-sandboxes)
+Para magtrabaho sa isang branch nang hindi pinapalitan ang iyong checkout, magsimula mula sa repository.
+
+```sh
+podbag sandbox branches --repo .
+podbag sandbox create --name agent-git --image node:22 --repo . --ref main
+podbag sandbox exec agent-git -- npm test
+podbag sandbox patch agent-git > agent-git.patch
+podbag sandbox rm agent-git
+git apply --check agent-git.patch
+```
+
+Isang beses lang iniimbak ang magkakaparehong file ng mga sandbox mula sa iisang commit. Kailangan ng engine ang Git; sa macOS, ang Podbag VM ang nagbibigay nito. Kasama sa kopya ng directory ang mga nakatagong file, kaya ilagay ang mga sikreto sa labas ng directory. [Detalye ng sandbox](/docs/reference/#coding-task-sandboxes) · [Mga Git sandbox at MCP](/docs/reference/#sandboxes-from-git-commits)
 
 ## Swarm {#swarm}
 
@@ -155,12 +174,13 @@ podbag swarm leave --force
 
 Kailangan ng rootful na Linux node ang mga service network sa pagitan ng mga host at ang ingress routing mesh. [Swarm mode](/docs/reference/#swarm-mode)
 
-## Kubernetes, Training at mga setting {#tools}
+## Kubernetes, Terraform, Training at mga setting {#tools}
 
 | Command | Aksyon |
 |---|---|
 | `kube status`, `kube create`, `kube reset`, `kube delete` | Pamahalaan ang lokal na Kind cluster na ginagamit din ng Desktop at TUI. Itinatakda ng `create --nodes` ang bilang ng node. Hinahayaan ng `create --runtime podbag` na Podbag ang magpatakbo ng mga pod (eksperimental). Binubura ng reset at delete ang mga workload at data ng cluster. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Maghanap ng context at resource gamit ang `kubectl`. Kopyahin ang standalone Pod, Service, Deployment at filesystem PVC. Sa suportadong query, gamitin ang `--context`, `--namespace` o `-A` para itakda ang saklaw. |
+| `terraform init`, `terraform validate`, `terraform plan` | Patakbuhin ang Terraform sa kasalukuyang directory o sa itinakda gamit ang `--project`. Pinipili ng `--aws-version` (default ang `5.0.0`) ang bersyon ng AWS provider sa shared at read-only na lokal na mirror. Gamitin ang `--aws-version ''` para sa karaniwang pag-install ng provider ng proyekto. |
 | `cri serve` | Buksan ang CRI Unix socket para sa kubelet bilang root sa Linux. Itakda ang socket, CNI configuration at binary path, cgroup driver, o mga RuntimeClass handler. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | I-sync ang Training, mag-install ng lokal na module, magbukas ng hiwalay na pagsasanay o mag-alis ng module at progreso. Gamitin ang `start --tui` sa mga module na may TUI. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | I-install, tingnan, patakbuhin, i-automate o alisin ang volume at HTTP tutorial. Binabasa ng `run --input` ang JSON mula sa file o standard input. Ang `session` ay tumatanggap ng isang JSON action bawat linya. |
@@ -169,7 +189,7 @@ Kailangan ng rootful na Linux node ang mga service network sa pagitan ng mga hos
 | `settings registry list`, `settings registry show`, `settings registry host` | Ilista ang mga registry preset at account, o itakda ang host ng preset na maaaring baguhin. |
 | `tui` | Buksan ang dashboard sa terminal. Gamitin ang `--engine`, `--settings` o `--no-mouse` kung kailangan. |
 
-[Lokal na cluster](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Mga shortcut ng TUI](/docs/tui/#keys)
+[Lokal na cluster](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Terraform](/docs/reference/#terraform-projects) · [Mga shortcut ng TUI](/docs/tui/#keys)
 
 ## Pagsusuri, storage, update at VM {#system}
 
@@ -182,8 +202,8 @@ Kailangan ng rootful na Linux node ang mga service network sa pagitan ng mga hos
 | `system compression`, `system compress`, `system decompress` | Tingnan o baguhin ang awtomatikong compression, i-compress ang hindi ginagamit o i-decompress bago paandarin. Itakda ang tagal gamit ang `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Basahin ang `config.toml` bilang JSON, suriin ang configuration mula sa standard input, o i-save ang nasuring pagbabago. |
 | `system registry-proxy`, `system network-settings` | Tingnan o baguhin ang registry proxy, default bridge at built-in DNS. |
-| `upgrade` | I-update ang CLI mula sa release. Gamitin ang `--check` para tingnan at `--version` para pumili ng bersyon. |
-| `vm start`, `vm stop`, `vm restart`, `vm status` | Kontrolin ang Linux environment sa macOS at Windows. Gamitin ang `status --json` para sa output na mababasa ng programa. |
+| `upgrade` | I-update ang CLI at ang naka-install na Podbag Desktop mula sa iisang release. Ang mga bahaging kailangang i-update lang ang dina-download. Gamitin ang `--check` para tingnan kung may mas bagong bersyon, at idagdag ang `--json` para sa mga script. Gamitin ang `--version` para pumili ng bersyon. |
+| `vm start`, `vm stop`, `vm restart`, `vm status` | Kontrolin ang Linux environment sa macOS at Windows. Gamitin ang `status --json` para sa output na mababasa ng programa. Sa Windows, natutulog ang WSL distribution ng Podbag pagkatapos ng 60 segundong idle, at sisimulan ito ng susunod na command sa engine. |
 | `vm logs`, `vm resources`, `vm set` (macOS) | Basahin ang console log o tingnan at itakda ang CPU, memory, idle shutdown at mga shared path. |
 | `vm sync list`, `vm sync add`, `vm sync now`, `vm sync remove` (macOS) | Ilista, idagdag, i-sync agad o alisin ang mga naka-sync na folder. |
 | `vm storage`, `vm storage grow`, `vm storage move` (macOS) | Suriin, palakihin o ilipat ang VM disk. |

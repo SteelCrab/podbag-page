@@ -1,4 +1,4 @@
-Para sa Podbag 0.5.0 ang gabay na ito. Subukang magpatakbo at magpatigil muna ng isang container.
+Para sa Podbag 0.6.1 ang gabay na ito. Subukang magpatakbo at magpatigil muna ng isang container.
 
 ## Pumili ng interface {#choose}
 
@@ -12,8 +12,8 @@ Nasa **image** ang mga file na kailangan ng app. Ang **container** ay kapaligira
 
 ## I-install ang Podbag {#install}
 
-- Sa **Linux**, kunin ang package para sa iyong distribution sa [pahina ng pag-install](/#install). Kailangan ng engine ang Linux 5.12 o mas bago at cgroup v2. Pagkatapos mag-install, patakbuhin ang `podbag check`.
-- Sa **macOS**, kunin ang DMG para sa Apple silicon o Intel. Ilipat ang app sa Applications. Kung hinarang ang unang pagbukas, piliin ang **Open Anyway** para sa Podbag sa **System Settings → Privacy & Security**. Tumatakbo ang mga container sa Linux virtual machine.
+- Sa **Linux**, kunin ang package para sa iyong distribution sa [pahina ng pag-install](/#install): `.deb` para sa Debian at Ubuntu, `.rpm` para sa Fedora, o `.pkg.tar.zst` para sa Arch Linux. I-install ang package ng Arch gamit ang `sudo pacman -U <file>`. Sa NixOS, idagdag ang flake ng repository gaya ng nakasaad sa [NixOS](/docs/reference/#nixos). Kailangan ng engine ang Linux 5.12 o mas bago at cgroup v2. Pagkatapos mag-install, patakbuhin ang `podbag check`.
+- Sa **macOS**, Apple silicon lang ang sinusuportahan ng Podbag. Kunin ang DMG at ilipat ang app sa Applications. Sa Intel Mac, gamitin ang CLI o Desktop mula sa [Podbag 0.6.0](https://github.com/SteelCrab/podbag/releases/tag/v0.6.0). Kung hinarang ang unang pagbukas, piliin ang **Open Anyway** para sa Podbag sa **System Settings → Privacy & Security**. Tumatakbo ang mga container sa Linux virtual machine.
 - Eksperimental ang suporta sa **Windows**. Sa PowerShell bilang administrator, patakbuhin ang `wsl --install` at i-restart ang Windows. Kunin ang MSI o executable para sa iyong CPU. Kung pinalitan mo ang pangalan ng executable ng `podbag.exe`, patakbuhin ang `.\podbag.exe --version` mula sa folder nito.
 
 Para sa CLI lang sa Linux o macOS, patakbuhin ang mga command sa ibaba. Kung naka-install ang app, puwede ring idagdag ang `podbag` mula sa **Mga setting → Command sa terminal**.
@@ -51,7 +51,7 @@ Sa **TUI**, buksan ang `podbag tui` at pindutin ang `R` para buksan ang **Patakb
 
 Tingnan ang napiling engine sa itaas ng GUI o TUI. Ang `podbag ps` ay kumukuha sa Podbag engine. Kung nakakonekta ang app sa Docker o ibang engine, ang mga resource ng engine na iyon ang makikita. Patakbuhin ang `podbag engine status` para makita ang napiling engine. Patakbuhin ang `podbag info` para makita ang bersyon ng Podbag engine, ang bilang ng container at image, at ang storage.
 
-May sariling destinasyon ang `docker` command. Tingnan ito gamit ang `podbag system docker status`. Nasa [gabay ng CLI](/docs/cli/#docker) ang paglipat at pagbabalik sa dating konteksto. Pinapatakbo ng `podbag compose` ang Docker Compose sa Podbag nang hindi binabago ang destinasyong iyon.
+May sariling destinasyon ang `docker` command. Tingnan ito gamit ang `podbag system docker status`. Nasa [gabay ng CLI](/docs/cli/#docker) ang paglipat at pagbabalik sa dating konteksto. Pinapatakbo ng `podbag compose` ang mga Compose project sa Podbag nang hindi binabago ang destinasyong iyon. Kung walang Docker Compose plugin, ginagamit nito ang mga built-in na Compose command ng Podbag.
 
 ## Mga susunod na hakbang {#next}
 

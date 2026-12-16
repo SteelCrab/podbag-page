@@ -1,4 +1,4 @@
-Hướng dẫn này mô tả các lệnh công khai của Podbag 0.5.0 theo công việc. Thêm `podbag` trước lệnh trong bảng. Thay chỗ giữ chỗ như `<tên>` bằng giá trị thực. Xem trợ giúp của bản đã cài để biết đủ đối số và tùy chọn.
+Hướng dẫn này mô tả các lệnh công khai của Podbag 0.6.1 theo công việc. Thêm `podbag` trước lệnh trong bảng. Thay chỗ giữ chỗ như `<tên>` bằng giá trị thực. Xem trợ giúp của bản đã cài để biết đủ đối số và tùy chọn.
 
 ```sh
 podbag --help
@@ -76,16 +76,21 @@ podbag image history my-app:1
 
 ## Docker CLI, Compose và buildx {#docker}
 
-Trên Linux và macOS, `compose` chạy Docker Compose với socket của Podbag. Lệnh này không đổi context của `docker`. Hãy cài Docker CLI và plugin Compose trước. Trên Linux, chạy `podbag system service --timeout 0` trong một terminal khác hoặc bật socket systemd của nó. Trên macOS, VM Podbag cung cấp socket.
+Trên Linux và macOS, `compose` chạy dự án Compose với socket của Podbag. Lệnh này không đổi context của `docker`. Nếu `docker compose version` chạy được, Podbag dùng plugin Docker Compose. Nếu không, Podbag dùng các lệnh tích hợp: `version`, `config`, `build`, `up`, `down`, `ps`, `logs`, `exec` và `run`. Các lệnh này khởi động dịch vụ Linux hoặc VM macOS khi cần. Đặt `PODBAG_COMPOSE_PROVIDER=native` để dùng chúng ngay cả khi đã cài Docker. Hãy dùng cùng một trình cung cấp trong suốt vòng đời của dự án.
 
 ```sh
 # Chạy Compose trong dự án có compose.yaml.
-podbag compose up -d
+export PODBAG_COMPOSE_PROVIDER=native
+podbag compose config --services
+podbag compose up -d --build
 podbag compose ps
+podbag compose logs
 podbag compose down
 ```
 
-`system service` phục vụ Docker Engine API trên Unix socket. Dùng `--socket` và `--timeout` để đặt đường dẫn và thời gian chờ. Dùng `--print-units` để xuất đơn vị systemd kích hoạt theo socket. Trên Linux, `--buildkit` bật BuildKit. `system dial-stdio` nối đầu vào và đầu ra chuẩn với socket.
+`up -d --build` dựng các dịch vụ từ Dockerfile của chúng trước. Dùng `-f` cho tệp ghi đè, `--env-file` cho biến và `--profile` cho dịch vụ tùy chọn. Đặt `PODBAG_COMPOSE_PROVIDER=docker` để bắt buộc dùng plugin Docker, ví dụ khi cần chạy `up` ở chế độ attached. Khi dùng plugin trên Linux, chạy `podbag system service --timeout 0` trong một terminal khác hoặc bật socket systemd của nó. Trên macOS, VM Podbag cung cấp socket.
+
+`system service` phục vụ Docker Engine API trên Unix socket. Dùng `--socket` để đặt đường dẫn. Theo mặc định, dịch vụ Linux ngủ sau 60 giây không có việc của engine, và lệnh tiếp theo sẽ đánh thức nó. Đặt `PODBAG_ENGINE_IDLE` theo giây để thay đổi (`0` tắt chế độ ngủ). Nếu đặt rõ `--timeout`, giá trị này tính thời gian không có kết nối nào đang mở. Dùng `--print-units` để xuất đơn vị systemd kích hoạt theo socket. Trên Linux, `--buildkit` bật BuildKit. `system dial-stdio` nối đầu vào và đầu ra chuẩn với socket.
 
 ```sh
 podbag system docker status
@@ -96,7 +101,7 @@ podbag system docker restore
 
 `system docker use` đổi context của `docker` sang Podbag. Dùng `restore` để quay lại context trước. Nếu shell có `DOCKER_HOST`, địa chỉ đó được ưu tiên. Dùng `docker --host <socket>` để chọn đích cho một lệnh.
 
-Dùng `docker cp` để sao chép tệp. Kiểm tra hỗ trợ API và yêu cầu trình điều khiển cho kho lưu trữ, Compose, Docker CLI và buildx. [Tương thích Docker](/docs/reference/#docker-api) · [Thiết lập buildx](/docs/reference/#buildx)
+Dùng `docker cp` để sao chép tệp. Kiểm tra hỗ trợ API và yêu cầu trình điều khiển cho kho lưu trữ, Compose, Docker CLI và buildx. [Tương thích Docker](/docs/reference/#docker-api) · [Chi tiết Compose](/docs/reference/#docker-compose) · [Thiết lập buildx](/docs/reference/#buildx)
 
 ## Đổi engine và di chuyển {#engines}
 
@@ -117,14 +122,17 @@ podbag migrate --from docker --to podbag image alpine:latest
 
 ## Sandbox cho tác vụ lập trình {#sandbox}
 
-`sandbox` chạy lệnh trong một container có bản sao riêng của thư mục làm việc. Tạo một sandbox cho mỗi tác vụ. Sandbox không có mạng trừ khi bạn thêm `--network`. Sandbox bỏ mọi capability. Giới hạn mặc định là một CPU, 1 GiB bộ nhớ và 256 tiến trình.
+`sandbox` chạy lệnh trong một container có thư mục làm việc riêng, ghi được: bản sao của một thư mục hoặc một commit của kho Git cục bộ. Tạo một sandbox cho mỗi tác vụ. Sandbox không có mạng trừ khi bạn thêm `--network`. Sandbox bỏ mọi capability. Giới hạn mặc định là một CPU, 1 GiB bộ nhớ và 256 tiến trình.
 
 | Lệnh | Thao tác |
 |---|---|
-| `sandbox create` | Sao chép một thư mục vào `/workspace` của sandbox mới. Đặt `--name`, `--image` và `--workspace`. Đổi giới hạn bằng `--cpus`, `--memory` và `--pids-limit`. |
+| `sandbox create` | Dùng `--workspace` để sao chép một thư mục vào `/workspace` của sandbox mới. Hoặc bắt đầu từ một commit bằng `--repo` và `--ref` (mặc định `HEAD`). Đặt `--name` và `--image`. Đổi giới hạn bằng `--cpus`, `--memory` và `--pids-limit`. |
+| `sandbox branches`, `sandbox list` | Liệt kê nhánh hiện tại và các nhánh cục bộ của kho, hoặc liệt kê sandbox cùng revision đã ghim. Thêm `--json` để dùng trong script. |
 | `sandbox exec` | Chạy lệnh trong thư mục làm việc. Podbag trả về mã thoát của lệnh. Dùng `--interactive` để chuyển đầu vào chuẩn. |
 | `sandbox stop`, `sandbox start` | Dừng sandbox và giữ tệp, hoặc khởi động lại. |
-| `sandbox export`, `sandbox rm` | Ghi thư mục làm việc dưới dạng tar ra đầu ra chuẩn, hoặc xóa sandbox. Thư mục nguồn không thay đổi. |
+| `sandbox patch` | Ghi các phần thêm, sửa và xóa của sandbox Git dưới dạng bản vá Git ra đầu ra chuẩn. |
+| `sandbox export`, `sandbox rm` | Ghi thư mục làm việc dưới dạng tar ra đầu ra chuẩn, hoặc xóa sandbox. Thư mục hoặc kho nguồn không thay đổi. |
+| `sandbox mcp` | Cung cấp công cụ sandbox cho tác nhân lập trình qua MCP trên stdio. Dùng `--sandbox <name>` cho một thư mục làm việc hoặc `--repo <path>` để tác nhân tạo thư mục làm việc trong một kho. `--check` kiểm tra đích trước. |
 
 ```sh
 podbag sandbox create --name agent-tests --image node:22 --workspace .
@@ -134,7 +142,18 @@ podbag sandbox export agent-tests > agent-tests.tar
 podbag sandbox rm agent-tests
 ```
 
-Bản sao thư mục làm việc gồm cả tệp ẩn. Hãy để bí mật bên ngoài thư mục. [Chi tiết sandbox](/docs/reference/#coding-task-sandboxes)
+Để làm việc trên một nhánh mà không đổi nhánh đang checkout, hãy bắt đầu từ kho:
+
+```sh
+podbag sandbox branches --repo .
+podbag sandbox create --name agent-git --image node:22 --repo . --ref main
+podbag sandbox exec agent-git -- npm test
+podbag sandbox patch agent-git > agent-git.patch
+podbag sandbox rm agent-git
+git apply --check agent-git.patch
+```
+
+Các sandbox từ cùng một commit chỉ lưu tệp giống nhau một lần. Engine cần Git; trên macOS, VM Podbag cung cấp Git. Bản sao thư mục gồm cả tệp ẩn, nên hãy để bí mật bên ngoài thư mục. [Chi tiết sandbox](/docs/reference/#coding-task-sandboxes) · [Sandbox Git và MCP](/docs/reference/#sandboxes-from-git-commits)
 
 ## Swarm {#swarm}
 
@@ -155,12 +174,13 @@ podbag swarm leave --force
 
 Mạng dịch vụ giữa các máy và ingress routing mesh cần nút Linux chạy bằng root. [Chế độ Swarm](/docs/reference/#swarm-mode)
 
-## Kubernetes, Training và cài đặt {#tools}
+## Kubernetes, Terraform, Training và cài đặt {#tools}
 
 | Lệnh | Thao tác |
 |---|---|
 | `kube status`, `kube create`, `kube reset`, `kube delete` | Quản lý cụm Kind cục bộ mà Desktop và TUI cũng dùng. `create --nodes` đặt số nút. `create --runtime podbag` để Podbag chạy pod (thử nghiệm). Đặt lại và xóa sẽ xóa ứng dụng và dữ liệu của cụm. |
 | `kube contexts`, `kube counts`, `kube list`, `kube inspect`, `kube migrate` | Dùng `kubectl` để truy vấn context và tài nguyên. Sao chép Pod độc lập, Service, Deployment và PVC kiểu hệ thống tệp. Dùng `--context`, `--namespace` hoặc `-A` với truy vấn phù hợp để chọn phạm vi. |
+| `terraform init`, `terraform validate`, `terraform plan` | Chạy Terraform trong thư mục hiện tại hoặc thư mục đặt bằng `--project`. `--aws-version` (mặc định `5.0.0`) chọn phiên bản trình cung cấp AWS trong bản sao cục bộ dùng chung, chỉ đọc. Dùng `--aws-version ''` để cài trình cung cấp theo cách thông thường của dự án. |
 | `cri serve` | Mở Unix socket CRI cho kubelet với quyền root trên Linux. Chọn đường dẫn socket, thiết lập và tệp CNI, trình điều khiển cgroup hoặc handler RuntimeClass. |
 | `lab list`, `lab install`, `lab start`, `lab remove` | Đồng bộ Training, cài mô-đun cục bộ, bắt đầu bài trong không gian riêng hoặc xóa mô-đun và tiến độ. Dùng `start --tui` cho mô-đun có hỗ trợ TUI. |
 | `tutorial install`, `tutorial status`, `tutorial run`, `tutorial session`, `tutorial remove` | Cài, kiểm tra, chạy, tự động hóa hay xóa bài volume và HTTP. `run --input` đọc tệp JSON hoặc đầu vào chuẩn. `session` đọc mỗi dòng một thao tác JSON. |
@@ -169,7 +189,7 @@ Mạng dịch vụ giữa các máy và ingress routing mesh cần nút Linux ch
 | `settings registry list`, `settings registry show`, `settings registry host` | Liệt kê registry định sẵn và tài khoản, hoặc đổi máy chủ của registry có thể cấu hình. |
 | `tui` | Mở bảng điều khiển terminal. Có thể dùng `--engine`, `--settings` hoặc `--no-mouse`. |
 
-[Cụm cục bộ](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Phím tắt TUI](/docs/tui/#keys)
+[Cụm cục bộ](/docs/reference/#local-development-cluster) · [Kubernetes](/docs/reference/#kubernetes) · [Terraform](/docs/reference/#terraform-projects) · [Phím tắt TUI](/docs/tui/#keys)
 
 ## Chẩn đoán, lưu trữ, cập nhật và VM {#system}
 
@@ -182,8 +202,8 @@ Mạng dịch vụ giữa các máy và ingress routing mesh cần nút Linux ch
 | `system compression`, `system compress`, `system decompress` | Xem hoặc đổi nén tự động, nén image không dùng hoặc giải nén trước khi chạy. Đặt thời gian chờ bằng `compression --after`. |
 | `system config show`, `system config check`, `system config apply` | Đọc `config.toml` dạng JSON, kiểm tra cấu hình từ đầu vào chuẩn hoặc lưu thay đổi đã xác thực. |
 | `system registry-proxy`, `system network-settings` | Xem hoặc cập nhật proxy registry, bridge mặc định và DNS tích hợp. |
-| `upgrade` | Cập nhật CLI từ bản phát hành. Dùng `--check` để kiểm tra hoặc `--version` để chọn phiên bản. |
-| `vm start`, `vm stop`, `vm restart`, `vm status` | Điều khiển môi trường Linux trên macOS và Windows. Dùng `status --json` để lấy dữ liệu máy đọc được. |
+| `upgrade` | Cập nhật CLI và Podbag Desktop đã cài (nếu có) từ cùng một bản phát hành. Chỉ tải các phần cần cập nhật. Dùng `--check` để kiểm tra phiên bản mới và thêm `--json` để dùng trong script. Dùng `--version` để chọn phiên bản. |
+| `vm start`, `vm stop`, `vm restart`, `vm status` | Điều khiển môi trường Linux trên macOS và Windows. Dùng `status --json` để lấy dữ liệu máy đọc được. Trên Windows, bản phân phối WSL của Podbag ngủ sau 60 giây nhàn rỗi, và lệnh engine tiếp theo sẽ khởi động nó. |
 | `vm logs`, `vm resources`, `vm set` (macOS) | Đọc nhật ký console hoặc xem và đặt CPU, bộ nhớ, tắt khi nhàn rỗi và đường dẫn chia sẻ. |
 | `vm sync list`, `vm sync add`, `vm sync now`, `vm sync remove` (macOS) | Liệt kê, thêm, đồng bộ ngay hoặc xóa chia sẻ đồng bộ. |
 | `vm storage`, `vm storage grow`, `vm storage move` (macOS) | Xem, mở rộng hoặc di chuyển đĩa của VM. |

@@ -1,4 +1,4 @@
-Podbag 0.5.0 のエンジン設定と互換性をまとめます。API の全項目と追加の使用例は[英語の完全版](https://podbag.dev/docs/reference/)で確認できます。
+Podbag 0.6.1 のエンジン設定と互換性をまとめます。API の全項目と追加の使用例は[英語の完全版](https://podbag.dev/docs/reference/)で確認できます。
 
 ## コマンドを探す {#commands}
 
@@ -6,7 +6,13 @@ Podbag 0.5.0 のエンジン設定と互換性をまとめます。API の全項
 
 ## コーディング作業用サンドボックス {#coding-task-sandboxes}
 
-`podbag sandbox create --name <name> --image <image> --workspace <dir>` は、ディレクトリを新しいコンテナの `/workspace` にコピーします。作業ごとにサンドボックスを一つ作ります。`podbag sandbox exec <name> -- <command>` はそこでコマンドを実行し、その終了コードを返します。`--network` を付けない限り、サンドボックスにはネットワークがありません。既定ではすべてのケーパビリティを外し、CPU 1 個、メモリ 1 GiB、プロセス 256 個を割り当てます。コピーには隠しファイルも含まれるため、秘密の情報はディレクトリの外に置きます。`sandbox stop` はファイルを残します。`sandbox export` はファイルを tar アーカイブとして書き出します。`sandbox rm` はサンドボックスを削除します。元のディレクトリは変わりません。
+`podbag sandbox create --name <name> --image <image> --workspace <dir>` は、専用の書き込み可能なワークスペースを `/workspace` に持つ新しいコンテナを作ります。ワークスペースは、フォルダーのコピー（`--workspace`）か、ローカル Git リポジトリのコミット（`--repo`）です。作業ごとにサンドボックスを一つ作ります。`podbag sandbox exec <name> -- <command>` はそこでコマンドを実行し、その終了コードを返します。`--network` を付けない限り、サンドボックスにはネットワークがありません。既定ではすべてのケーパビリティを外し、CPU 1 個、メモリ 1 GiB、プロセス 256 個を割り当てます。コピーには隠しファイルも含まれるため、秘密の情報はディレクトリの外に置きます。`sandbox stop` はファイルを残します。`sandbox export` はファイルを tar アーカイブとして書き出します。`sandbox rm` はサンドボックスを削除します。元のディレクトリは変わりません。
+
+### Git コミットから作るサンドボックス {#sandboxes-from-git-commits}
+
+`podbag sandbox create --name <name> --image <image> --repo <repository> --ref <ref>` は、ローカル Git リポジトリのコミット済みのツリーからサンドボックスを開始します。既定の参照は `HEAD` です。`podbag sandbox branches --repo .` はブランチを一覧表示します。`podbag sandbox list` はサンドボックスと固定されたリビジョンを一覧表示します。内容と Git モードが同じファイルは、スナップショット間でストレージを共有します。変更はサンドボックスごとに残ります。スナップショットには追跡対象のファイル、実行ビット、シンボリックリンクが含まれます。サブモジュールや UTF-8 以外のパスには、フォルダーのサンドボックス（`--workspace`）を使います。`podbag sandbox patch <name>` は追加、変更、削除を、基準コミットの ID 付きの Git パッチとして書き出します。同じ基準コミットに適用します。エンジンには `PATH` 上の Git が必要です。macOS では Podbag VM が Git を提供します。Desktop では **Git サンドボックス** を開きます。TUI ではローカルエンジンで `W` を押します。
+
+MCP でコーディングエージェントを接続するには、Desktop で **MCP 設定をコピー** を選びます。または、一つのワークスペースには `podbag sandbox mcp --sandbox <name>` を実行します。`podbag sandbox mcp --repo <path>` を実行すると、エージェントはブランチの一覧表示とワークスペースの作成もできます。`--check` はクライアントを起動する前に対象を検証します。エージェントはコマンドを `argv` 配列で渡します。各実行は終了コードと、stdout と stderr をそれぞれ最大 64 KiB まで返します。`--image` を指定しない場合、新しいワークスペースは `python:3.13-alpine` を使います。ネットワークはありません。
 
 ## コンテナの実行方式 {#how-containers-run}
 
@@ -62,9 +68,11 @@ Linux と macOS でローカル Podbag を選び、設定のレジストリプ�
 
 ## Docker Engine API と Compose {#docker-api}
 
-`podbag system service` が Unix ソケットで API 1.47 を提供します。1.24 以降のクライアントをサポートします。接続がない場合、標準ではサービスだけが 60 秒で終了します。`--timeout 0` で無効にできます。`system docker use` で Docker コンテキストを切り替え、`system docker restore` で戻します。`DOCKER_HOST` が優先します。Windows の Docker CLI からは WSL エンジンのソケットに接続できません。
+`podbag system service` が Unix ソケットで API 1.47 を提供します。1.24 以降のクライアントをサポートします。既定の Linux サービスは、エンジンの処理がない状態が 60 秒続くとスリープします。実行中のコンテナや処理中のコマンドがあるとスリープせず、次の Podbag コマンドで再び起動します。起動前に `PODBAG_ENGINE_IDLE` を秒単位で設定できます（`0` でスリープしません）。`--timeout` を明示すると、開いている接続がない時間を数えます。`system docker use` で Docker コンテキストを切り替え、`system docker restore` で戻します。`DOCKER_HOST` が優先します。Windows の Docker CLI からは WSL エンジンのソケットに接続できません。
 
-Linux と macOS では、`podbag compose` が Docker コンテキストを変えずに Podbag のソケットに対して Docker Compose を実行します。先に Docker CLI と Compose プラグインを入れます。`up`、`down`、`ps`、`logs`、`exec`、`run`、`build` が使え、プロジェクトのネットワーク、ボリューム、ヘルスチェック、再起動ポリシーも動きます。ファイルのコピーは `docker cp` を使います。Docker プラグイン、ホスト PID モード、ポート範囲には制限があります。デプロイの前に、実際の Compose ファイルが使う機能を確認します。
+### Compose {#docker-compose}
+
+Linux と macOS では、Podbag だけで Compose プロジェクトをビルドして実行できます。`docker compose version` が成功する場合、`podbag compose` はそのプラグインを使い続けます。それ以外の場合は組み込みのコマンドを使います。どちらも Podbag のソケットを使い、Docker コンテキストは変えません。`PODBAG_COMPOSE_PROVIDER=native` は組み込みのコマンドを強制します。`docker` を指定するとプラグインが必須になります。出力に接続する `up` にはプラグインが必要です。プロバイダーはそれぞれ自分のリソースを管理するため、一つのプロジェクトでは最後まで同じプロバイダーを使います。組み込みのコマンドは `version`、`config`、`build`、`up`、`down`、`ps`、`logs`、`exec`、`run` です。必要に応じて Linux のサービスまたは macOS の VM を起動します。繰り返し指定した `-f` のファイルとオーバーライドファイルをマージし、シェルと `.env` の変数を展開します。`env_file`、`--env-file`、プロファイル、ローカルとリモートのビルドコンテキスト（HTTP(S) のアーカイブと Git URL）、プロジェクトのネットワークとボリューム、ヘルスチェック、再起動ポリシー、`depends_on` の条件に対応します。`up -d --build` は先にビルドし直します。`config -q` はシークレットを出力せずに検証します。ファイルのコピーは `docker cp` を使います。Docker プラグイン、ホスト PID モード、ポート範囲には制限があります。デプロイの前に、実際の Compose ファイルが使う機能を確認します。
 
 ### buildx {#buildx}
 
@@ -73,6 +81,10 @@ Linux と macOS では、`podbag compose` が Docker コンテキストを変え
 ## GUI と TUI のエンジン {#tui-and-gui}
 
 両方とも Docker API のクライアントです。Podbag、Docker、Podman、Kiri、Docker コンテキスト、カスタムソケットを選べます。操作前に接続先を確認します。[GUI ガイド](/docs/gui/) · [TUI ガイド](/docs/tui/)
+
+### Terraform プロジェクト {#terraform-projects}
+
+`podbag terraform init --aws-version 5.0.0`、`podbag terraform validate`、`podbag terraform plan` は、現在のフォルダーまたは `--project` で指定したフォルダーで Terraform を実行します。各プロジェクトには読み取り専用の AWS プロバイダーミラーが用意され、検証済みのファイルはプロジェクト間で再利用されます。CLI、TUI（`T` または操作メニューの **Terraform**）、Desktop（**Terraform**）は同じローカルミラーを共有します。`init` の後、二つのバーでプロジェクトのファイル合計とミラーに割り当てられたディスク容量を比べます。プロジェクトの通常のプロバイダーインストールを使うには、`--aws-version ''` を指定するか、TUI や Desktop でバージョンを空にします。
 
 ### エンジン間と Kubernetes 間の移行 {#migrate-between-engines-or-kubernetes-clusters}
 
@@ -104,7 +116,7 @@ root Linux で `podbag cri serve` を起動し、kubelet を CRI Unix ソケッ�
 
 ## macOS の Linux VM {#macos}
 
-Apple silicon は `linux/arm64`、Intel は `linux/amd64` のイメージを使います。`podbag vm start`、`stop`、`restart`、`status` で操作します。`vm set` で CPU、メモリ、待機時間、共有フォルダーを設定します。`vm storage` でディスクを確認し、`grow` と `move` で拡張または移動します。最後のコンテナが終わって 60 秒後に VM の電源が切れます。そのとき Podbag Desktop と TUI には **スリープモード** と表示され、次のコンテナコマンドで VM がまた起動します。Docker Desktop のようにイベントを監視するだけのアプリでは、VM は起動したままになりません。
+Podbag は Apple silicon の macOS のみに対応しています。コンテナは arm64 の Linux VM で動き、`linux/arm64` のイメージを取得します。VM に Rosetta はありません。Intel Mac では Podbag 0.6.0 を使います。`podbag vm start`、`stop`、`restart`、`status` で操作します。`vm set` で CPU、メモリ、待機時間、共有フォルダーを設定します。`vm storage` でディスクを確認し、`grow` と `move` で拡張または移動します。最後のコンテナが終わって 60 秒後に VM の電源が切れます。そのとき Podbag Desktop と TUI には **スリープモード** と表示され、次のコンテナコマンドで VM がまた起動します。Docker Desktop のようにイベントを監視するだけのアプリでは、VM は起動したままになりません。
 
 ### 同期フォルダー {#synchronized-shares}
 
@@ -112,11 +124,33 @@ VM と共有済みのフォルダーの下にプロジェクトを置きます�
 
 ## Windows の WSL 2 {#windows-experimental}
 
-実験的対応です。Podbag は専用 WSL 2 ディストリビューション内で Linux エンジンを実行します。Windows のパスを WSL のパスに変換します。イメージとボリュームはディストリビューションに保存します。CPU とメモリは `.wslconfig` で WSL 全体に設定します。`podbag vm rm` でディストリビューションとデータが消えます。
+実験的対応です。Podbag は専用 WSL 2 ディストリビューション内で Linux エンジンを実行します。Windows のパスを WSL のパスに変換します。イメージとボリュームはディストリビューションに保存します。CPU とメモリは `.wslconfig` で WSL 全体に設定します。Podbag のコマンドがない状態が 60 秒続くと、`podbag` ディストリビューションは処理が終わってからスタンバイになります。次のエンジンコマンドで再び起動します。`PODBAG_VM_IDLE` を秒単位で設定できます（`0` でスリープしません）。ほかの WSL ディストリビューションは動き続けます。`podbag vm rm` でディストリビューションとデータが消えます。
 
 ## 更新 {#update-podbag}
 
-`podbag upgrade --check` で新しいリリースを確認し、`podbag upgrade` でチェックサムを検証して更新します。リリースパッケージを使った Desktop は設定から更新できます。macOS で実行中の VM は次回起動から新しいエンジンを使います。
+`podbag upgrade --check` で新しいリリースを確認します。`podbag upgrade` は CLI と、インストール済みの Podbag Desktop のリリースパッケージを同じリリースから更新します。更新が必要な部分だけをダウンロードし、リリースの `SHA256SUMS` で検証します。CLI だけのインストールは CLI だけのままです。Desktop に同梱された CLI はパッケージと一緒に更新されます。`--check --json` は Desktop のバージョンも出力します。CLI の更新後に Desktop の更新が失敗した場合は、同じコマンドをもう一度実行します。リリースパッケージを使った Desktop は設定から更新できます。macOS で実行中の VM は次回起動から新しいエンジンを使います。Arch Linux では新しい Desktop パッケージを `pacman -U` でインストールします。
+
+## NixOS {#nixos}
+
+x86-64 または ARM64 では、システムの flake に Podbag を追加します。
+
+```nix
+inputs.podbag.url = "github:SteelCrab/podbag";
+```
+
+`outputs` の引数に `podbag` を含めます。`nixpkgs.lib.nixosSystem` の設定で、`modules` にモジュールと設定を追加します。
+
+```nix
+modules = [
+  podbag.nixosModules.default
+  {
+    programs.podbag.enable = true;
+    programs.podbag.desktop.enable = true; # 任意
+  }
+];
+```
+
+`sudo nixos-rebuild switch --flake .#HOSTNAME` で適用します。モジュールは CLI、シェル補完、root 権限なしのネットワークツールと、必要に応じて Podbag Desktop をインストールします。更新するには `nix flake update podbag` を実行して再ビルドします。`nix run github:SteelCrab/podbag -- --version` では CLI だけを実行できます。
 
 ## Linux の動作条件 {#requirements-on-linux}
 

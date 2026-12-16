@@ -1,4 +1,4 @@
-本页说明 Podbag 0.5.0 的引擎设置和兼容范围。完整的 API 项目和示例见[英语原文](https://podbag.dev/docs/reference/)。
+本页说明 Podbag 0.6.1 的引擎设置和兼容范围。完整的 API 项目和示例见[英语原文](https://podbag.dev/docs/reference/)。
 
 ## 查找命令 {#commands}
 
@@ -6,7 +6,13 @@
 
 ## 编码任务沙箱 {#coding-task-sandboxes}
 
-`podbag sandbox create --name <name> --image <image> --workspace <dir>` 将目录复制到新容器的 `/workspace`。每个任务创建一个沙箱。`podbag sandbox exec <name> -- <command>` 在其中运行命令并返回退出码。除非添加 `--network`，沙箱没有网络。它默认移除所有 capability，并限制为 1 个 CPU、1 GiB 内存和 256 个进程。副本包含隐藏文件，请将机密放在该目录之外。`sandbox stop` 保留文件，`sandbox export` 将文件写成 tar 包，`sandbox rm` 删除沙箱。源目录不会改变。
+`podbag sandbox create --name <name> --image <image>` 为新容器的 `/workspace` 提供私有、可写的工作区：可以是文件夹的副本（`--workspace <dir>`），也可以是本地 Git 仓库的某个提交（`--repo`）。每个任务创建一个沙箱。`podbag sandbox exec <name> -- <command>` 在其中运行命令并返回退出码。除非添加 `--network`，沙箱没有网络。它默认移除所有 capability，并限制为 1 个 CPU、1 GiB 内存和 256 个进程。副本包含隐藏文件，请将机密放在该目录之外。`sandbox stop` 保留文件，`sandbox export` 将文件写成 tar 包，`sandbox rm` 删除沙箱。源目录不会改变。
+
+### 从 Git 提交创建沙箱 {#sandboxes-from-git-commits}
+
+`podbag sandbox create --name <name> --image <image> --repo <repository> --ref <ref>` 从本地 Git 仓库已提交的目录树启动沙箱。默认引用为 `HEAD`。`podbag sandbox branches --repo .` 列出分支，`podbag sandbox list` 列出沙箱及其固定的修订版本。内容和 Git 模式都相同的文件在各快照之间共用存储。每个沙箱单独保存自己的更改。快照包含已跟踪的文件、可执行位和符号链接。子模块和非 UTF-8 路径需要使用文件夹沙箱（`--workspace`）。`podbag sandbox patch <name>` 将新增、修改和删除连同基准提交 ID 写成 Git 补丁。请将补丁应用到相同的基准提交。引擎需要 `PATH` 中有 Git；在 macOS 上由 Podbag 虚拟机提供。在桌面应用中打开 **Git 沙箱**。在 TUI 中，使用本地引擎时按 `W`。
+
+要通过 MCP 连接编码智能体，在桌面应用中选择 **复制 MCP 设置**。也可以运行 `podbag sandbox mcp --sandbox <name>` 连接一个工作区，或运行 `podbag sandbox mcp --repo <path>`，让智能体还能列出分支和创建工作区。`--check` 会在启动客户端前验证目标。智能体以 `argv` 数组传递命令。每次运行返回退出码，以及 stdout 和 stderr 各最多 64 KiB 的输出。除非指定 `--image`，新工作区使用 `python:3.13-alpine`，并且没有网络。
 
 ## 容器的运行方式 {#how-containers-run}
 
@@ -62,9 +68,11 @@
 
 ## Docker Engine API 和 Compose {#docker-api}
 
-`podbag system service` 在 Unix 套接字上提供 Docker Engine API 1.47，并兼容 1.24 以上的客户端。空闲 60 秒后默认只停止 API 服务。`--timeout 0` 关闭空闲退出。用 `system docker use` 切换上下文，用 `system docker restore` 恢复。`DOCKER_HOST` 优先。Windows 上的 Docker CLI 不能通过套接字直接连接 WSL 引擎。
+`podbag system service` 在 Unix 套接字上提供 Docker Engine API 1.47，并兼容 1.24 以上的客户端。默认的 Linux 服务在 60 秒没有引擎任务后进入睡眠。运行中的容器和正在执行的命令会让它保持唤醒，下一条 Podbag 命令会唤醒它。在服务启动前用 `PODBAG_ENGINE_IDLE` 以秒为单位设置该时间（`0` 关闭睡眠）。显式指定的 `--timeout` 计算没有打开连接的时间。用 `system docker use` 切换上下文，用 `system docker restore` 恢复。`DOCKER_HOST` 优先。Windows 上的 Docker CLI 不能通过套接字直接连接 WSL 引擎。
 
-在 Linux 和 macOS 上，`podbag compose` 在 Podbag 套接字上运行 Docker Compose，不会更改 Docker 上下文。请先安装 Docker CLI 及其 Compose 插件。`up`、`down`、`ps`、`logs`、`exec`、`run` 和 `build` 可用，并支持项目的网络、卷、健康检查和重启策略。用 `docker cp` 复制文件。Docker 插件、主机 PID 模式和端口范围受限。部署前请检查实际 Compose 文件用到的功能。
+### Compose {#docker-compose}
+
+在 Linux 和 macOS 上，Podbag 可以自行构建和运行 Compose 项目。如果 `docker compose version` 运行成功，`podbag compose` 会继续使用该插件，否则使用内置命令。两者都使用 Podbag 的套接字，不会更改 Docker 上下文。`PODBAG_COMPOSE_PROVIDER=native` 强制使用内置命令，设为 `docker` 则要求使用插件，前台运行 `up` 时需要插件。每种提供程序各自管理自己的资源，因此同一项目请始终使用同一种提供程序。内置命令有 `version`、`config`、`build`、`up`、`down`、`ps`、`logs`、`exec` 和 `run`，会按需启动 Linux 服务或 macOS 虚拟机。它们会合并重复传入的 `-f` 文件和覆盖文件，展开来自 shell 和 `.env` 的变量，并支持 `env_file`、`--env-file`、profile、本地和远程构建上下文（HTTP(S) 归档和 Git URL）、项目网络和卷、健康检查、重启策略以及 `depends_on` 条件。`up -d --build` 会先重新构建。`config -q` 只验证配置，不输出机密。用 `docker cp` 复制文件。Docker 插件、主机 PID 模式和端口范围受限。部署前请检查实际 Compose 文件用到的功能。
 
 ### buildx {#buildx}
 
@@ -73,6 +81,10 @@
 ## GUI 与 TUI 的引擎 {#tui-and-gui}
 
 GUI 和 TUI 通过 Docker API 工作，可连接 Podbag、Docker、Podman、Kiri、Docker 上下文或自定义套接字。执行变更前先核对目标。[GUI 指南](/docs/gui/) · [TUI 指南](/docs/tui/)
+
+### Terraform 项目 {#terraform-projects}
+
+`podbag terraform init --aws-version 5.0.0`、`podbag terraform validate` 和 `podbag terraform plan` 在当前文件夹或 `--project` 指定的文件夹中运行 Terraform。每个项目都会获得只读的 AWS 提供程序镜像，各项目复用已验证的文件。CLI、TUI（`T` 或操作菜单中的 **Terraform**）和桌面应用（**Terraform**）共用同一个本地镜像。`init` 之后，两个条形图会对比项目文件总量和镜像实际分配的磁盘空间。用 `--aws-version ''`，或在 TUI 或桌面应用中清空版本，即可使用项目常规的提供程序安装方式。
 
 ### 引擎与 Kubernetes 集群之间的迁移 {#migrate-between-engines-or-kubernetes-clusters}
 
@@ -104,7 +116,7 @@ GUI 和 TUI 通过 Docker API 工作，可连接 Podbag、Docker、Podman、Kiri
 
 ## macOS 的 Linux 虚拟机 {#macos}
 
-Apple 芯片使用 `linux/arm64` 镜像，Intel 使用 `linux/amd64`。用 `podbag vm start`、`stop`、`restart` 和 `status` 管理。用 `vm set` 设置 CPU、内存、空闲时间和共享目录。用 `vm storage` 查看磁盘，并用 `grow` 或 `move` 扩容或移动。最后一个容器结束 60 秒后，虚拟机关机。Podbag Desktop 和 TUI 随后显示 **睡眠模式**，下一条容器命令会再次启动虚拟机。Docker Desktop 等只监听事件的应用不会让虚拟机保持开启。
+Podbag 在 macOS 上仅支持 Apple 芯片。它在 arm64 Linux 虚拟机中运行容器，并拉取 `linux/arm64` 镜像。虚拟机中没有 Rosetta。在 Intel Mac 上请使用 Podbag 0.6.0。用 `podbag vm start`、`stop`、`restart` 和 `status` 管理。用 `vm set` 设置 CPU、内存、空闲时间和共享目录。用 `vm storage` 查看磁盘，并用 `grow` 或 `move` 扩容或移动。最后一个容器结束 60 秒后，虚拟机关机。Podbag Desktop 和 TUI 随后显示 **睡眠模式**，下一条容器命令会再次启动虚拟机。Docker Desktop 等只监听事件的应用不会让虚拟机保持开启。
 
 ### 同步共享文件夹 {#synchronized-shares}
 
@@ -112,11 +124,33 @@ Apple 芯片使用 `linux/arm64` 镜像，Intel 使用 `linux/amd64`。用 `podb
 
 ## Windows 的 WSL 2 {#windows-experimental}
 
-这是实验功能。Podbag 在专用 WSL 2 发行版中运行 Linux 引擎。Windows 路径会转换为 WSL 路径。镜像和卷保存在发行版内。用 `.wslconfig` 统一设置 WSL 的 CPU 和内存。`podbag vm rm` 会删除发行版及其中的数据。
+这是实验功能。Podbag 在专用 WSL 2 发行版中运行 Linux 引擎。Windows 路径会转换为 WSL 路径。镜像和卷保存在发行版内。用 `.wslconfig` 统一设置 WSL 的 CPU 和内存。`podbag` 发行版在 60 秒没有 Podbag 命令后，会在完成手头工作时进入待机。下一条引擎命令会再次启动它。用 `PODBAG_VM_IDLE` 以秒为单位设置该时间（`0` 关闭睡眠）。其他 WSL 发行版继续运行。`podbag vm rm` 会删除发行版及其中的数据。
 
 ## 更新 {#update-podbag}
 
-用 `podbag upgrade --check` 检查发布版本，用 `podbag upgrade` 下载并校验发布校验和。通过发布包安装的桌面应用可以从设置更新。macOS 上运行中的虚拟机将在下一次启动时使用新引擎。
+`podbag upgrade --check` 检查新的发布版本。`podbag upgrade` 从同一发布版本更新 CLI 和已安装的 Podbag 桌面应用发布包。它只下载需要更新的部分，并用该发布版本的 `SHA256SUMS` 校验。只安装了 CLI 时，更新后仍只有 CLI。桌面应用自带的 CLI 随其软件包一起更新。`--check --json` 还会报告桌面应用的版本。如果 CLI 更新后桌面应用更新失败，请再次运行同一命令。通过发布包安装的桌面应用可以从设置更新。macOS 上运行中的虚拟机将在下一次启动时使用新引擎。在 Arch Linux 上，用 `pacman -U` 安装新的桌面应用软件包。
+
+## NixOS {#nixos}
+
+在 x86-64 或 ARM64 上，将 Podbag 添加到系统 flake：
+
+```nix
+inputs.podbag.url = "github:SteelCrab/podbag";
+```
+
+在 `outputs` 的参数中加入 `podbag`。在 `nixpkgs.lib.nixosSystem` 配置的 `modules` 中添加模块和设置：
+
+```nix
+modules = [
+  podbag.nixosModules.default
+  {
+    programs.podbag.enable = true;
+    programs.podbag.desktop.enable = true; # 可选
+  }
+];
+```
+
+用 `sudo nixos-rebuild switch --flake .#HOSTNAME` 应用配置。该模块会安装 CLI、shell 补全、无 root 网络工具，以及可选的 Podbag 桌面应用。更新时运行 `nix flake update podbag`，然后重新构建。`nix run github:SteelCrab/podbag -- --version` 可单独运行 CLI。
 
 ## Linux 运行要求 {#requirements-on-linux}
 

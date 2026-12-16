@@ -1,4 +1,4 @@
-Tumatakbo ang TUI sa terminal at gumagana sa keyboard o mouse. Para sa Podbag 0.5.0 ang gabay na ito.
+Tumatakbo ang TUI sa terminal at gumagana sa keyboard o mouse. Para sa Podbag 0.6.1 ang gabay na ito.
 
 ## Buksan ang TUI at pumili ng engine {#open}
 
@@ -30,6 +30,7 @@ Gumamit ng terminal na hindi bababa sa 80×24. Tingnan ang napiling engine sa it
 | `R` | Buksan ang **Patakbuhin ang container**. |
 | `F6`, `F7`, `F8`, `F9` | Buksan ang Kubernetes, paglipat, tutorial o settings. |
 | `F10`, `F11`, `F12` | Buksan ang mga modelo, extension o builder. |
+| `W`, `T` | Sa lokal na Podbag engine, buksan ang mga Git sandbox o Terraform. |
 | `V` | Simulan o ihinto ang lokal na Podbag VM. Magtatanong muna bago ihinto. |
 | `N` | Basahin ang huling 50 resulta ng gawain. |
 | `b`, `[`, `]` | Ipakita, itago o baguhin ang lapad ng sidebar. |
@@ -57,11 +58,13 @@ Depende ang mga aksyon sa engine at naka-install na CLI.
 3. Ilagay ang pangalan o buong reference ng image. Kung suportado ang paghahanap sa Docker Hub, piliin ang resulta gamit ang arrow at pumili ng tag. Pindutin ang `Enter` para kunin.
 4. Para kumopya mula sa lokal na Docker, piliin ang Podbag at pindutin ang `M` sa mga image. Markahan ang tag gamit ang `Space` at suriin gamit ang `Enter`.
 
-## Kubernetes, paglipat at Training {#tools}
+## Kubernetes, paglipat, mga sandbox at Training {#tools}
 
 - Pindutin ang `F6` para sa Kubernetes. Piliin ang **I-install ang lokal na Kubernetes** o **Pamahalaan ang lokal na cluster** para gumawa, mag-reset o mag-alis ng lokal na Kind cluster. Piliin ang bersyon ng Kubernetes, bilang ng node, at runtime ng pod. Tuloy ang gawain kahit umalis ka sa screen ng progreso.
 - Piliin ang **Mga resource ng Kubernetes** para tingnan ang isang cluster. I-install muna ang `kubectl` sa host. Pumili ng context at namespace at tingnan ang mga Pod, Service, Deployment at PVC. Sa OpenShift, buksan o suriin ang mga Route. Maaari kang mag-filter o tumingin ng JSON.
 - Pindutin ang `F7` para sa paglipat. Piliin ang pinanggalingang engine o cluster, resource at destinasyon. Suriin ang plano at ang resulta ng pag-verify pagkatapos ng pagkopya.
+- Sa lokal na Podbag engine, pindutin ang `W` para sa **Mga Git sandbox**. Pumili ng branch ng kasalukuyang repository para gumawa ng sandbox na may iminungkahing pangalan, o gamitin ang **Mga opsyon** para magtakda ng pangalan o runtime image. Pumili ng workspace para magbukas ng shell sa `/workspace`, mag-save ng Git patch, o ipakita ang **Utos ng MCP server** para sa coding agent. [Detalye ng Git sandbox](/docs/reference/#sandboxes-from-git-commits)
+- Sa lokal na Podbag engine, pindutin ang `T` o piliin ang **Mga aksyon → Terraform**. Ilagay ang directory ng proyekto at ang bersyon ng AWS provider, saka patakbuhin ang `init`, `validate` o `plan`. Burahin ang bersyon para gamitin ang karaniwang pag-install ng provider ng proyekto. [Detalye ng Terraform](/docs/reference/#terraform-projects)
 - Pindutin ang `F8` para sa mga tutorial. Tingnan at hanapin ang mga module ng Training, at buksan ang gabay o simulan ang practice nito sa CLI o TUI. Maaari ka ring mag-install ng lokal na `.podbag` na aralin.
 - Gamitin ang `podbag lab start <module> --tui` para magbukas ng web Training sa TUI. Pindutin ang `:` para sa practice shell o `o` kung hihilingin ng hakbang na magbukas ng web page. [Training sa TUI](/training/tui/)
 - Pindutin ang `F10` para sa mga modelo gamit ang lokal na Ollama runner, `F11` para sa mga extension, at `F12` para sa mga Buildx builder.

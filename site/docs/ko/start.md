@@ -1,4 +1,4 @@
-이 가이드는 Podbag 0.5.0을 기준으로 합니다. 새로 시작한다면 컨테이너 하나를 실행하고 중지하는 것부터 해 보세요.
+이 가이드는 Podbag 0.6.1을 기준으로 합니다. 새로 시작한다면 컨테이너 하나를 실행하고 중지하는 것부터 해 보세요.
 
 ## 사용 방법 고르기 {#choose}
 
@@ -12,8 +12,8 @@
 
 ## 설치하기 {#install}
 
-- **Linux**에서는 [설치 페이지](/ko/#install)에서 배포판에 맞는 앱 패키지를 받습니다. 엔진에는 Linux 5.12 이상과 cgroup v2가 필요합니다. 설치한 뒤 `podbag check`로 실행 요건을 확인합니다.
-- **macOS**에서는 Apple silicon 또는 Intel에 맞는 DMG를 받습니다. 앱을 응용 프로그램 폴더로 옮깁니다. macOS가 첫 실행을 막으면 시스템 설정의 **개인정보 보호 및 보안**에서 `podbag`의 **그래도 열기**를 선택합니다. 앱은 Linux 가상 머신에서 컨테이너를 실행합니다.
+- **Linux**에서는 [설치 페이지](/ko/#install)에서 배포판에 맞는 앱 패키지를 받습니다. Debian과 Ubuntu는 `.deb`, Fedora는 `.rpm`, Arch Linux는 `.pkg.tar.zst`입니다. Arch 패키지는 `sudo pacman -U <파일>`로 설치합니다. NixOS에서는 [NixOS](/docs/reference/#nixos) 안내대로 저장소의 flake를 추가합니다. 엔진에는 Linux 5.12 이상과 cgroup v2가 필요합니다. 설치한 뒤 `podbag check`로 실행 요건을 확인합니다.
+- **macOS**는 Apple silicon만 지원합니다. DMG를 받아 앱을 응용 프로그램 폴더로 옮깁니다. Intel Mac에서는 [Podbag 0.6.0](https://github.com/SteelCrab/podbag/releases/tag/v0.6.0)의 CLI나 Desktop을 사용합니다. macOS가 첫 실행을 막으면 시스템 설정의 **개인정보 보호 및 보안**에서 `podbag`의 **그래도 열기**를 선택합니다. 앱은 Linux 가상 머신에서 컨테이너를 실행합니다.
 - **Windows** 지원은 실험 단계입니다. 관리자 PowerShell에서 `wsl --install`을 실행하고 재시작합니다. CPU에 맞는 MSI를 설치하거나 릴리스의 실행 파일을 받습니다. 실행 파일 이름을 `podbag.exe`로 바꿨다면 그 폴더에서 `.\podbag.exe --version`을 실행합니다.
 
 Linux와 macOS에서 CLI만 설치하려면 다음 명령을 실행합니다. 앱을 설치했다면 **설정 → 터미널 명령**에서도 `podbag`을 추가할 수 있습니다.
@@ -51,7 +51,7 @@ podbag rm podbag-web
 
 GUI와 TUI 상단에서 선택된 엔진을 확인합니다. `podbag ps`는 Podbag 엔진을 조회합니다. 앱이 Docker나 다른 엔진에 연결되어 있다면 해당 엔진의 리소스가 표시됩니다. `podbag engine status`로 앱이 선택한 엔진을 확인합니다. `podbag info`는 Podbag 엔진의 버전, 컨테이너와 이미지 개수, 저장 공간을 보여 줍니다.
 
-`docker` 명령에는 별도의 연결 대상이 있습니다. `podbag system docker status`로 확인합니다. [명령줄 가이드](/ko/docs/cli/#docker)에서 연결과 복원 방법을 확인하세요. `podbag compose`는 이 연결 대상을 바꾸지 않고 Podbag에서 Docker Compose를 실행합니다.
+`docker` 명령에는 별도의 연결 대상이 있습니다. `podbag system docker status`로 확인합니다. [명령줄 가이드](/ko/docs/cli/#docker)에서 연결과 복원 방법을 확인하세요. `podbag compose`는 이 연결 대상을 바꾸지 않고 Podbag에서 Compose 프로젝트를 실행합니다. Docker Compose 플러그인이 없으면 Podbag에 내장된 Compose 명령을 사용합니다.
 
 ## 다음 단계 {#next}
 

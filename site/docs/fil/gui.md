@@ -1,4 +1,4 @@
-Pamahalaan ang mga container, image, volume, network at Kubernetes sa Podbag Desktop. Para sa Podbag 0.5.0 ang gabay na ito.
+Pamahalaan ang mga container, image, volume, network, Git sandbox, proyekto ng Terraform at Kubernetes sa Podbag Desktop. Para sa Podbag 0.6.1 ang gabay na ito.
 
 ![Listahan ng mga container, engine at sidebar sa Podbag Desktop](/home/desktop-fil-light.png)
 
@@ -35,6 +35,16 @@ Mula sa listahan, simulan, ihinto, i-restart o alisin ang container. Maaaring i-
 - Sa **Mga network**, tingnan ang mga pangalan, driver at koneksyon. Maaaring alisin ang hindi ginagamit na network.
 - Sa **Mga setting → Network**, itakda ang default bridge at built-in DNS ng Podbag. [Mga setting ng network](/docs/reference/#desktop-network-settings)
 
+## Mga Git sandbox at Terraform {#projects}
+
+Piliin ang lokal na Podbag engine para magamit ang mga pahinang ito.
+
+1. Buksan ang **Mga Git sandbox** at piliin ang **Bagong sandbox**. Pumili ng lokal na repository gamit ang **Mag-browse…** at pumili ng branch, o maglagay ng commit o ibang Git ref. Sa **Mga opsyon**, itakda ang pangalan ng workspace o ang runtime image. Pagkatapos, piliin ang **Gumawa ng sandbox**. Sa repository na wala pang commit, piliin ang **Gumawa ng unang commit at sandbox**.
+2. Pumili ng workspace para buksan ang shell nito sa `/workspace`, palitan ang pangalan nito, o piliin ang **I-save ang Git patch** para i-export ang mga pagbabago mo. Isang beses lang iniimbak ang magkakaparehong file ng mga workspace mula sa iisang commit. Hiwalay ang mga pagbabago ng bawat workspace. Ipinapakita ulit ng **Mabilis na gabay** ang mga hakbang.
+3. Para ikonekta ang coding agent, pumili ng workspace at piliin ang **Kopyahin ang mga setting ng MCP**. Para makagawa ang agent ng mga workspace sa isang repository, piliin ang **Kopyahin ang mga setting ng MCP ng repository** sa ilalim ng **Bagong sandbox**. I-paste ang entry sa mga setting ng MCP server ng agent at i-reload ang mga ito. [Detalye ng Git sandbox](/docs/reference/#sandboxes-from-git-commits)
+
+Buksan ang **Terraform** para patakbuhin ang `init`, `validate` o `plan` sa isang proyekto. Ilagay ang absolute path ng folder ng proyekto at ang bersyon ng AWS provider. Iisang read-only na lokal na provider mirror ang ginagamit ng mga proyektong pareho ang bersyon. Pagkatapos ng `init`, ikinukumpara ng isang card ang kabuuang laki ng mga file ng proyekto sa paggamit ng disk ng mirror. Iwang blangko ang bersyon para gamitin ang karaniwang pag-install ng provider ng proyekto. [Detalye ng Terraform](/docs/reference/#terraform-projects)
+
 ## Kubernetes at paglipat {#kubernetes}
 
 1. I-install ang `kubectl` sa host. Buksan ang **Kubernetes** para makita ang **Mga cluster**: ang lokal na cluster at ang mga context sa iyong kubeconfig. Ipinapakita ng **Estado** ang **Nakakonekta** o **Hindi maabot**.
@@ -61,9 +71,9 @@ Sa **Ilipat**, piliin ang engine o Kubernetes. Piliin ang pinagmulan, resource a
 | Pagbukas at mga notification | Simulan sa pag-sign in. Ipakita o itago ang karaniwang notification. Laging ipinapakita ang mga error. |
 | Configuration ng engine | Basahin at i-edit ang lokal na `config.toml`. Suriin ang draft o ilapat ito pagkatapos ng pagsusuri. |
 | Registry proxy | Itakda kung saan ipinapasa ang mga request sa registry. [Detalye ng proxy](/docs/reference/#registry-proxies) |
-| Linux VM | Sa macOS, simulan, ihinto o i-restart ang VM. Itakda ang CPU, memory, idle time, share at disk. Pagkatapos mamatay dahil sa idle, **Sleep mode** ang estado. Sa Windows, tingnan, simulan o ihinto ang WSL. [Detalye ng VM](/docs/reference/#macos) |
+| Linux VM | Sa macOS, simulan, ihinto o i-restart ang VM. Itakda ang CPU, memory, idle time, share at disk. Pagkatapos mamatay dahil sa idle, **Sleep mode** ang estado. Nagtatanong muna ang Desktop bago ihinto o i-restart ang VM na maaaring may tumatakbong container. Sa Windows, tingnan, simulan o ihinto ang WSL. [Detalye ng VM](/docs/reference/#macos) |
 | Mga naka-sync na folder | Sa macOS, ipares ang mga folder ng host at VM. Magdagdag ng folder o i-sync ito agad. [Detalye ng sync](/docs/reference/#synchronized-shares) |
-| Tungkol dito at mga update | Tingnan ang bersyon ng app at CLI. Maaaring i-update mula sa settings ang app na naka-install mula sa release package. |
+| Tungkol dito at mga update | Tingnan ang bersyon ng app at CLI. Kapag may mas bagong bersyon, may lalabas na button ng update sa status bar. Maaaring i-update mula sa settings ang app na naka-install mula sa release package. Sa Arch Linux, i-install ang bagong package gamit ang `pacman -U`. |
 | Command sa terminal | Gamitin sa terminal ang kasamang `podbag`. Makikita rin ang path ng hiwalay na CLI. |
 | Docker command | Gamitin ang status bar o settings para ituro ang `docker` sa Podbag o bumalik sa dating context. Susundin ng shell ang `DOCKER_HOST` kung nakatakda ito. |
 

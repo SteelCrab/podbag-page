@@ -1,4 +1,4 @@
-TUI chạy trong terminal và hỗ trợ bàn phím, chuột. Hướng dẫn này dùng Podbag 0.5.0.
+TUI chạy trong terminal và hỗ trợ bàn phím, chuột. Hướng dẫn này dùng Podbag 0.6.1.
 
 ## Mở TUI và chọn engine {#open}
 
@@ -30,6 +30,7 @@ Dùng terminal có kích thước tối thiểu 80×24. Xem engine đã chọn �
 | `R` | Mở **Chạy container**. |
 | `F6`, `F7`, `F8`, `F9` | Mở Kubernetes, Di chuyển, Bài hướng dẫn hoặc Cài đặt. |
 | `F10`, `F11`, `F12` | Mở Mô hình, Tiện ích mở rộng hoặc Trình dựng. |
+| `W`, `T` | Với engine Podbag cục bộ, mở Sandbox Git hoặc Terraform. |
 | `V` | Bật hoặc tắt VM Podbag cục bộ. Khi tắt, TUI hỏi trước. |
 | `N` | Đọc 50 kết quả tác vụ gần nhất. |
 | `b`, `[`, `]` | Hiện, ẩn hoặc đổi độ rộng thanh bên. |
@@ -57,11 +58,13 @@ Thao tác khả dụng tùy thuộc engine và CLI đã cài.
 3. Nhập tên image hoặc tham chiếu đầy đủ. Khi engine hỗ trợ tìm Docker Hub, chọn kết quả bằng mũi tên rồi chọn tag. Nhấn `Enter` để tải.
 4. Để sao chép từ Docker cục bộ, chọn Podbag rồi nhấn `M` trong Image. Đánh dấu tag bằng `Space` và kiểm tra bằng `Enter`.
 
-## Kubernetes, di chuyển và Training {#tools}
+## Kubernetes, di chuyển, sandbox và Training {#tools}
 
 - Nhấn `F6` để mở Kubernetes. Chọn **Cài đặt Kubernetes cục bộ** hoặc **Quản lý cụm cục bộ** để tạo, đặt lại hoặc xóa cụm Kind cục bộ. Chọn phiên bản Kubernetes, số nút và runtime của pod. Tác vụ vẫn chạy khi bạn rời màn hình tiến trình.
 - Chọn **Tài nguyên Kubernetes** để duyệt một cụm. Cài `kubectl` trên máy trước. Chọn context và namespace để duyệt Pod, Service, Deployment và PVC. Trên OpenShift, mở hoặc xem Route. Có thể lọc hoặc xem JSON.
 - Nhấn `F7` để mở Di chuyển. Chọn engine hoặc cụm nguồn, tài nguyên và đích. Kiểm tra kế hoạch trước khi chạy và kết quả xác minh đích sau khi sao chép.
+- Với engine Podbag cục bộ, nhấn `W` để mở **Sandbox Git**. Chọn một nhánh của kho hiện tại để tạo sandbox với tên được gợi ý, hoặc dùng **Tùy chọn** để đặt tên hay image runtime. Chọn một không gian làm việc để mở shell trong `/workspace`, lưu bản vá Git hoặc hiển thị **Lệnh máy chủ MCP** cho tác nhân lập trình. [Chi tiết sandbox Git](/docs/reference/#sandboxes-from-git-commits)
+- Với engine Podbag cục bộ, nhấn `T` hoặc chọn **Thao tác → Terraform**. Nhập thư mục dự án và phiên bản trình cung cấp AWS, rồi chạy `init`, `validate` hoặc `plan`. Xóa phiên bản để dùng cách cài trình cung cấp thông thường của dự án. [Chi tiết Terraform](/docs/reference/#terraform-projects)
 - Nhấn `F8` để mở bài hướng dẫn. Duyệt và tìm các mô-đun Training, rồi mở hướng dẫn hoặc bắt đầu phần thực hành bằng CLI hay TUI. Cũng có thể cài tệp `.podbag` cục bộ.
 - Dùng `podbag lab start <module> --tui` để mở bài Training từ web trong TUI. Nhấn `:` để mở shell thực hành hoặc `o` khi bước yêu cầu mở trang web. [Training với TUI](/training/tui/)
 - Nhấn `F10` để mở Mô hình với trình chạy Ollama cục bộ, `F11` để mở Tiện ích mở rộng và `F12` để mở builder Buildx.

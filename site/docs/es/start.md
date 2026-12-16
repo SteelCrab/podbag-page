@@ -1,4 +1,4 @@
-Esta guía corresponde a Podbag 0.5.0. Para empezar, ejecuta y detén un contenedor.
+Esta guía corresponde a Podbag 0.6.1. Para empezar, ejecuta y detén un contenedor.
 
 ## Elige una interfaz {#choose}
 
@@ -12,8 +12,8 @@ Una **imagen** contiene los archivos de una aplicación. Un **contenedor** es un
 
 ## Instala Podbag {#install}
 
-- En **Linux**, descarga el paquete de tu distribución desde la [página de instalación](/#install). El motor requiere Linux 5.12 o posterior y cgroup v2. Después de instalarlo, ejecuta `podbag check`.
-- En **macOS**, descarga el DMG para Apple silicon o Intel. Arrastra la aplicación a Aplicaciones. Si macOS bloquea la primera apertura, elige **Abrir igualmente** para Podbag en **Ajustes del Sistema → Privacidad y seguridad**. Los contenedores se ejecutan en una máquina virtual Linux.
+- En **Linux**, descarga el paquete de tu distribución desde la [página de instalación](/#install): `.deb` para Debian y Ubuntu, `.rpm` para Fedora o `.pkg.tar.zst` para Arch Linux. Instala el paquete de Arch con `sudo pacman -U <archivo>`. En NixOS, añade el flake del repositorio como se explica en [NixOS](/docs/reference/#nixos). El motor requiere Linux 5.12 o posterior y cgroup v2. Después de instalarlo, ejecuta `podbag check`.
+- En **macOS**, Podbag solo es compatible con Apple silicon. Descarga el DMG y arrastra la aplicación a Aplicaciones. En un Mac con Intel, usa la CLI o Desktop de [Podbag 0.6.0](https://github.com/SteelCrab/podbag/releases/tag/v0.6.0). Si macOS bloquea la primera apertura, elige **Abrir igualmente** para Podbag en **Ajustes del Sistema → Privacidad y seguridad**. Los contenedores se ejecutan en una máquina virtual Linux.
 - La compatibilidad con **Windows** es experimental. Ejecuta `wsl --install` en PowerShell como administrador y reinicia Windows. Baja el MSI o el ejecutable para tu CPU. Si cambias el nombre del ejecutable a `podbag.exe`, ejecuta `.\podbag.exe --version` en su carpeta.
 
 Para instalar solo la CLI en Linux o macOS, ejecuta lo siguiente. Si ya instalaste la aplicación, puedes añadir `podbag` desde **Ajustes → Comando de terminal**.
@@ -51,7 +51,7 @@ En la **TUI**, abre `podbag tui` y pulsa `R` para abrir **Ejecutar contenedor**.
 
 Mira el motor indicado arriba en la GUI o la TUI. `podbag ps` consulta el motor Podbag. Cuando la aplicación está conectada a Docker u otro motor, muestra los recursos de ese motor. Ejecuta `podbag engine status` para ver el motor elegido. Ejecuta `podbag info` para ver la versión del motor Podbag, el número de contenedores e imágenes y el almacenamiento.
 
-El comando `docker` tiene su propio destino. Consúltalo con `podbag system docker status`. La [guía de la CLI](/docs/cli/#docker) explica cómo cambiarlo y restaurarlo. `podbag compose` ejecuta Docker Compose con Podbag sin cambiar ese destino.
+El comando `docker` tiene su propio destino. Consúltalo con `podbag system docker status`. La [guía de la CLI](/docs/cli/#docker) explica cómo cambiarlo y restaurarlo. `podbag compose` ejecuta proyectos Compose con Podbag sin cambiar ese destino. Sin el complemento Docker Compose, usa los comandos Compose integrados de Podbag.
 
 ## Siguientes pasos {#next}
 
